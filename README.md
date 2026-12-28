@@ -4,7 +4,7 @@ Study material for 5th-semester final exams. It currently holds one guide, **Art
 
 ## Read the guide
 
-- **Online:** <https://final-papers-5th-sem.netlify.app> (access is currently limited to members of the project's Netlify team)
+- **Online:** <https://final-papers-5th-sem.netlify.app> 
 - **On your own device:** download [`AI_everything.html`](AI_everything.html) and open it in a browser. There is nothing to install. The images are inside the file, so it also works offline; only the web fonts need a connection.
 
 GitHub shows the file's source code rather than the page, so download it to read it.
