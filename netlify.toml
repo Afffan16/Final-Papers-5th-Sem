@@ -1,0 +1,12 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# Static HTML site: no framework, no dependencies and no build command.
+# The repository root is published as it is.
+[build]
+  publish = "."
+
+# There is no index.html, so serve the page at the home URL.
+[[redirects]]
+  from = "/"
+  to = "/AI_everything.html"
+  status = 200
