@@ -1,77 +1,79 @@
-# Final Papers – 5th Semester
+# 📚 Final Papers – 5th Semester
 
-Study material for 5th-semester final exams. The repo holds two guides:
+Two exam-killers, one repo.
 
-1. **Artificial Intelligence Exam Preparation** — theory, code and worked numericals on a single page (`AI_everything.html`).
-2. **Formal Methods Exam Preparation** — a web app (`public/`) with topic notes, past-paper solutions, search and an AI tutor that solves uploaded question papers.
+| | **🤖 AI Exam Preparation** | **🔣 Formal Methods** |
+|---|---|---|
+| **Live** | [`formal-methods-5th-sem.vercel.app`](https://formal-methods-5th-sem.vercel.app/AI_everything.html) · [ai-exam-prep-bahria.vercel.app](https://ai-exam-prep-bahria.vercel.app) | [`formal-methods-5th-sem.vercel.app`](https://formal-methods-5th-sem.vercel.app) |
+| **What it is** | Everything for the AI final in one HTML file — GANs, numericals, vision, YOLO, NLP & VLMs, plus a hidden-answer practice deck | Full course walkthrough (LTL → Z → TLA+) **with an AI tutor** that answers from your own lecture notes, searches the web when notes run out, and solves question papers from photos |
+| **Install?** | None. Download [`AI_everything.html`](AI_everything.html), open it, study. Works offline (fonts need internet). | None. It's a website. |
 
-## AI Exam Preparation
+> ⚠️ Keep `AI_everything.html` at the repo root **and** in `public/` — the live sites are published from those paths. Don't move it.
 
-- **Online:** <https://ai-exam-prep-bahria.vercel.app>
-- **On your own device:** download [`AI_everything.html`](AI_everything.html) and open it in a browser. There is nothing to install. The images are inside the file, so it also works offline; only the web fonts need a connection.
+---
 
-GitHub shows the file's source code rather than the page, so download it to read it.
+## 🤖 AI Exam Preparation
 
-Don't move or rename `AI_everything.html` — the deployed site is published from that path.
+One page, zero dependencies, all the answers:
 
-### What it covers
+- **GANs** — architecture, the four training steps, PyTorch-on-MNIST code, and BCE loss worked by hand
+- **Numericals** — softmax and batch norm, the exact kinds of problems the teacher sets on slides
+- **Image processing** — every filter (Gaussian/median/bilateral), sharpening, Canny/Sobel/Laplacian, LoG
+- **YOLO** — v1 architecture from first principles, v5 detection code
+- **Language & vision-language** — sentiment, QA, translation, summarization, chatbots, BLIP / LLaVA / CLIP / PaLI
+- **The fun part:** a **Practice** section with "change the code" tasks and questions whose answers hide until you press reveal, plus a **Revision** sheet of key values and formulas
 
-| Group | Topic | Contents |
-| --- | --- | --- |
-| Generative models | GAN theory | Generator and discriminator, architecture, training steps |
-| | GAN code | PyTorch GAN trained on MNIST |
-| | GAN loss | Worked binary cross-entropy (BCE) loss cases |
-| Numericals | Softmax | Teacher example and two slide problems |
-| | Batch norm | Teacher example and slide problem |
-| Vision | Noise filters | Gaussian, median and bilateral blur |
-| | Sharpen, brightness | Sharpening kernel, unsharp mask, brightness |
-| | Edge detection | Canny, Sobel, Laplacian, Laplacian of Gaussian |
-| | YOLO | YOLOv1 architecture |
-| | YOLO code | Object detection with YOLOv5 |
-| Language | NLP | Sentiment analysis, question answering, translation, summarization, chatbot |
-| | VLM | Vision-language models: BLIP, LLaVA, CLIP, PaLI (PaliGemma) |
-| Before the exam | Practice | "Change the code" tasks and questions with hidden answers |
-| | Revision | Key values and formulas in brief |
+Try the code in [Google Colab](https://colab.research.google.com/) — the pages don't run it for you, so point image paths at your own files (e.g. `/content/cat1.PNG`).
 
-### Using the page
+## 🔣 Formal Methods — with a tutor that actually reads your notes
 
-- Pick a topic from the side menu. On a phone, tap **Topics** to open it.
-- Use **Copy** above a code block to copy the code.
-- Use **Light / dark** in the bottom corner to switch theme.
-- In **Practice**, try each question before opening its answer.
+The guide at the [domain root](https://formal-methods-5th-sem.vercel.app) walks through **LTL (future, past, mixed), Z & Object-Z refinements, regex → automata determinization, model checking, BDDs and TLA+**, with past papers and their solutions.
 
-The code samples are for study and are not run by the page. To try them, use a Python notebook such as Google Colab, and change the image paths (for example `/content/cat1.PNG`) to your own files.
+The **AI tutor** isn't a generic chatbot. It:
+1. **RAG-greps your own lecture PDFs** and cites the source in answers
+2. **Falls back to the web** (Tavily search) when the notes don't cover it, showing where it found things
+3. **Reads photos** — snap a question paper, get each question answered in order
 
-## Formal Methods app
+### Put it to the test
 
-`public/index.html` covers the course (LTL, Z and Object-Z, automata, Büchi, model checking, BDD, TLA+) and has an **AI tutor** built on Gemini: it answers from your own notes, can search the web through Tavily when the notes fall short, and can solve question papers from photos.
+Copy a question into the tutor and see it work:
 
-### Setup
+> **Easy (notes + sources):** *"Explain the O formula (until) in Past LTL. Write the trace ⟨σ₋₁, σ₀, σ₁⟩ on which Ḡ F̄ p holds but F̄ Ḡ p fails."*
+>
+> **Medium (should cite lecture notes):** *"Show each of the six steps in a model checking run on the LTL formula (a → G b) with the states S₀ and S₁ we drew in class, and write which fairness condition applies."*
+>
+> **Web-fallback test (notes don't cover it):** *"What's the difference between a Büchi acceptance condition and a Streett (generalized Büchi) condition, with a tiny ω-word example on each acceptance set?"*
+>
+> **Image test:** upload a photo of a past-paper question → it should solve it question by question.
 
-1. Put your lectures (PDF, DOCX, TXT or MD) in `docs/formalmethods/`. Save PPT files as PDF.
-2. Keep the repository **private** — it contains your lecture files.
-3. In Vercel: **Add New Project**, import the repository, keep the default settings.
-4. Add the environment variables, then **Deploy**:
-   - `GEMINI_API_KEY` — required: the AI tutor, and transcoding of scanned PDFs during the build
-   - `TAVILY_API_KEY` — optional: enables web search for the AI tutor
-5. After adding lecture files, push to GitHub; Vercel rebuilds the notes automatically.
+---
 
-The build step (`scripts/index.mjs`) runs on every deploy: it extracts text from everything in `docs/formalmethods/` into `data/notes.json`, using Gemini to transcribe PDFs that are scanned images. That's why `GEMINI_API_KEY` is also needed at build time.
+## 🛠️ Setup (for anyone rebuilding this)
 
-## Repository files
+1. Drop your lectures (PDF, DOCX, TXT or MD) into `docs/formalmethods/` — PPT files must be saved as PDF
+2. Keep this repo **private**; the notes are yours
+3. [Vercel](https://vercel.com) → **Add New Project** → import this repo → **keep the defaults**
+   - Framework: *Other* · Build Command: `npm run build` (auto) · **Output Directory: `public`** (important — `/` must serve the Formal Methods page)
+4. Environment Variables — create **both** with scope that includes *Build* and *Production*, **no quotes** around values:
 
-| File | Purpose |
-| --- | --- |
-| `AI_everything.html` | The complete AI guide, including its styles, script and images |
-| `public/index.html` | Formal Methods guide, search and AI-tutor page |
-| `api/chat.js` | Serverless function behind the AI tutor (Gemini, your notes; optional Tavily web search) |
-| `scripts/index.mjs` | Build script that indexes `docs/formalmethods/` into `data/notes.json` |
-| `docs/formalmethods/` | Your lecture files (PDF, DOCX, TXT or MD) |
-| `data/` | Generated notes index — not committed (`.gitignore`) |
-| `vercel.json` | Function configuration for the AI tutor |
-| `package.json` | Build dependencies (`mammoth`, `unpdf`) |
+   | Variable | Needed for |
+   |---|---|
+   | `GEMINI_API_KEY` | ⭐ required — build transcribes scanned PDFs, and the tutor answers with it |
+   | `TAVILY_API_KEY` | web search for the tutor (the app degrades gracefully without it) |
 
-## Making changes
+5. Push → Vercel reruns `scripts/index.mjs`, re-indexes everything into `data/notes.json`, and ships it. New lecture files? Push them.
 
-- **AI guide:** edit `AI_everything.html` and open it in a browser to check the result. There is no build step.
-- **Formal Methods app:** edit `public/index.html`; changes to `docs/formalmethods/` are re-indexed on the next deploy, so just push.
+> 💡 The build talks to Gemini (it transcribes any PDF that comes back as a scanned image). Each deploy costs some of that quota — `GEMINI_API_KEY` is why it's a *build* variable, not just runtime.
+
+## 📁 Repo layout
+
+| Where | What |
+|---|---|
+| `AI_everything.html` + `public/AI_everything.html` | the AI guide, root copy for the repo, `public/` copy for this domain |
+| `public/index.html` | Formal Methods guide + search + AI-tutor chat (served at `/`) |
+| `api/chat.js` | the tutor: Gemini over notes, optional Tavily web search, image questions |
+| `scripts/index.mjs` | deploy-time indexer: `docs/formalmethods/` → `data/notes.json` |
+| `docs/formalmethods/` | **your** lecture files (the tutor's brain) |
+| `vercel.json`, `package.json` | function config + build deps (`mammoth`, `unpdf`) |
+
+**Making changes:** edit a file, open it locally if it's HTML, push — Vercel does the rest. No build step for the AI guide; the Formal Methods app rebuilds on every push.
