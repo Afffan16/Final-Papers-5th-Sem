@@ -33,6 +33,7 @@ The **AI tutor** isn't a generic chatbot. It:
 1. **RAG-greps your own lecture PDFs** and cites the source in answers
 2. **Falls back to the web** (Tavily search) when the notes don't cover it, showing where it found things
 3. **Reads photos** — snap a question paper, get each question answered in order
+4. **Runs on two free tiers**: everyday concept questions go to `gemini-3.5-flash-lite` (fast); proofs, past papers, images and formula-heavy questions go to `gemini-3.8-flash` with thinking on. Both run on the same key's free quota, so the stronger tier is rarely rate-limited into the ground. Override the model choices with `GEMINI_LITE_MODEL` / `GEMINI_MODEL` in Vercel's env vars.
 
 ### Put it to the test
 
@@ -54,12 +55,14 @@ Copy a question into the tutor and see it work:
 2. Keep this repo **private**; the notes are yours
 3. [Vercel](https://vercel.com) → **Add New Project** → import this repo → **keep the defaults**
    - Framework: *Other* · Build Command: `npm run build` (auto) · **Output Directory: `public`** (important — `/` must serve the Formal Methods page)
-4. Environment Variables — create **both** with scope that includes *Build* and *Production*, **no quotes** around values:
+4. Environment Variables — create the **required** ones with scope that includes *Build* and *Production*, **no quotes** around values (optional model overrides below):
 
    | Variable | Needed for |
    |---|---|
    | `GEMINI_API_KEY` | ⭐ required — build transcribes scanned PDFs, and the tutor answers with it |
    | `TAVILY_API_KEY` | web search for the tutor (the app degrades gracefully without it) |
+   | `GEMINI_LITE_MODEL` | optional — small/fast tutor tier (default `gemini-3.5-flash-lite`) |
+   | `GEMINI_MODEL` | optional — strong tutor tier (default `gemini-3.8-flash`) |
 
 5. Push → Vercel reruns `scripts/index.mjs`, re-indexes everything into `data/notes.json`, and ships it. New lecture files? Push them.
 
