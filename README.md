@@ -4,7 +4,7 @@ Two exam-killers, one repo.
 
 | | **🤖 AI Exam Preparation** | **🔣 Formal Methods** |
 |---|---|---|
-| **Live** | [`formal-methods-5th-sem.vercel.app`](https://formal-methods-5th-sem.vercel.app/AI_everything.html) · [ai-exam-prep-bahria.vercel.app](https://ai-exam-prep-bahria.vercel.app) | [`formal-methods-5th-sem.vercel.app`](https://formal-methods-5th-sem.vercel.app) |
+| **Live** | [ai-exam-prep-bahria.vercel.app](https://ai-exam-prep-bahria.vercel.app) | [`formal-methods-5th-sem.vercel.app`](https://formal-methods-5th-sem.vercel.app) |
 | **What it is** | Everything for the AI final in one HTML file — GANs, numericals, vision, YOLO, NLP & VLMs, plus a hidden-answer practice deck | Full course walkthrough (LTL → Z → TLA+) **with an AI tutor** that answers from your own lecture notes, searches the web when notes run out, and solves question papers from photos |
 | **Install?** | None. Download [`AI_everything.html`](AI_everything.html), open it, study. Works offline (fonts need internet). | None. It's a website. |
 
