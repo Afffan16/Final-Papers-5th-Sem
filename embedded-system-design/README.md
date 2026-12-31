@@ -36,7 +36,7 @@ The guide follows `notes/2026-exam-focus.md`. It emphasizes controller compariso
 - `notes/2026-exam-focus.md` — readable exam-topic transcription; the original note is preserved beside it.
 - `source/` — supplied conversation history kept for reference.
 
-The build indexes the selected guide, lecture PDFs and exam-focus note. Past-paper photos can be attached directly in Ask AI. Alternate lecture material stays in this course folder and is not published as static site files.
+The committed `data/notes.json` index includes the selected guide, lecture PDFs and exam-focus note. Scanned PDFs need a reviewed transcript under `data/transcripts/`. Past-paper photos can be attached directly in Ask AI. Alternate lecture material stays in this course folder and is not published as static site files.
 </details>
 
 ## Deployment

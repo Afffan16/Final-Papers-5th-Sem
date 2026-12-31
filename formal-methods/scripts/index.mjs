@@ -27,8 +27,20 @@ for (const name of await fs.readdir(DIR, { recursive: true })) {
     if (ext === '.pdf') {
       const { text, totalPages } = await extractText(await getDocumentProxy(new Uint8Array(buf)));
       const scanned = text.join('').length < 200 * totalPages;
-      if (scanned && key && buf.length < 14e6) add(name, await transcribe(buf));
-      else { text.forEach((t, i) => add(`${name}, page ${i + 1}`, t)); if (scanned) console.warn('Scanned and not transcribed:', name); }
+      if (scanned) {
+        const transcriptFile = path.join(ROOT, 'data', 'transcripts', `${name}.md`);
+        let transcript = await fs.readFile(transcriptFile, 'utf8').catch(() => '');
+        if (!transcript && key && process.env.INDEX_SCANNED_PDFS === 'true' && buf.length < 14e6) {
+          transcript = await transcribe(buf);
+          if (transcript.trim()) {
+            await fs.mkdir(path.dirname(transcriptFile), { recursive: true });
+            await fs.writeFile(transcriptFile, transcript);
+            console.log('Saved transcript for', name);
+          }
+        }
+        if (transcript.trim()) add(`${name} (transcript)`, transcript);
+        else console.warn('Scanned PDF needs a checked transcript:', name);
+      } else text.forEach((t, i) => add(`${name}, page ${i + 1}`, t));
     } else if (ext === '.docx') add(name, (await mammoth.extractRawText({ buffer: buf })).value);
     else if (ext === '.txt' || ext === '.md') add(name, buf.toString());
     else console.warn('Skipped (use PDF, DOCX, TXT or MD):', name);

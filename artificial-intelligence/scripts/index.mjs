@@ -43,10 +43,21 @@ for (const relative of await fs.readdir(MATERIAL, { recursive: true })) {
     if (ext === '.pdf') {
       const { text, totalPages } = await extractText(await getDocumentProxy(new Uint8Array(buffer)));
       const scanned = text.join('').length < 200 * totalPages;
-      if (scanned && key && buffer.length < 14e6) add(source, await transcribe(buffer));
-      else {
+      if (scanned) {
+        const transcriptFile = path.join(ROOT, 'data', 'transcripts', `${source}.md`);
+        let transcript = await fs.readFile(transcriptFile, 'utf8').catch(() => '');
+        if (!transcript && key && process.env.INDEX_SCANNED_PDFS === 'true' && buffer.length < 14e6) {
+          transcript = await transcribe(buffer);
+          if (transcript.trim()) {
+            await fs.mkdir(path.dirname(transcriptFile), { recursive: true });
+            await fs.writeFile(transcriptFile, transcript);
+            console.log('Saved transcript for', source);
+          }
+        }
+        if (transcript.trim()) add(`${source} (transcript)`, transcript);
+        else console.warn('Scanned PDF needs a checked transcript:', source);
+      } else {
         text.forEach((page, index) => add(`${source}, page ${index + 1}`, page));
-        if (scanned) console.warn('Scanned PDF was not transcribed:', source);
       }
     } else if (ext === '.txt') add(source, buffer.toString('utf8'));
     else if (ext === '.md') add(source, buffer.toString('utf8'));

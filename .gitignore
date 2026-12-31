@@ -1,7 +1,4 @@
 node_modules/
-artificial-intelligence/data/notes.json
-formal-methods/data/notes.json
-embedded-system-design/data/notes.json
 artificial-intelligence/build/
 embedded-system-design/build/
 formal-methods/build/

@@ -26,12 +26,22 @@ Add these environment variables to the Production and Preview environments as ne
 
 | Variable | Use |
 |---|---|
-| `GEMINI_API_KEY` | Course tutors; also transcribes scanned PDFs during the build |
+| `GEMINI_API_KEY` | Course tutors; one-time scan transcription only when explicitly enabled |
 | `TAVILY_API_KEY` | Optional web search fallback for course tutors |
 | `GEMINI_MODEL` | Optional model override used for the tutor and scanned-PDF transcription |
 | `GEMINI_LITE_MODEL` | Optional fast tutor model override |
 
-Keep the keys in Vercel's Environment Variables settings. Do not put them in the repository. After saving settings, redeploy so the build can index each course's notes and publish the pages.
+Keep the keys in Vercel's Environment Variables settings. Do not put them in the repository. The root Vercel build reads the committed indexes in each course's `data/notes.json`; it does not run indexers or call Gemini. Run `npm run index` locally after changing course materials and commit the refreshed JSON with your changes. Native PDF text is extracted locally. Scanned PDFs need a transcript under that course's `data/transcripts/` folder.
+
+To create transcripts once from your computer, keep `GEMINI_API_KEY` in the ignored root `.env`, then run this in PowerShell from the repository root:
+
+```powershell
+$env:INDEX_SCANNED_PDFS = 'true'
+node --env-file=.env scripts/index-all.mjs
+Remove-Item Env:INDEX_SCANNED_PDFS
+```
+
+Check the generated Markdown under each course's `data/transcripts/`, correct OCR mistakes, then run `npm run index` and commit both the transcripts and refreshed indexes. Leave `INDEX_SCANNED_PDFS` unset in Vercel for ordinary deployments.
 
 ## Separate course projects
 

@@ -23,13 +23,13 @@ Use **Search** to find a formula, definition, past-paper question or worked exam
 <details>
 <summary><strong>Lecture and paper files</strong></summary>
 
-Course PDFs live in [`notes/`](notes/). The build indexes supported PDFs and also includes the selected guide’s text. Scanned lecture pages can be transcribed at build time when `GEMINI_API_KEY` is available.
+Course PDFs live in [`notes/`](notes/). The committed `data/notes.json` index includes supported PDFs and selected guide text. Scanned lecture pages need a reviewed transcript under `data/transcripts/`; Vercel does not call Gemini to transcribe them during a normal build.
 </details>
 
 <details>
 <summary><strong>Add new Formal Methods notes</strong></summary>
 
-Place supported PDF, DOCX, TXT or Markdown files in `notes/`, then push. The build refreshes `formal-methods/data/notes.json`; the generated index is not committed. Keep files that differ in content, even when their lecture titles look similar.
+Place supported PDF, DOCX, TXT or Markdown files in `notes/`, then run `npm run index` from the repository root. Commit the refreshed `formal-methods/data/notes.json` with the source change. Keep files that differ in content, even when their lecture titles look similar.
 </details>
 
 ## Deployment

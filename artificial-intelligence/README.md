@@ -24,13 +24,13 @@ Use **Search** in the guide to jump to a term, example, code block or answer. In
 <details>
 <summary><strong>What is indexed for Ask AI?</strong></summary>
 
-The build indexes the selected `index.html`, supported lecture PDFs, and supplied `.txt`/`.md` study notes under `AI Paper/`. Alternate HTML drafts in [`AI Paper/previous-guides/`](AI%20Paper/previous-guides/README.md) are kept for reference and are not deployed or used as tutor sources. Handwritten images remain available in `AI Paper/Handwritten Notes/`; attach a paper/photo in Ask AI when you want image-based help.
+The committed `data/notes.json` index contains the selected `index.html`, supported lecture PDFs, and supplied `.txt`/`.md` study notes under `AI Paper/`. Scanned PDFs need a reviewed transcript in `data/transcripts/`; alternate HTML drafts in [`AI Paper/previous-guides/`](AI%20Paper/previous-guides/README.md) are not used as tutor sources. Handwritten images remain available in `AI Paper/Handwritten Notes/`; attach a paper/photo in Ask AI for image-based help.
 </details>
 
 <details>
 <summary><strong>Add or update AI study files</strong></summary>
 
-Put lecture PDFs and text/Markdown notes under `AI Paper/`. Keep `index.html` as the selected guide page. After changing notes, the Vercel build re-indexes them automatically. Scanned PDFs can be transcribed during build when `GEMINI_API_KEY` is configured.
+Put lecture PDFs and text/Markdown notes under `AI Paper/`. Keep `index.html` as the selected guide page. From the repo root, run `npm run index` after changing material, then commit the refreshed `artificial-intelligence/data/notes.json` with your changes. Normal Vercel builds read that file and do not call Gemini to index content.
 </details>
 
 ## Deployment

@@ -41,10 +41,11 @@ From the repository root:
 
 ```powershell
 npm install
+npm run index
 npm run build
 ```
 
-The build creates deployable copies under `public/` and builds a private retrieval index for each tutor. Edit the top-level course folders; generated `public/` copies are ignored by Git. Each index lives in its matching course’s `data/` folder and is regenerated during builds, so no root `data/` folder is needed. For individual projects, see [deployment.md](deployment.md).
+Run `npm run index` locally after changing a course guide or source notes. It refreshes the three `data/notes.json` files without Gemini calls by using extracted text and saved transcripts. Commit those updated files with your content changes. The Vercel build only publishes the hub and course pages; tutors read the committed indexes. Generated `public/` copies remain ignored by Git. For Vercel settings, see [deployment.md](deployment.md).
 </details>
 
 ## Repo map
@@ -55,21 +56,22 @@ The build creates deployable copies under `public/` and builds a private retriev
 | `formal-methods/` | Formal Methods guide, papers, tutor API and lecture indexer |
 | `embedded-system-design/` | Topic guide, lecture PDFs, paper photos, exam focus and tutor API/indexer |
 | `public/index.html` | Main course selector |
-| `scripts/build.mjs` | Copies course pages into the hub’s deploy output and builds each course index |
+| `scripts/build.mjs` | Copies course pages into the hub’s deploy output |
+| `scripts/index-all.mjs` | Refreshes each course’s local tutor index before you commit changes |
 | `api/` | Main hub API routes for course-specific tutors |
 | `deployment.md` | Root and standalone Vercel project setup |
 
 <details>
 <summary><strong>Why are <code>scripts/</code> and <code>api/</code> at the repo root?</strong></summary>
 
-- `scripts/build.mjs` is the main hub’s build orchestrator. It creates each course route under `public/`, then runs the course-local indexers. The generated route files are ignored by Git to avoid storing duplicate HTML.
+- `scripts/build.mjs` creates each course route under `public/`. `npm run index` refreshes each course's committed `data/notes.json` locally before a push, so Vercel doesn't re-index or call Gemini during deployment.
 - `api/` contains the main hub’s Vercel entry points: `/api/chat`, `/api/ai-chat`, and `/api/embedded-chat`. Each entry point forwards to the matching tutor inside its course folder. Those course-local handlers let the guides work when deployed as standalone Vercel projects too.
 
 </details>
 
 ## Deployment and keys
 
-The hub project uses `npm run build` and outputs `public`. AI, Formal Methods and Embedded Systems can also deploy as separate Vercel projects from their own root folders. The tutors need `GEMINI_API_KEY`; `TAVILY_API_KEY` enables optional web fallback. Set secrets in Vercel’s Environment Variables, never in this repo.
+The hub project uses `npm run build` and outputs `public`. Run `npm run index` before pushing changes to course material, then commit the refreshed course indexes. `GEMINI_API_KEY` is only used for tutor answers; `TAVILY_API_KEY` enables optional web fallback. Keep secrets in Vercel’s Environment Variables, never in this repo.
 
 <details>
 <summary><strong>What happens when a tutor gets a question?</strong></summary>
@@ -82,4 +84,4 @@ Each course has its own note index and API route. The tutor searches that course
 - Add new lecture material to the matching course’s `notes/` or source-material folder.
 - Keep one selected guide as the course page; archive alternate drafts separately.
 - Update that course’s README when the topic coverage or exam scope changes.
-- Don’t commit `.env` files, generated note indexes, or generated `public/` course copies.
+- Commit refreshed `data/notes.json` files when course content changes. Don’t commit `.env` files or generated `public/` course copies.
