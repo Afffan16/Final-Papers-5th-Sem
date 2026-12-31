@@ -1,10 +1,10 @@
-# Image Processing
+## Image Processing
 
-**COURSE INSTRUCTOR:** ENGR. REEMA QAISER KHAN
+**COURSE INSRUCTOR: ENGR. REEMA QAISER KHAN**
 
 ---
 
-## Agenda
+### Agenda
 
 * Image Enhancement
 * Noise Removal
@@ -20,6 +20,8 @@
 
 ---
 
+### Image Enhancement Concepts
+
 **Image enhancement** means improving the visual quality of an image so that important details become clearer or easier to analyze.  
 In simple terms it’s about **making an image look better or more useful** for human viewing or for computer vision tasks.
 
@@ -32,10 +34,9 @@ It is controlled by adjusting the **intensity of pixel values** — increasing b
 
 ---
 
-## Noise Removal-Gaussian Blur
+### Noise Removal - Gaussian Blur
 
-*(Diagram: Two subplots of a cat's face. Top: "Original Image", Bottom: "Gaussian Blur")*
-
+#### Code:
 ```python
 import cv2
 import matplotlib.pyplot as plt
@@ -50,17 +51,21 @@ gaussian = cv2.GaussianBlur(img, (5, 5), 0)
 plt.imshow(img, cmap='gray')
 plt.title('Original Image')
 plt.show()
+
 plt.imshow(gaussian, cmap='gray')
 plt.title('Gaussian Blur')
 plt.show()
 ```
 
+* **Output Description:**
+  * **Original Image:** Grayscale photograph of a cat against a dark background showing fine fur detail.
+  * **Gaussian Blur:** The same cat image with high-frequency details and fine noise smoothed out by a $5 \times 5$ Gaussian kernel.
+
 ---
 
-## Noise Removal-Median Blur
+### Noise Removal - Median Blur
 
-*(Diagram: Two subplots of a cat's face. Left: "Original", Right: "Median Filter")*
-
+#### Code:
 ```python
 import cv2
 import matplotlib.pyplot as plt
@@ -76,18 +81,22 @@ plt.figure(figsize=(10, 5))
 plt.subplot(1, 2, 1)
 plt.imshow(img, cmap='gray')
 plt.title('Original')
+
 plt.subplot(1, 2, 2)
 plt.imshow(median, cmap='gray')
 plt.title('Median Filter')
 plt.show()
 ```
 
+* **Output Description:**
+  * **Original:** Unfiltered grayscale cat image.
+  * **Median Filter:** Cat image processed using a median filter of aperture linear size $5$, removing impulsive/salt-and-pepper variations while preserving major structural edges.
+
 ---
 
-## Noise Removal-Bilateral Filter
+### Noise Removal - Bilateral Filter
 
-*(Diagram: Two subplots of a cat's face. Top: "Original Image", Bottom: "Bilateral Filter")*
-
+#### Code:
 ```python
 import cv2
 import matplotlib.pyplot as plt
@@ -102,17 +111,21 @@ bilateral = cv2.bilateralFilter(img, 9, 75, 75)
 plt.imshow(img, cmap='gray')
 plt.title('Original Image')
 plt.show()
+
 plt.imshow(bilateral, cmap='gray')
 plt.title('Bilateral Filter')
 plt.show()
 ```
 
+* **Output Description:**
+  * **Original Image:** Grayscale cat image.
+  * **Bilateral Filter:** Smoothed image where flat regions are blurred but prominent edges (such as whiskers and outlines) are kept sharp.
+
 ---
 
-## Sharpening
+### Sharpening
 
-*(Diagram: Two subplots of an airplane. Top: "Original", Bottom: "Sharpened Image")*
-
+#### Code:
 ```python
 import cv2
 import numpy as np
@@ -122,9 +135,9 @@ import matplotlib.pyplot as plt
 img = cv2.imread('/content/a2.PNG', cv2.IMREAD_GRAYSCALE)
 
 # Define sharpening kernel
-kernel = np.array([[0, -1, 0],
-                   [-1, 5, -1],
-                   [0, -1, 0]])
+kernel = np.array([[ 0, -1,  0],
+                   [-1,  5, -1],
+                   [ 0, -1,  0]])
 
 # Apply filter
 sharpened = cv2.filter2D(img, -1, kernel)
@@ -133,17 +146,21 @@ sharpened = cv2.filter2D(img, -1, kernel)
 plt.imshow(img, cmap='gray')
 plt.title('Original Image')
 plt.show()
+
 plt.imshow(sharpened, cmap='gray')
 plt.title('Sharpened Image')
 plt.show()
 ```
 
+* **Output Description:**
+  * **Original:** Grayscale top-down view of an airplane.
+  * **Sharpened Image:** The airplane image convolved with the $3 \times 3$ Laplacian-based sharpening kernel, enhancing edge transitions and surface contours.
+
 ---
 
-## Sharpening-Unsharp Mask
+### Sharpening - Unsharp Mask
 
-*(Diagram: Two subplots of an airplane. Top: "Original", Bottom: "Unsharp Masking")*
-
+#### Code:
 ```python
 import cv2
 import matplotlib.pyplot as plt
@@ -161,17 +178,23 @@ sharpened = cv2.addWeighted(img, 1.5, blurred, -0.5, 0)
 plt.imshow(img, cmap='gray')
 plt.title('Original')
 plt.show()
+
 plt.imshow(sharpened, cmap='gray')
 plt.title('Unsharp Masking')
 plt.show()
 ```
 
+* **Formula Implemented:**
+  $$\text{sharpened} = 1.5 \cdot \text{img} - 0.5 \cdot \text{blurred} + 0$$
+* **Output Description:**
+  * **Original:** Grayscale airplane image.
+  * **Unsharp Masking:** Airplane image sharpened by subtracting a fraction of the low-frequency (Gaussian blurred) component from the original image.
+
 ---
 
-## Brightening an image
+### Brightening an image
 
-*(Diagram: Two subplots showing a stylized glowing cyber-cat image with color variations)*
-
+#### Code:
 ```python
 from PIL import Image, ImageEnhance
 
@@ -189,8 +212,12 @@ brightened_image.show() # To display the image
 brightened_image.save('brightened_image.jpg') # To save the processed image
 ```
 
+* **Output Description:**
+  * **Original:** Digital artwork of a futuristic pink/neon cat character with mechanical wings.
+  * **Brightened:** Output image with an enhancement factor of $1.5$, visibly lighter across all color channels.
+
 ---
 
-## Problems
+### Problems
 
 Try out all these codes with different images and observe their outputs.

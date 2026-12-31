@@ -6,7 +6,7 @@
 
 ## What is NLP (Natural Language Processing)?
 
-**Natural Language Processing (NLP)** is a branch of Artificial Intelligence that helps computers understand, interpret, and respond to human language — **both spoken and written**.
+**Natural Language Processing (NLP)** is a branch of Artificial Intelligence that helps computers understand, interpret, and respond to **human language — both spoken and written.**
 
 It allows machines to read text, hear speech, understand meaning, measure sentiment, and even generate human-like language.
 
@@ -19,65 +19,69 @@ It allows machines to read text, hear speech, understand meaning, measure sentim
 | 💬 **Chatbots & Virtual Assistants** | Systems that can converse with humans naturally. | ChatGPT, Siri, Alexa, Google Assistant. |
 | 🌐 **Language Translation** | Converts text or speech from one language to another. | Google Translate, Microsoft Translator. |
 | 😊 **Sentiment Analysis** | Detects emotions or opinions in text (positive, negative, neutral). | Analyzing tweets about a product or movie reviews. |
-| 📧 **Email Filtering** | Classifies emails as spam or important. | Gmail's spam detection system. |
+| 📧 **Email Filtering** | Classifies emails as spam or important. | Gmail’s spam detection system. |
 | 📰 **Text Summarization** | Automatically shortens long texts while keeping meaning. | News or research summary tools. |
-| 🔍 **Search Engines** | Understand user queries and match relevant results. | Google Search understanding "nearby restaurants open now." |
-| 🏥 **Healthcare Applications** | Analyzes clinical notes and medical reports. | Detecting diseases from doctor notes. |
+| 🔍 **Search Engines** | Understand user queries and match relevant results. | Google Search understanding *“nearby restaurants open now.”* |
+| ➕ **Healthcare Applications** | Analyzes clinical notes and medical reports. | Detecting diseases from doctor notes. |
 
 ---
 
 ## NLP Terminologies
 
-* **A token** is a single word, number, or symbol in a sentence.
-  * 👉 **Example:** `"I love AI"` $\rightarrow$ **Tokens:** `["I", "love", "AI"]`
+- A **token** is a single word, number, or symbol in a sentence.  
+  👉 **Example:** `"I love AI"` $\rightarrow$ Tokens: `["I", "love", "AI"]`
 
-* **The process of splitting text into tokens** (words or sentences).
-  * 👉 **Example:** `"AI is amazing!"` $\rightarrow$ `["AI", "is", "amazing", "!"]`
+- The process of **splitting text into tokens** (words or sentences).  
+  👉 **Example:** `"AI is amazing!"` $\rightarrow$ `["AI", "is", "amazing", "!"]`
 
-* **Stopwords**
-  Common words that are usually removed because they don't add much meaning.
-  * 👉 **Examples:** *the, is, and, in, on, at*
+- **Stopwords**  
+  Common words that are usually removed because they don't add much meaning.  
+  👉 **Examples:** *the, is, and, in, on, at*
 
-* **POS Tagging (Part of Speech)**
-  Finding the grammatical role of each word — noun, verb, adjective, etc.
-  * 👉 **Example:** `"NLP is fun"` $\rightarrow$ `NLP (noun)`, `is (verb)`, `fun (adjective)`
+- **POS Tagging (Part of Speech)**  
+  Finding the **grammatical role** of each word — noun, verb, adjective, etc.  
+  👉 **Example:** `"NLP is fun"` $\rightarrow$ `NLP (noun)`, `is (verb)`, `fun (adjective)`
 
-* **Bag of Words (BoW):** Representing text as word counts, ignoring grammar. $\rightarrow$ `"I love AI"` $\rightarrow$ `{"I": 1, "love": 1, "AI": 1}`
+- **Bag of Words (BoW)**  
+  Representing text as word counts, ignoring grammar.  
+  👉 **Example:** `"I love AI"` $\rightarrow$ `{I:1, love:1, AI:1}`
 
 ---
 
 ## What is Hugging Face?
 
-* **Hugging Face** is a company and open-source platform that provides powerful NLP tools and pre-trained AI models.
-It makes it easy for **anyone to use advanced deep learning models** (like BERT, GPT, T5, RoBERTa) for tasks such as:
-* Text classification (e.g., sentiment analysis)
-* Question answering
-* Translation
-* Text summarization
-* Chatbots and conversational AI
+- **Hugging Face** is a company and open-source platform that provides **powerful NLP tools and pre-trained AI models.**  
+  It makes it **easy for anyone to use advanced deep learning models** (like BERT, GPT, T5, RoBERTa) for tasks such as:
+  - Text classification (e.g., sentiment analysis)
+  - Question answering
+  - Translation
+  - Text summarization
+  - Chatbots and conversational AI
 
 ---
 
-## Transformers Library (by Hugging Face)
+### 🤖 Transformers Library (by Hugging Face)
 
-The **Transformers** library gives you access to **pre-trained AI models** for many NLP tasks — like translation, summarization, question answering, and sentiment analysis — **in just a few lines of code**.
+The **Transformers library** gives you access to **pre-trained AI models** for many **NLP tasks** — like translation, summarization, question answering, and sentiment analysis — **in just a few lines of code.**
 
-It's one of the easiest ways to use **state-of-the-art models** such as BERT, GPT, T5, and RoBERTa.
+It’s one of the easiest ways to use **state-of-the-art models** such as **BERT, GPT, T5, and RoBERTa.**
 
-### What is a `pipeline()`?
+---
+
+### ⚙️ What is a `pipeline()`?
 
 The `pipeline()` is a **shortcut function** that lets you perform a complete NLP task without worrying about model setup or tokenization.
 
 Think of it as a **ready-made tool** for a specific job:
 
-> 🧠 "You tell it the task — it does all the heavy work for you."
+> 🧠 *“You tell it the task — it does all the heavy work for you.”*
 
 ---
 
 ## Text Classification (Sentiment Analysis)
 
-**What it does:**
-Classifies text into categories — for example, whether a review is *positive* or *negative*.
+**What it does:**  
+Classifies text into categories — for example, whether a review is *positive or negative*.
 
 ```python
 from transformers import pipeline
@@ -88,7 +92,7 @@ print(result)
 ```
 
 **OUTPUT**
-```text
+```python
 [{'label': 'POSITIVE', 'score': 0.999}]
 ```
 
@@ -96,7 +100,7 @@ print(result)
 
 ## Question Answering
 
-**What it does:**
+**What it does:**  
 Finds the answer to a question from a given paragraph or passage.
 
 ```python
@@ -118,9 +122,9 @@ understand human language
 
 ---
 
-## Translation
+## Translation (English to French)
 
-**What it does:**
+**What it does:**  
 Translates text from one language to another.
 
 ```python
@@ -154,22 +158,21 @@ print(result[0]['translation_text'])
 
 **OUTPUT**
 ```text
-مجھ سے نئی چیزیں سیکھنا بہت پسند ہے۔
+مجھے نئی چیزیں سیکھنا بہت پسند ہے۔
 ```
 
 ---
 
 ## Text Summarization
 
-**What it does:**
+**What it does:**  
 Reduces a long text into a short summary while keeping the main idea.
 
 ```python
 from transformers import pipeline
 
 summarizer = pipeline("summarization")
-text = """Natural Language Processing enables computers to understand and respond to human language.
-It is used in chatbots, translation, sentiment analysis, and many AI applications."""
+text = """Natural Language Processing enables computers to understand and respond to human language. It is used in chatbots, translation, sentiment analysis, and many AI applications."""
 summary = summarizer(text, max_length=40, min_length=10, do_sample=False)
 print(summary[0]['summary_text'])
 ```
@@ -183,7 +186,7 @@ NLP helps computers understand and respond to human language in many application
 
 ## Chatbots and Conversational AI
 
-**What it does:**
+**What it does:**  
 Generates conversational replies like a chatbot.
 
 ```python

@@ -10,6 +10,7 @@ const MATERIAL = path.join(ROOT, 'AI Paper');
 const OUT = path.join(ROOT, 'data', 'notes.json');
 const key = process.env.GEMINI_API_KEY;
 const notes = [];
+const gemini503Count = Symbol.for('semfive-notes.gemini503Count');
 
 function add(source, text) {
   const clean = text.replace(/[\t ]+/g, ' ').trim();
@@ -18,18 +19,40 @@ function add(source, text) {
 
 async function transcribe(buffer) {
   const model = process.env.GEMINI_MODEL || 'gemini-3.8-flash';
-  const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-    method: 'POST',
-    headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
-    body: JSON.stringify({
-      contents: [{ parts: [
-        { text: 'Transcribe these AI course lecture notes faithfully. Preserve formulas, variable names, diagrams as concise descriptions, and worked steps.' },
-        { inlineData: { mimeType: 'application/pdf', data: buffer.toString('base64') } },
-      ] }],
-    }),
-  });
-  if (!response.ok) throw new Error(`Gemini ${response.status}`);
-  return (await response.json()).candidates?.[0]?.content?.parts?.map(part => part.text || '').join('') || '';
+  await new Promise(resolve => setTimeout(resolve, Number(process.env.INDEX_SCANNED_PDF_DELAY_MS || 8000)));
+  for (let attempt = 0; attempt < 3; attempt++) {
+    const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', 'x-goog-api-key': key },
+      body: JSON.stringify({
+        contents: [{ parts: [
+          { text: 'Transcribe these AI course lecture notes faithfully. Preserve formulas, variable names, diagrams as concise descriptions, and worked steps.' },
+          { inlineData: { mimeType: 'application/pdf', data: buffer.toString('base64') } },
+        ] }],
+      }),
+    });
+    if (response.ok) return (await response.json()).candidates?.[0]?.content?.parts?.map(part => part.text || '').join('') || '';
+    if (response.status === 503) {
+      globalThis[gemini503Count] = (globalThis[gemini503Count] || 0) + 1;
+      console.warn(`Gemini 503 response ${globalThis[gemini503Count]}/3 for this indexing run`);
+      if (globalThis[gemini503Count] >= 3) {
+        const error = new Error('Paused after 3 Gemini 503 responses; replace the API key before resuming.');
+        error.code = 'GEMINI_503_LIMIT';
+        throw error;
+      }
+    }
+    if (response.status === 401 || response.status === 403) {
+      const error = new Error(`Gemini ${response.status}: key or project access was denied; stopping the indexing run.`);
+      error.code = 'GEMINI_AUTH_ERROR';
+      throw error;
+    }
+    if (response.status === 503 && attempt < 2) {
+      await new Promise(resolve => setTimeout(resolve, 15000 * (attempt + 1)));
+      continue;
+    }
+    throw new Error(`Gemini ${response.status}`);
+  }
+  throw new Error('Gemini 503 after retries');
 }
 
 for (const relative of await fs.readdir(MATERIAL, { recursive: true })) {
@@ -46,11 +69,19 @@ for (const relative of await fs.readdir(MATERIAL, { recursive: true })) {
       if (scanned) {
         const transcriptFile = path.join(ROOT, 'data', 'transcripts', `${source}.md`);
         let transcript = await fs.readFile(transcriptFile, 'utf8').catch(() => '');
-        if (!transcript && key && process.env.INDEX_SCANNED_PDFS === 'true' && buffer.length < 14e6) {
-          transcript = await transcribe(buffer);
+        if ((!transcript || process.env.REFRESH_SCANNED_PDFS === 'true') && key && process.env.INDEX_SCANNED_PDFS === 'true' && buffer.length < 14e6) {
+          console.log('Transcribing scanned PDF:', source);
+          try {
+            const freshTranscript = await transcribe(buffer);
+            if (freshTranscript.trim()) transcript = freshTranscript;
+          } catch (error) {
+            if (error.code === 'GEMINI_503_LIMIT' || error.code === 'GEMINI_AUTH_ERROR') throw error;
+            if (!transcript) throw error;
+            console.warn('Could not refresh transcript; keeping saved copy:', source, error.message);
+          }
           if (transcript.trim()) {
             await fs.mkdir(path.dirname(transcriptFile), { recursive: true });
-            await fs.writeFile(transcriptFile, transcript);
+            if (!await fs.readFile(transcriptFile, 'utf8').then(saved => saved === transcript, () => false)) await fs.writeFile(transcriptFile, transcript);
             console.log('Saved transcript for', source);
           }
         }
@@ -63,6 +94,7 @@ for (const relative of await fs.readdir(MATERIAL, { recursive: true })) {
     else if (ext === '.md') add(source, buffer.toString('utf8'));
     else if (ext === '.docx') add(source, (await mammoth.extractRawText({ buffer })).value);
   } catch (error) {
+    if (error.code === 'GEMINI_503_LIMIT' || error.code === 'GEMINI_AUTH_ERROR') throw error;
     console.warn('Could not index', source, error.message);
   }
 }

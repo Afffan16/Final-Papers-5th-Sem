@@ -1,10 +1,12 @@
 # Programming for Artificial Intelligence
 ## Edge Detection Filters
+
 **Course Instructor:** Engr. Reema Qaiser Khan
 
 ---
 
 ## Agenda
+
 * Edge Detection
 * Canny Edge Detection
 * Laplacian Edge Detection
@@ -13,15 +15,19 @@
 
 ---
 
-## Edge Detection
-* **Edge detection** is the process of identifying boundaries or sudden intensity changes in an image.
-* It highlights object outlines and structural features.
-* **Benefits:** simplifies image analysis, reduces data size, and improves object recognition accuracy.
-* It's widely used in segmentation, feature extraction, and computer vision tasks.
+## Edge Detection Overview
+
+**Edge detection** is the process of identifying boundaries or sudden intensity changes in an image.  
+It highlights object outlines and structural features.  
+
+* **Benefits:** simplifies image analysis, reduces data size, and improves object recognition accuracy.  
+* It’s widely used in segmentation, feature extraction, and computer vision tasks.
 
 ---
 
 ## Canny Edge Detection
+
+### Python Implementation
 
 ```python
 import cv2
@@ -45,11 +51,15 @@ plt.imshow(edges, cmap='gray')
 plt.show()
 ```
 
-* **Diagram:** Two side-by-side plots titled "Original Image" showing a grayscale car and "Canny Edge Detection" showing the outlined edges of the car on a black background.
+> **Output Description:** Two side-by-side plots: 
+> 1. **Original Image**: Grayscale image of a car on a white background.
+> 2. **Canny Edge Detection**: Sharp, thin binary white edge outlines of the car against a solid black background.
 
 ---
 
 ## Sobel Edge Detection
+
+### Python Implementation
 
 ```python
 import cv2
@@ -78,11 +88,15 @@ plt.imshow(sobel_combined, cmap='gray')
 plt.show()
 ```
 
-* **Diagram:** Two side-by-side plots titled "Original Image" and "Sobel Edge Detection" showing gradient-based edges of the car.
+> **Output Description:** Two side-by-side plots: 
+> 1. **Original Image**: Grayscale car image.
+> 2. **Sobel Edge Detection**: Edge boundaries of the car highlighted with variable intensity gradients on a black background.
 
 ---
 
 ## Laplacian Edge Detection
+
+### Python Implementation
 
 ```python
 import cv2, matplotlib.pyplot as plt
@@ -93,11 +107,15 @@ plt.imshow(edges, cmap='gray');
 plt.title('Laplacian Edge'); plt.show()
 ```
 
-* **Diagram:** Two plots showing the "Original Image" and the "Laplacian Edge" output with gray-level gradient transitions.
+> **Output Description:** Two side-by-side plots:
+> 1. **Original Image**: Grayscale image of a car.
+> 2. **Laplacian Edge**: Second-derivative edge response displaying fine edge details over a neutral gray background.
 
 ---
 
-## Laplacian of Gaussian (LoG) Edge Detection
+## Laplacian of Gaussain (LoG) Edge Detection
+
+### Python Implementation
 
 ```python
 import cv2, matplotlib.pyplot as plt
@@ -111,9 +129,12 @@ plt.title('Laplacian of Gaussian (LoG)')
 plt.show()
 ```
 
-* **Diagram:** Two plots showing the "Original Image" and the blurred, second-derivative "Laplacian of Gaussian (LoG)" edge-detected car.
+> **Output Description:** Two side-by-side plots:
+> 1. **Original Image**: Grayscale car image.
+> 2. **Laplacian of Gaussian (LoG)**: Edges highlighted over a gray background, smoother and with less high-frequency noise compared to the standard Laplacian.
 
 ---
 
 ## Problems
-* Try out all these codes with different images and observe their outputs.
+
+**Try out all these codes with different images and observe their outputs.**
