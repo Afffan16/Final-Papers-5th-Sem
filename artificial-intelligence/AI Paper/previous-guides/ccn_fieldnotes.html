@@ -1,0 +1,2852 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f0e6">
+  <title>Theory, made teachable · CCN Fieldnotes</title>
+  <style>
+:root {
+  color-scheme: light;
+  --paper: oklch(96% .025 99);
+  --sheet: oklch(98.7% .012 100);
+  --ink: oklch(26% .035 157);
+  --muted: oklch(48% .035 150);
+  --line: oklch(84% .035 96);
+  --moss: oklch(39% .075 151);
+  --rust: oklch(56% .15 38);
+  --gold: oklch(77% .09 91);
+  --measure: 76ch;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: 'Avenir Next', 'Segoe UI', sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+}
+a { color: var(--moss); text-underline-offset: .18em; }
+a:hover { color: var(--rust); }
+.progress-track { position: fixed; inset: 0 0 auto; z-index: 20; height: 3px; background: transparent; }
+.progress-fill { width: 0; height: 100%; background: var(--rust); transition: width .12s linear; }
+.site-header {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 1.1rem clamp(1.1rem, 4vw, 4.6rem);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+.brand { color: var(--ink); text-decoration: none; font-size: .78rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+.brand::before { content: ''; display: inline-block; width: .55rem; height: .55rem; margin-right: .7rem; background: var(--rust); border-radius: 50%; vertical-align: .02rem; }
+.topnav { display: flex; gap: clamp(.7rem, 2vw, 1.8rem); align-items: center; }
+.topnav a { text-decoration: none; color: var(--muted); font-size: .82rem; font-weight: 650; }
+.topnav a[aria-current='page'] { color: var(--rust); }
+.hero {
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: clamp(3.3rem, 8vw, 7.5rem) clamp(1.1rem, 8vw, 9rem) clamp(2.7rem, 5vw, 4.4rem);
+  position: relative;
+  border-bottom: 1px solid var(--line);
+}
+.hero::after { content: ''; position: absolute; right: clamp(1.2rem, 6vw, 7rem); top: 22%; width: clamp(5rem, 12vw, 10rem); aspect-ratio: 1; border: 1px solid var(--gold); border-radius: 50%; opacity: .75; pointer-events: none; }
+.eyebrow { margin: 0 0 1rem; color: var(--rust); font-size: .72rem; font-weight: 800; letter-spacing: .19em; text-transform: uppercase; }
+.hero h1 { max-width: 900px; margin: 0; font: 500 clamp(2.8rem, 7vw, 6.8rem)/.98 'Iowan Old Style', 'Palatino Linotype', Georgia, serif; letter-spacing: -.045em; }
+.hero p { max-width: 58ch; margin: 1.5rem 0 0; color: var(--muted); font-size: clamp(1rem, 1.5vw, 1.2rem); }
+.hero-meta { margin-top: 2rem; display: flex; gap: .8rem; align-items: center; color: var(--muted); font-size: .74rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.hero-meta .slash { color: var(--rust); }
+.reader { max-width: 1380px; margin: 0 auto; padding: 2.5rem clamp(1.1rem, 4vw, 4.6rem) 7rem; display: grid; grid-template-columns: minmax(190px, 240px) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5.5rem); align-items: start; }
+.rail { position: sticky; top: 1.3rem; max-height: calc(100vh - 2.6rem); overflow: auto; padding: .5rem 1.1rem 1.5rem 0; border-right: 1px solid var(--line); scrollbar-width: thin; }
+.rail-label { margin: 0 0 1rem; color: var(--rust); font-size: .68rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+.rail nav { display: grid; gap: .18rem; }
+.rail nav a { padding: .33rem .6rem .33rem 0; color: var(--muted); text-decoration: none; font-size: .82rem; line-height: 1.35; }
+.rail nav a.sub { padding-left: .75rem; font-size: .74rem; }
+.rail nav a:hover, .rail nav a.active { color: var(--rust); }
+.rail-tools { margin-top: 1.4rem; display: flex; gap: .55rem; flex-wrap: wrap; }
+button, .button-link { appearance: none; border: 1px solid var(--line); background: transparent; color: var(--ink); padding: .55rem .75rem; font: inherit; font-size: .75rem; font-weight: 700; text-decoration: none; cursor: pointer; }
+button:hover, .button-link:hover { border-color: var(--rust); color: var(--rust); }
+.document { min-width: 0; max-width: 930px; }
+.markdown-body { max-width: var(--measure); }
+.markdown-body > h1 { margin: 0 0 1.8rem; font: 500 clamp(2rem, 4vw, 3.7rem)/1.04 'Iowan Old Style', 'Palatino Linotype', Georgia, serif; letter-spacing: -.035em; }
+.markdown-body h2 { margin: 3.8rem 0 1rem; padding-top: 1.2rem; border-top: 1px solid var(--line); font: 600 clamp(1.55rem, 2.6vw, 2.2rem)/1.15 'Iowan Old Style', 'Palatino Linotype', Georgia, serif; letter-spacing: -.02em; scroll-margin-top: 1rem; }
+.markdown-body h3 { margin: 2.25rem 0 .55rem; font-size: 1.12rem; line-height: 1.3; scroll-margin-top: 1rem; }
+.markdown-body p, .markdown-body li { max-width: var(--measure); }
+.markdown-body p { margin: .75rem 0 1rem; }
+.markdown-body ul, .markdown-body ol { padding-left: 1.3rem; margin: .7rem 0 1.4rem; }
+.markdown-body li { padding-left: .2rem; margin: .35rem 0; }
+.markdown-body strong { color: var(--ink); }
+.markdown-body blockquote { max-width: 68ch; margin: 1.5rem 0; padding: .65rem 1.2rem; border-left: 3px solid var(--rust); background: color-mix(in oklch, var(--gold) 14%, var(--sheet)); color: var(--ink); }
+.markdown-body blockquote p { margin: .35rem 0; }
+.markdown-body table { width: 100%; border-collapse: collapse; margin: 1.5rem 0 2rem; font-size: .88rem; line-height: 1.5; }
+.markdown-body th { color: var(--moss); text-align: left; font-size: .75rem; letter-spacing: .04em; }
+.markdown-body th, .markdown-body td { padding: .7rem .65rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.markdown-body tr:nth-child(even) td { background: color-mix(in oklch, var(--sheet) 64%, transparent); }
+.markdown-body code { font-family: 'Cascadia Code', 'SFMono-Regular', Consolas, monospace; font-size: .88em; color: var(--moss); background: color-mix(in oklch, var(--gold) 18%, var(--sheet)); padding: .08rem .25rem; }
+.markdown-body pre { overflow-x: auto; margin: 1.1rem 0 1.7rem; padding: 1.1rem 1.2rem; background: oklch(31% .045 155); color: oklch(93% .02 99); border-left: 3px solid var(--rust); line-height: 1.55; }
+.markdown-body pre code { padding: 0; color: inherit; background: transparent; font-size: .83rem; }
+.markdown-body pre.mermaid { background: var(--sheet); border: 1px solid var(--line); border-left: 3px solid var(--moss); color: var(--ink); }
+.markdown-body pre.mermaid svg { max-width: 100%; height: auto; }
+.markdown-body hr { margin: 3rem 0; border: 0; border-top: 1px solid var(--line); }
+.doc-section { margin: 0 0 5rem; }
+.doc-section + .doc-section { padding-top: 1rem; border-top: 3px solid var(--moss); }
+.doc-kicker { color: var(--rust); font-size: .7rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+.home-main { max-width: 1380px; margin: 0 auto; padding: 2.2rem clamp(1.1rem, 8vw, 9rem) 6rem; }
+.home-intro { display: grid; grid-template-columns: 1fr minmax(230px, 330px); gap: 3rem; align-items: end; margin: 1rem 0 3.5rem; }
+.home-intro p { max-width: 60ch; color: var(--muted); font-size: 1.1rem; }
+.side-note { padding: 1rem 0 1rem 1.2rem; border-left: 2px solid var(--rust); color: var(--muted); font-size: .85rem; }
+.path-list { border-top: 1px solid var(--line); }
+.path-row { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) minmax(150px, 240px); gap: 1.2rem; align-items: center; padding: 1.45rem 0; border-bottom: 1px solid var(--line); text-decoration: none; color: var(--ink); transition: padding-left .2s ease, color .2s ease; }
+.path-row:hover { padding-left: .55rem; color: var(--rust); }
+.path-number { color: var(--rust); font: 500 2rem/1 Georgia, serif; }
+.path-row h2 { margin: 0; font: 500 clamp(1.5rem, 3vw, 2.3rem)/1.12 'Iowan Old Style', 'Palatino Linotype', Georgia, serif; }
+.path-row p { margin: .35rem 0 0; color: var(--muted); font-size: .9rem; }
+.path-detail { color: var(--muted); font-size: .78rem; text-align: right; }
+.footer { border-top: 1px solid var(--line); padding: 1.5rem clamp(1.1rem, 4vw, 4.6rem); color: var(--muted); font-size: .75rem; }
+.footer-inner { max-width: 1380px; margin: 0 auto; display: flex; justify-content: space-between; gap: 1rem; }
+.loading-note { color: var(--muted); font-style: italic; }
+.offline-note { margin: 1rem 0; padding: .8rem 1rem; border-left: 3px solid var(--rust); background: var(--sheet); color: var(--muted); font-size: .85rem; }
+@media (max-width: 760px) {
+  .site-header { align-items: flex-start; gap: 1rem; flex-direction: column; }
+  .topnav { width: 100%; overflow-x: auto; padding-bottom: .15rem; }
+  .hero { padding-top: 3rem; }
+  .hero::after { opacity: .25; top: 12%; }
+  .reader { grid-template-columns: 1fr; gap: 1.4rem; padding-top: 1rem; }
+  .rail { position: static; max-height: none; padding: .8rem 0; border-right: 0; border-bottom: 1px solid var(--line); }
+  .rail nav { display: flex; gap: .2rem .8rem; overflow-x: auto; padding-bottom: .45rem; }
+  .rail nav a { flex: 0 0 auto; }
+  .rail nav a.sub { padding-left: 0; }
+  .rail-tools { margin-top: .55rem; }
+  .home-intro { grid-template-columns: 1fr; gap: .5rem; }
+  .path-row { grid-template-columns: 2.8rem minmax(0, 1fr); gap: .8rem; }
+  .path-detail { grid-column: 2; text-align: left; }
+  .markdown-body table { display: block; overflow-x: auto; }
+  .footer-inner { flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+@media print {
+  body { background: white; }
+  .site-header, .rail, .progress-track, .rail-tools, .hero::after, .footer { display: none !important; }
+  .hero { padding: 1rem 0; border: 0; }
+  .reader { display: block; padding: 0; }
+  .markdown-body { max-width: none; }
+  .markdown-body h2 { break-before: page; }
+}
+</style>
+  <script defer src="https://cdn.jsdelivr.net/npm/marked/lib/marked.umd.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mermaid@13/dist/mermaid.min.js"></script>
+  
+</head>
+<body>
+<div id="app" style="display:contents"></div>
+<template id="tpl-home">
+  <header class="site-header">
+    <a class="brand" href="#page-home">CCN · Fieldnotes</a>
+    <nav class="topnav" aria-label="Study sections"><a href="#page-theory">Theory</a><a href="#page-numericals">Numericals</a><a href="#page-review">Review kit</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">A focused study desk / computer communication and networking</p>
+      <h1>Make the network make sense.</h1>
+      <p>Start with the basic pieces, see how they connect, then solve the calculations with the steps left visible.</p>
+      <div class="hero-meta"><span>Beginner path</span><span class="slash">/</span><span>Concepts to exam practice</span></div>
+    </section>
+    <section class="home-main">
+      <div class="home-intro">
+        <div><p class="eyebrow">Choose a place to begin</p><p>Read the theory in topic order. Move to numericals when you can explain the rule in your own words. Use the review room to check recall and practice under time.</p></div>
+        <aside class="side-note">The diagrams and worked examples are included in the pages. You can print any guide from its top navigation.</aside>
+      </div>
+      <nav class="path-list" aria-label="Study path">
+        <a class="path-row" href="#page-theory"><span class="path-number">01</span><span><h2>Theory</h2><p>Frames, access methods, errors, IP, routing, and transport.</p></span><span class="path-detail">Build the mental model →</span></a>
+        <a class="path-row" href="#page-numericals"><span class="path-number">02</span><span><h2>Numericals</h2><p>Question → givens → method → full working → answer.</p></span><span class="path-detail">Learn each solution pattern →</span></a>
+        <a class="path-row" href="#page-review"><span class="path-number">03</span><span><h2>Review room</h2><p>Formulas, diagrams, questions, mock exam, and quick revision.</p></span><span class="path-detail">Recall and rehearse →</span></a>
+      </nav>
+    </section>
+  </main>
+  <footer class="footer"><div class="footer-inner"><span>CCN Fieldnotes</span><span>Calm pages for concentrated study</span></div></footer>
+</template>
+<template id="tpl-theory">
+  <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+  <header class="site-header">
+    <a class="brand" href="#page-home">CCN · Fieldnotes</a>
+    <nav class="topnav" aria-label="Study sections"><a href="#page-home">Home</a><a href="#page-theory" aria-current="page">Theory</a><a href="#page-numericals">Numericals</a><a href="#page-review">Review kit</a></nav>
+  </header>
+  <section class="hero">
+    <p class="eyebrow">01 / Understand the network</p>
+    <h1>Theory, made teachable</h1>
+    <p>Follow data from a single link to a full route, then learn how addressing, error control, and transport fit together.</p>
+    <div class="hero-meta"><span>Start from zero</span><span class="slash">/</span><span>Learn · work · review</span></div>
+  </section>
+  <main class="reader">
+    <aside class="rail">
+      <p class="rail-label">IN THIS GUIDE</p>
+      <nav id="toc" aria-label="Contents"><span class="loading-note">Building contents…</span></nav>
+      <div class="rail-tools"><button type="button" onclick="window.print()">Print guide</button></div>
+    </aside>
+    <div class="document" id="document"><section class="doc-section" id="doc-theory"><div class="markdown-body" data-render="theory"><p class="loading-note">Preparing the guide…</p></div><script type="text/markdown" data-source="theory"># Computer Communication and Networking
+## Complete beginner theory notes
+
+These notes are designed to stand on their own. They explain the ideas from the beginning, define the vocabulary, and include diagrams that can be studied directly here.
+
+## Contents
+
+1. [How data moves through a network](#1-how-data-moves-through-a-network)
+2. [Link addresses and ARP](#2-link-addresses-and-arp)
+3. [Sharing a communication channel](#3-sharing-a-communication-channel)
+4. [CDMA and Walsh codes](#4-cdma-and-walsh-codes)
+5. [Line coding](#5-line-coding)
+6. [Detecting and correcting errors](#6-detecting-and-correcting-errors)
+7. [IPv4 addressing and subnetting](#7-ipv4-addressing-and-subnetting)
+8. [NAT](#8-nat)
+9. [Routing](#9-routing)
+10. [Transport: ports, UDP, TCP, and SCTP](#10-transport-ports-udp-tcp-and-sctp)
+11. [Exam answer patterns](#11-exam-answer-patterns)
+
+## Topic and subtopic map
+
+| Main topic | Subtopics taught here |
+|---|---|
+| Network foundations | hosts, routers, links, datagrams, frames, encapsulation |
+| Local addressing | unicast/multicast/broadcast, MAC addresses, ARP, next hop |
+| Medium access | channelization, ALOHA, CSMA variants, controlled access, CDMA/Walsh correlation |
+| Signal representation | NRZ-L, NRZI, RZ, Manchester, differential Manchester, AMI, pseudoternary |
+| Error control | datawords/codewords, Hamming distance, minimum distance, linear/cyclic codes, parity, CRC |
+| IP addressing | IPv4 octets, historical classes, masks, CIDR, network/broadcast/usable ranges, VLSM |
+| Address translation | NAT mappings, ports, private and link-local ranges |
+| Routing | least-cost paths, AS and ISP structure, distance vector, link state, flooding, Dijkstra |
+| Transport | ports and sockets, multiplex/demultiplex, UDP queues/checksum, TCP flags/ACKs/windows, SCTP streams and multihoming |
+| Exam technique | definitions, comparisons, numerical layout, labeled diagrams |
+
+---
+
+## 1. How data moves through a network
+
+A network is a collection of devices that exchange information. A **host** is an end device, such as a laptop or server. A **router** connects networks and forwards traffic between them. A **link** is one local connection between devices.
+
+The network layer prepares an **IP datagram** for travel from the source host to the destination host. The data-link layer puts that datagram inside a **frame** so it can cross one particular link. A frame is like a shipping box for one leg of a trip. At a router, the incoming frame is removed and a new frame is made for the next link. The datagram continues toward the same final IP destination.
+
+```mermaid
+flowchart LR
+    A[Host A] -->|Frame A to R1<br/>contains IP datagram A to B| R1[Router 1]
+    R1 -->|New frame R1 to R2<br/>same IP datagram A to B| R2[Router 2]
+    R2 -->|New frame R2 to B<br/>same IP datagram A to B| B[Host B]
+```
+
+### Important terms
+
+- **Frame:** data-link unit sent over one link.
+- **Datagram:** network-layer packet that can travel across multiple links.
+- **Hop:** one step from a device to its directly connected neighbor.
+- **Encapsulation:** wrapping data from one layer in the header used by the layer below it.
+- **Decapsulation:** removing a layer’s wrapper to inspect or deliver the contained data.
+
+### Why the frame changes at a router
+
+The next link may use different hardware addresses and a different frame format. The router therefore takes the IP datagram out of the old frame and places it in a frame addressed to the next hop. The local link addresses change from hop to hop; the source and destination IP addresses normally describe the end-to-end trip.
+
+> **Memorize:** A frame crosses one link. An IP datagram can cross many links.
+
+---
+
+## 2. Link addresses and ARP
+
+Devices on a local network need a link-layer address to deliver a frame. On Ethernet, this is commonly called a **MAC address**. An IP address identifies a network-layer interface; a MAC address is used for local frame delivery.
+
+### Unicast, multicast, and broadcast
+
+- **Unicast:** one sender to one receiver.
+- **Multicast:** one sender to a selected group.
+- **Broadcast:** one sender to all devices on the local network.
+
+### What ARP does
+
+**ARP**, the Address Resolution Protocol, finds the local link-layer address associated with an IPv4 address. It is needed because an application can know an IP destination while the link layer still needs a local frame destination.
+
+```mermaid
+sequenceDiagram
+    participant S as Sender
+    participant L as Other local devices
+    participant T as Target
+    S->>L: ARP request: who has target IP?
+    L-->>S: Other devices ignore the request
+    T-->>S: ARP reply: target IP is at this MAC address
+    S->>T: Frame sent to the learned MAC address
+```
+
+If the destination is on another network, the sender does not ask ARP for the distant host’s MAC address. It asks for the MAC address of the **next-hop router**, usually the default gateway. The router handles the next step.
+
+> **Exam definition:** ARP maps a local next-hop IPv4 address to a link-layer address.
+
+---
+
+## 3. Sharing a communication channel
+
+If several devices share one channel, their signals can overlap. A **medium access control (MAC) method** determines when and how each device may transmit.
+
+### Three families of access methods
+
+```mermaid
+flowchart TD
+    M[Shared channel access] --> C[Channelization]
+    M --> R[Random access]
+    M --> K[Controlled access]
+    C --> F[FDMA: divide frequency]
+    C --> T[TDMA: divide time]
+    C --> D[CDMA: divide by code]
+    R --> A[ALOHA]
+    R --> S[CSMA]
+    S --> CD[CSMA/CD: detect a collision]
+    S --> CA[CSMA/CA: try to avoid a collision]
+    K --> P[Polling]
+    K --> Q[Reservation]
+    K --> Tok[Token passing]
+```
+
+### Channelization
+
+Channelization divides the communication resource in advance.
+
+- **FDMA**, Frequency Division Multiple Access, assigns different frequency bands.
+- **TDMA**, Time Division Multiple Access, assigns different time slots.
+- **CDMA**, Code Division Multiple Access, assigns different codes. Several users can transmit at the same time and frequency; the receiver separates them by code.
+
+### Random access methods
+
+In random access, a device contends for the channel when it has data.
+
+**Pure ALOHA** sends immediately. Since a sender does not wait for a shared slot boundary, transmissions can overlap easily. Its ideal maximum successful throughput is about 18% of channel capacity.
+
+**Slotted ALOHA** allows a sender to start only at the beginning of a time slot. This reduces the overlap window. Its ideal maximum successful throughput is about 36%.
+
+**CSMA**, Carrier Sense Multiple Access, means “listen before transmitting.” A device senses the channel and transmits if it seems idle. Two devices can still collide: a distant device’s signal takes time to arrive, so both devices may sense silence and start.
+
+**CSMA/CD**, Collision Detection, is commonly associated with traditional shared wired Ethernet. A device senses, transmits, listens for a collision, stops when it detects one, and retries after a random backoff delay.
+
+**CSMA/CA**, Collision Avoidance, is used in wireless networking. Since a wireless sender may not hear every other sender, it tries to reduce the chance of a collision before sending. A common exchange is RTS, CTS, then data:
+
+```mermaid
+sequenceDiagram
+    participant S as Wireless sender
+    participant R as Receiver
+    participant N as Nearby stations
+    S->>R: RTS (request to send)
+    R-->>S: CTS (clear to send)
+    R-->>N: Reservation can be heard by nearby stations
+    Note over N: Nearby stations wait
+    S->>R: Data
+```
+
+### Controlled access methods
+
+- **Reservation:** devices request future slots; the system assigns them.
+- **Polling:** a master asks devices in turn whether they need to transmit.
+- **Token passing:** a control message called a token circulates. Only the station holding the token may transmit.
+
+### Comparison to remember
+
+| Method | Main idea | Main limitation or benefit |
+|---|---|---|
+| ALOHA | Transmit without first sensing | Simple, but collisions waste capacity |
+| CSMA | Listen before transmitting | Collisions remain possible because signals take time to travel |
+| CSMA/CD | Detect a collision and stop | Collision detection works in the relevant wired setup |
+| CSMA/CA | Reduce collision chance before sending | Wireless stations reserve/defer, but collisions are not made impossible |
+| Polling | Master gives turns | Central controller and polling overhead are needed |
+| Token passing | Token grants permission | A lost or delayed token can disrupt access |
+
+> **Common exam mix-up:** CSMA/CD detects collisions. CSMA/CA attempts to avoid them.
+
+---
+
+## 4. CDMA and Walsh codes
+
+CDMA lets users share a channel by assigning each user a chip sequence called a **code**. A chip is one element of the code, commonly +1 or −1. Codes are chosen to be **orthogonal**: the dot product of two different codes is zero.
+
+For a code of length N:
+
+- Bit 1 sends the code.
+- Bit 0 sends the negative of the code.
+- An idle user contributes all zeroes.
+- The channel adds all users’ chips position by position.
+
+To decode one user, the receiver multiplies the combined signal chip by chip by that user’s code, adds the products, and divides by N. Other orthogonal users cancel out.
+
+```mermaid
+flowchart LR
+    A[User A symbol × code A] --> SUM[Add chip values position by position]
+    B[User B symbol × code B] --> SUM
+    C[User C symbol × code C] --> SUM
+    SUM --> S[Combined signal S]
+    S --> DOT[Multiply by desired user code and sum]
+    DOT --> DIV[Divide by number of chips N]
+    DIV --> OUT[+1 means bit 1, −1 means bit 0, 0 means idle]
+```
+
+### Four-chip Walsh codes
+
+The four codes used in the examples are:
+
+| Code | Chips |
+|---|---|
+| C1 | [+1, +1, +1, +1] |
+| C2 | [+1, −1, +1, −1] |
+| C3 | [+1, +1, −1, −1] |
+| C4 | [+1, −1, −1, +1] |
+
+Each code has dot product 4 with itself and 0 with every other code. This is what allows the receiver to separate simultaneous users.
+
+### How to decode
+
+Suppose the combined signal is S=[+2,−2,+2,+2] and the receiver wants user C2.
+
+```text
+S · C2 = (2×1) + (−2×−1) + (2×1) + (2×−1)
+       = 2 + 2 + 2 − 2
+       = 4
+
+Decoded symbol = 4 / 4 chips = +1
+Therefore the user sent bit 1.
+```
+
+The sign matters: +1 means bit 1; −1 means bit 0. A result of zero means that user was idle.
+
+> **Common mistakes:** Forgetting to divide by N; failing to negate a code for bit 0; treating −1 as bit 1.
+
+---
+
+## 5. Line coding
+
+Bits are written as zeroes and ones, but a physical link carries changing voltage. **Line coding** defines how bits become voltage levels and transitions.
+
+```mermaid
+flowchart LR
+    B[Bit sequence] --> E[Line-code rule]
+    E --> V[Voltage levels and transitions on the link]
+    V --> D[Receiver applies the same rule to recover bits]
+```
+
+### Schemes in the course
+
+- **NRZ-L:** Non-Return-to-Zero-Level assigns a voltage level to each bit value. The level stays through the bit interval.
+- **NRZI:** Non-Return-to-Zero-Invert uses a change in level to represent a bit value. In the course convention, a 1 causes inversion. Always follow the convention stated in the problem.
+- **RZ:** Return-to-Zero returns to zero voltage within the bit interval.
+- **Manchester:** has a transition in the middle of every bit. This provides a timing transition as well as data representation.
+- **Differential Manchester:** also has a middle transition; a transition or no transition at the start of the bit represents the data value, depending on the convention.
+- **AMI:** Alternate Mark Inversion represents successive 1s with alternating positive and negative pulses. A 0 has zero voltage.
+- **Pseudoternary:** successive 0s alternate between positive and negative pulses. A 1 has zero voltage.
+
+### Simple waveform guide
+
+```text
+Bit interval:       | first half | second half |
+Manchester:         |    high    |     low     |  middle transition
+AMI, bit 1 example: |     +V     |             |  next 1 uses −V
+AMI, bit 0 example: |     0 V    |             |
+```
+
+The first voltage and the exact Manchester transition convention can differ between textbooks. For a waveform question, copy the convention and input bit string given. Clearly mark bit boundaries and voltage levels.
+
+---
+
+## 6. Detecting and correcting errors
+
+Signals can be damaged in transit. An **error** occurs when one or more received bits differ from the transmitted bits. A **single-bit error** changes one bit. A **burst error** affects a run of bits.
+
+Error-control systems add **redundancy**, extra bits that help the receiver check the data. A **dataword** is the original information. A **codeword** is the dataword plus check bits. Not every possible bit pattern is necessarily a valid codeword.
+
+### Hamming distance
+
+The Hamming distance between two equal-length bit strings is the number of positions where they differ. XOR makes the differing positions visible: equal bits produce 0 and different bits produce 1.
+
+```text
+Word A: 101101
+Word B: 100111
+XOR:    001010  → two 1s → distance 2
+```
+
+The **minimum distance**, dmin, is the smallest Hamming distance between any two valid codewords.
+
+- To guarantee detection of s errors: `dmin ≥ s + 1`.
+- To guarantee correction of s errors: `dmin ≥ 2s + 1`.
+
+Detection means the receiver knows a word is invalid. Correction means the receiver can determine which valid word was probably sent. Correction requires a larger distance because the receiver must choose among multiple possible valid words.
+
+### Linear and cyclic codes
+
+A code is **linear** if XOR of any two valid codewords is another valid codeword. A code is **cyclic** if a circular shift of every codeword is also a valid codeword. These are separate properties; a code may be linear without being cyclic.
+
+### Parity
+
+Parity adds one check bit. With **even parity**, choose the parity bit so the total number of ones is even. With **odd parity**, make the total odd.
+
+Parity detects any odd number of bit flips, including one flip. It can miss an even number of flips. A single parity bit cannot tell which bit is wrong.
+
+**Two-dimensional parity** arranges bits in rows and columns and adds parity checks in both directions. If exactly one bit changes, one row check and one column check fail; their intersection identifies the changed bit. The course material describes detection of up to three errors, while some four-error patterns can escape detection. Multiple errors can also produce ambiguous row and column patterns.
+
+### CRC
+
+**CRC**, Cyclic Redundancy Check, is an error-detection method based on modulo-2 division. Modulo-2 subtraction is XOR: there are no borrows. The sender and receiver use the same **generator** bit string.
+
+```mermaid
+flowchart TD
+    DATA[Original data bits] --> APP[Append r zero bits]
+    APP --> DIV[Divide by generator using XOR]
+    DIV --> REM[Keep the r-bit remainder]
+    DATA --> JOIN[Append remainder to original data]
+    REM --> JOIN
+    JOIN --> SEND[Transmit codeword]
+    SEND --> CHECK[Receiver divides by same generator]
+    CHECK -->|zero remainder| ACCEPT[No error detected]
+    CHECK -->|nonzero remainder| REJECT[Error detected]
+```
+
+If the generator has degree r, append r zeroes before division. The final r bits of the division are the remainder. Replace the appended zeroes with that remainder to make the codeword. At the receiver, divide the received codeword by the generator. A zero remainder means **no error was detected**; it does not prove that no error occurred, because some errors can produce a zero remainder.
+
+### CRC division habits
+
+1. Align the generator under the leftmost 1 of the current dividend.
+2. XOR the aligned strings.
+3. Move to the next remaining 1 and align again.
+4. Stop when fewer bits remain than the generator length.
+5. Preserve leading zeroes in the remainder so it has exactly r bits.
+
+---
+
+## 7. IPv4 addressing and subnetting
+
+An IPv4 address contains 32 bits, written as four 8-bit **octets**. Each octet ranges from 0 to 255. The place values in an octet are:
+
+```text
+Bit position:  128  64  32  16   8   4   2   1
+Example bits:    1   1   0   0   0   0   0   1  = 193
+```
+
+### Network and host portions
+
+A **prefix** `/p` says that the first p bits identify the network. The remaining bits identify an address within that network.
+
+```mermaid
+flowchart LR
+    IP[32-bit IPv4 address] --> N[First p bits: network portion]
+    IP --> H[Remaining 32−p bits: host portion]
+    N --> NET[Network address: host bits all zero]
+    H --> BC[Broadcast address: host bits all one]
+```
+
+If the prefix is `/p`, the number of host bits is `h=32−p`. The block contains `2^h` addresses. In a typical IPv4 subnet, the all-zero host value is the network address and the all-one host value is the broadcast address, leaving `2^h−2` usable host addresses.
+
+### CIDR example
+
+For `167.199.170.82/27`:
+
+1. Host bits: `32−27=5`.
+2. Block size: `2^5=32` addresses.
+3. The final octet is 82. Aligned 32-address blocks include 64–95; 82 falls in that block.
+4. Network: `167.199.170.64`.
+5. Broadcast: `167.199.170.95`.
+6. Usable addresses: `.65` through `.94`, 30 total.
+
+### VLSM
+
+**VLSM**, Variable Length Subnet Masking, uses different subnet sizes for different needs. It avoids wasting a large equal-sized subnet for every group.
+
+```mermaid
+flowchart TD
+    R[List subnet requests] --> SORT[Sort largest to smallest]
+    SORT --> SIZE[Choose smallest power-of-two block that fits]
+    SIZE --> PREFIX[Convert block size to prefix]
+    PREFIX --> ALIGN[Place at a correctly aligned address]
+    ALIGN --> RANGE[Find network, usable range, broadcast]
+    RANGE --> CHECK[Check parent range and overlap]
+```
+
+For ordinary usable-host requests, include the network and broadcast addresses when choosing a block. Round up to the next power of two. For example, 25 usable hosts need at least 27 total addresses, so the block size is 32 and the prefix is `/27`.
+
+### Classful address ranges
+
+The historical classes are identified by the first octet:
+
+| Class | First-octet range | General purpose |
+|---|---:|---|
+| A | 0–127 | historical unicast range |
+| B | 128–191 | historical unicast range |
+| C | 192–223 | historical unicast range |
+| D | 224–239 | multicast |
+| E | 240–255 | reserved/experimental |
+
+The historical default masks are A `/8`, B `/16`, and C `/24`. Modern routing uses CIDR prefixes rather than relying on class boundaries.
+
+---
+
+## 8. NAT
+
+**NAT**, Network Address Translation, changes address information as packets pass through a border router. It allows devices using internal addresses to communicate through a public address.
+
+Because many internal applications may share one public IP address, the NAT device tracks ports too. It records a mapping between an internal address and port and a public address and port. When a reply comes back, the mapping tells the router which internal process should receive it.
+
+The common RFC 1918 private IPv4 ranges are `10.0.0.0/8`, `172.16.0.0/12`, and `192.168.0.0/16`. The `169.254.0.0/16` block is link-local, not RFC 1918 private space.
+
+```mermaid
+flowchart LR
+    PC[Internal host<br/>private IP:port] -->|outgoing packet| NAT[NAT router<br/>mapping table]
+    NAT -->|translated public IP:port| WEB[External server]
+    WEB -->|reply to public mapping| NAT
+    NAT -->|lookup mapping then restore internal destination| PC
+```
+
+The address block `169.254.0.0/16` is link-local, used for local automatic addressing. It is not one of the RFC 1918 private ranges, even if a lecture list groups it with private-use addresses.
+
+---
+
+## 9. Routing
+
+Routing chooses paths through a network. Model routers as graph nodes and links as edges with costs. A path’s total cost is the sum of its edge costs. The **least-cost path** has the smallest total.
+
+End devices reach an **access ISP** through a local network. ISPs interconnect so traffic can travel between networks. Routers use a **routing table** to select an outgoing interface and next hop for a destination. Unicast routing delivers from one source to one destination.
+
+An **autonomous system (AS)** is a network under one administrative organization. Routing inside one AS is intradomain routing; routing between ASes is interdomain routing.
+
+### Distance-vector routing
+
+Each router knows the cost to its direct neighbors and exchanges destination-cost information with those neighbors. To reach destination d through neighbor v, router u calculates:
+
+```text
+candidate cost = cost from u to v + v's advertised cost to d
+```
+
+It selects the lowest candidate. If a neighbor advertises a changed route, the router recomputes and shares its updated table. Updates may be periodic or triggered by a change.
+
+```mermaid
+flowchart LR
+    A[Router A] -->|link cost 2| B[Neighbor B]
+    B -->|advertises cost 1 to D| A
+    A --> C[Candidate to D = 2 + 1 = 3]
+    C --> D[Compare all neighbor candidates and keep the lowest]
+```
+
+If two routes have the same cost, a consistent tie rule is needed. The course method keeps the old entry on a tie.
+
+### Link-state routing
+
+Each router discovers its adjacent links and their costs, creates a **link-state packet (LSP)**, and floods it through the network. An LSP identifies its originating router and lists its links and costs; sequence information and age help routers recognize newer information and expire old information. Routers forward a new LSP to other links, but suppress duplicates and older copies. Each router builds a topology map and runs Dijkstra’s algorithm locally.
+
+```mermaid
+flowchart TD
+    DISC[Discover neighbors and link costs] --> LSP[Create link-state packet]
+    LSP --> FLOOD[Forward new packet to neighbors]
+    FLOOD --> STORE[Routers store newest copy and suppress duplicates]
+    STORE --> MAP[Each router builds the same graph]
+    MAP --> DIJK[Dijkstra from this router as source]
+    DIJK --> TABLE[Shortest-path costs and next hops]
+```
+
+### Dijkstra’s algorithm in plain language
+
+1. Give the source node cost 0. Give every other node tentative cost infinity.
+2. Set tentative costs for the source’s direct neighbors.
+3. Choose the unfinalized node with the smallest tentative cost and make it permanent.
+4. For each of its unfinalized neighbors, test `permanent cost + edge cost`.
+5. Replace a tentative value only when the new value is smaller.
+6. Repeat until every reachable node is permanent.
+
+The predecessor links used to obtain the final costs form a shortest-path tree. Multiple trees can be valid when there is an equal-cost tie.
+
+---
+
+## 10. Transport: ports, UDP, TCP, and SCTP
+
+IP delivers data to a host. A **port number** identifies an application process on that host. A **socket address** combines an IP address and a port number.
+
+- **Multiplexing:** collect data from multiple applications for transport.
+- **Demultiplexing:** use header information to deliver received data to the correct application.
+
+```mermaid
+flowchart LR
+    APP1[Application 1] --> P1[Port 1]
+    APP2[Application 2] --> P2[Port 2]
+    P1 --> M[Transport layer multiplexes data]
+    P2 --> M
+    M --> IP[IP delivers to destination host]
+```
+
+### UDP, TCP, and SCTP
+
+| Feature | UDP | TCP | SCTP |
+|---|---|---|---|
+| Service | connectionless datagrams | connection-oriented byte stream | reliable message-oriented association |
+| Reliability | no delivery or order guarantee | retransmits and delivers an ordered stream | reliable delivery |
+| Structure | individual datagrams | bytes | messages carried in chunks |
+| Notable feature | low overhead | flow and congestion control | multiple streams and multihoming |
+
+**UDP**, User Datagram Protocol, sends independent datagrams without first establishing a connection. It has low overhead but does not itself guarantee delivery or order.
+
+**TCP**, Transmission Control Protocol, establishes a connection and provides a reliable, ordered byte stream. Applications read bytes rather than receiving a promise that each application write maps to one segment.
+
+**SCTP**, Stream Control Transmission Protocol, is reliable and message-oriented. It supports multiple streams inside an association and multiple IP addresses for an endpoint (multihoming).
+
+### TCP connection setup
+
+The three-way handshake synchronizes both endpoints before normal data transfer.
+
+```mermaid
+sequenceDiagram
+    participant Client
+    participant Server
+    Client->>Server: SYN
+    Server-->>Client: SYN ACK
+    Client->>Server: ACK
+    Note over Client,Server: Connection established
+```
+
+### TCP sequence numbers and acknowledgments
+
+A TCP sequence number identifies the first data byte in a segment. An acknowledgment number is the **next byte expected**. ACKs are cumulative: an ACK for byte 1101 confirms receipt of all bytes before 1101.
+
+SYN and FIN each consume one sequence number even if they carry no data. A pure ACK consumes no sequence number.
+
+Important TCP control flags include **SYN** (start or synchronize), **ACK** (acknowledgment field is meaningful), **FIN** (sender has finished sending), and **RST** (reset an invalid or unwanted connection). Each direction can close independently: after one side sends FIN and receives an acknowledgment, it can still receive data until the other side also finishes. This is called a **half-close**.
+
+### TCP flow and congestion windows
+
+The receiver advertises **rwnd**, its available receive-buffer space. The sender also has **cwnd**, a limit based on congestion control. The amount it may have in flight is limited by the smaller window:
+
+```text
+send window = min(rwnd, cwnd)
+rwnd = receive-buffer capacity − bytes currently occupying the buffer
+```
+
+If a receiver has a 5000-byte buffer with 1000 bytes still unprocessed, rwnd is 4000 bytes. If rwnd=3000 and cwnd=3500, the sender window is 3000 bytes.
+
+TCP checksums help detect corruption. ACKs tell the sender what arrived; if data is not acknowledged, TCP can retransmit it after a timeout or other loss indication. A receiver may buffer out-of-order segments, but TCP delivers the byte stream to the application in order. A receiver window protects the receiver’s buffer; the congestion window protects the network. These solve different problems.
+
+### UDP details
+
+UDP has a checksum field for error detection, but UDP does not provide TCP-style retransmission or ordered delivery. Its receive queue temporarily holds incoming datagrams for the application. If the application does not read quickly enough and the queue fills, a datagram may be discarded. UDP is useful when an application values low overhead or handles loss/timing itself.
+
+### SCTP details
+
+An SCTP **association** is the relationship between communicating endpoints. SCTP packets contain control and data **chunks**. Multiple streams can carry separate ordered message sequences, reducing head-of-line blocking between unrelated streams. **Multihoming** lets an endpoint use more than one IP address for resilience.
+
+---
+
+## 11. Exam answer patterns
+
+### For a definition question
+
+Write one precise sentence defining the term. Add one sentence stating what problem it solves or how it works. Include the key technical term from the question.
+
+### For a comparison question
+
+Compare the same properties on both sides: connection setup, reliability, ordering, access rule, or use case. A small table is often clearest.
+
+### For a diagram question
+
+Label every device, link, address type, message, and direction. Explain the diagram in the order data moves. Do not draw unlabeled boxes and expect the marker to infer their meaning.
+
+### High-value definitions to memorize
+
+- **ARP:** maps a local next-hop IPv4 address to a link-layer address.
+- **CDMA:** multiple users share a channel using distinct codes; correlation separates the users’ symbols.
+- **Hamming distance:** number of bit positions in which two equal-length words differ.
+- **CRC:** error detection using modulo-2 division and an appended remainder.
+- **Distance-vector routing:** routers exchange destination costs with neighbors and choose the lowest-cost route through a neighbor.
+- **Link-state routing:** routers flood link costs, build a topology map, and compute shortest paths.
+- **TCP:** connection-oriented transport providing a reliable, ordered byte stream.
+</script></section></div>
+  </main>
+  <footer class="footer"><div class="footer-inner"><span>CCN Fieldnotes · beginner study edition</span><span>Built for reading, practice, and print</span></div></footer></template>
+<template id="tpl-numericals">
+  <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+  <header class="site-header">
+    <a class="brand" href="#page-home">CCN · Fieldnotes</a>
+    <nav class="topnav" aria-label="Study sections"><a href="#page-home">Home</a><a href="#page-theory">Theory</a><a href="#page-numericals" aria-current="page">Numericals</a><a href="#page-review">Review kit</a></nav>
+  </header>
+  <section class="hero">
+    <p class="eyebrow">02 / Learn the method</p>
+    <h1>Numericals, one move at a time</h1>
+    <p>Every worked type starts with a question, lists the givens, explains the rule, and shows the calculation before the answer.</p>
+    <div class="hero-meta"><span>Start from zero</span><span class="slash">/</span><span>Learn · work · review</span></div>
+  </section>
+  <main class="reader">
+    <aside class="rail">
+      <p class="rail-label">IN THIS GUIDE</p>
+      <nav id="toc" aria-label="Contents"><span class="loading-note">Building contents…</span></nav>
+      <div class="rail-tools"><button type="button" onclick="window.print()">Print guide</button></div>
+    </aside>
+    <div class="document" id="document"><section class="doc-section" id="doc-numericals"><div class="markdown-body" data-render="numericals"><p class="loading-note">Preparing the guide…</p></div><script type="text/markdown" data-source="numericals"># Computer Communication and Networking
+## Numerical methods and fully worked solutions
+
+This guide includes the information needed to follow each calculation from the original values to the final answer.
+
+## Contents
+
+1. [A reliable way to show a solution](#1-a-reliable-way-to-show-a-solution)
+2. [CDMA correlation](#2-cdma-correlation)
+3. [Hamming distance and code design](#3-hamming-distance-and-code-design)
+4. [Parity](#4-parity)
+5. [CRC division](#5-crc-division)
+6. [IPv4 conversion](#6-ipv4-conversion)
+7. [CIDR and subnet ranges](#7-cidr-and-subnet-ranges)
+8. [VLSM allocation](#8-vlsm-allocation)
+9. [Distance-vector routing](#9-distance-vector-routing)
+10. [Dijkstra’s algorithm](#10-dijkstras-algorithm)
+11. [TCP sequence numbers and windows](#11-tcp-sequence-numbers-and-windows)
+12. [Extra practice with worked solutions](#12-extra-practice-with-worked-solutions)
+
+## Problem-type map
+
+Each row below has a worked question in this guide. For every question, identify the givens, decide what must be found, use the stated method, and check the result.
+
+| Type | What the question asks |
+|---|---|
+| CDMA encoding | Combine several users’ signed code sequences |
+| CDMA decoding | Recover a user’s symbol from a composite signal |
+| Hamming distance | Count differing positions and infer detection/correction limits |
+| Codebook analysis | Find dmin, check linear/cyclic behavior, or assess received words |
+| Parity | Create a parity bit and test a received word |
+| CRC generation | Calculate the remainder and construct the codeword |
+| CRC checking | Divide a received word and interpret its syndrome |
+| Binary/decimal conversion | Convert each 8-bit octet independently |
+| CIDR | Find a network, usable range, and broadcast address |
+| VLSM | Allocate differently sized, aligned non-overlapping subnets |
+| Distance vector | Compare route costs through neighbors and update a table |
+| Dijkstra | Finalize minimum costs step by step from a chosen source |
+| TCP sequence/window | Calculate segment byte ranges, ACKs, rwnd, and send window |
+
+---
+
+## 1. A reliable way to show a solution
+
+For each numerical, write these parts in order:
+
+1. **Given:** copy the values and units.
+2. **Find:** state exactly what is requested.
+3. **Rule:** write the formula or method before using it.
+4. **Substitute:** put the given values into the rule.
+5. **Calculate:** show intermediate arithmetic, not just the final number.
+6. **Answer:** state the result clearly, with units where appropriate.
+7. **Check:** verify that the result fits the question and any boundary conditions.
+
+---
+
+## 2. CDMA correlation
+
+### The rule
+
+If the received combined signal is S and the desired user’s code is C, calculate the dot product and divide by the number of chips N:
+
+```text
+decoded symbol = (S · C) / N
+S · C = (S₁×C₁) + (S₂×C₂) + ... + (Sₙ×Cₙ)
+```
+
+Interpret the result as +1 = bit 1, −1 = bit 0, and 0 = idle. Codes in the examples have length four:
+
+| Code | Chip sequence |
+|---|---|
+| C1 | [1, 1, 1, 1] |
+| C2 | [1, −1, 1, −1] |
+| C3 | [1, 1, −1, −1] |
+| C4 | [1, −1, −1, 1] |
+
+### Example 1: combine four users
+
+**Question:** Four CDMA users transmit simultaneously. A, B, and D send bit 1; C sends bit 0. Using the four codes below, find the composite chip sequence and verify what each user sent.
+
+**Given:** User A sends +1 on C1; B sends +1 on C2; C sends −1 on C3; D sends +1 on C4.
+
+**Find:** the combined signal.
+
+**Rule:** multiply each code by its symbol (+1, −1, or 0), then add corresponding chips.
+
+
+**Find:** the combined signal.
+
+A +1 contributes the code. A −1 contributes the negative of the code. Therefore:
+
+```text
+User A: +C1 = [ 1,  1,  1,  1]
+User B: +C2 = [ 1, −1,  1, −1]
+User C: −C3 = [−1, −1,  1,  1]
+User D: +C4 = [ 1, −1, −1,  1]
+         ----------------------- add columns
+Combined S       [ 2, −2,  2,  2]
+```
+
+**Check by decoding user D:**
+
+```text
+S · C4 = (2×1) + (−2×−1) + (2×−1) + (2×1)
+       = 2 + 2 − 2 + 2
+       = 4
+
+Decoded symbol = 4 / 4 = +1
+```
+
+The same method recovers +1, +1, −1, +1 for users A, B, C, D respectively.
+
+### Example 2: decode a combined signal
+
+**Question:** The receiver gets S=[−2, 2, 2, 2]. Find the transmitted bit for each four-chip code.
+
+**Given:** S=[−2, 2, 2, 2]. **Find:** each user’s symbol.
+
+**Rule:** calculate `(S·C)/4` for each code. Interpret +1 as bit 1 and −1 as bit 0.
+
+
+```text
+C1: (−2×1)+(2×1)+(2×1)+(2×1) = −2+2+2+2 =  4;  4/4 = +1
+C2: (−2×1)+(2×−1)+(2×1)+(2×−1) = −2−2+2−2 = −4; −4/4 = −1
+C3: (−2×1)+(2×1)+(2×−1)+(2×−1) = −2+2−2−2 = −4; −4/4 = −1
+C4: (−2×1)+(2×−1)+(2×−1)+(2×1) = −2−2−2+2 = −4; −4/4 = −1
+```
+
+**Answer:** symbols [+1,−1,−1,−1], which represent bits [1,0,0,0].
+
+### Example 3: idle user
+
+For an idle user the symbol is 0, so that user contributes [0,0,0,0]. Correlation with that user’s code gives a dot product of zero, and `0/4=0`, which means idle.
+
+One handwritten four-chip example has a composite signal that does not agree with its listed user symbols when checked against the listed Walsh codes. It is flagged as internally inconsistent; do not memorize that mismatched set of numbers. The correlation method above is the reliable method for any clear version of the problem.
+
+### Example 4: eight-chip correlation
+
+**Question:** Given the combined signal and two eight-chip codes below, determine whether each user sent 1, 0, or was idle.
+
+**Given:**
+
+```text
+S = [−1, −1, −3, −3, 3, −1, 1, −3]
+N = 8
+Code A = [1, −1, −1, 1, 1, −1, −1, 1]
+Code B = [1, 1, 1, 1, −1, −1, −1, −1]
+```
+
+For A, multiply position by position:
+
+```text
+Products: [−1, +1, +3, −3, +3, +1, −1, −3]
+Sum:      −1+1+3−3+3+1−1−3 = 0
+Decode:   0/8 = 0 → user A is idle
+```
+
+For B:
+
+```text
+Products: [−1, −1, −3, −3, −3, +1, −1, +3]
+Sum:      −1−1−3−3−3+1−1+3 = −8
+Decode:   −8/8 = −1 → user B sent bit 0
+```
+
+---
+
+## 3. Hamming distance and code design
+
+### Find the distance between two words
+
+**Question:** How many bit positions differ between 101101 and 100111?
+
+**Given:** 101101 and 100111. **Find:** their Hamming distance.
+
+**Rule:** XOR the two strings and count the 1s.
+
+```text
+  101101
+  100111
+  ------ XOR
+  001010
+```
+
+There are two 1s in the XOR result. **Answer:** distance = 2.
+
+### Minimum distance and guarantees
+
+**Question:** A code has minimum distance dmin=4. State the guaranteed detection and correction limits.
+
+If the minimum distance of a code is dmin:
+
+```text
+maximum guaranteed detected errors = dmin − 1
+maximum guaranteed corrected errors = floor((dmin − 1)/2)
+```
+
+For dmin=4:
+
+```text
+Detected: dmin−1 = 4−1 = 3 errors
+Corrected: floor((4−1)/2) = floor(1.5) = 1 error
+```
+
+### Code table example
+
+**Question:** The four datawords map to four codewords as follows. Find dmin, then state what error is guaranteed detectable and whether correction is guaranteed.
+
+The code maps 00→000, 01→011, 10→101, and 11→110.
+
+Compare codeword pairs. For example:
+
+```text
+000 XOR 011 = 011 → distance 2
+000 XOR 101 = 101 → distance 2
+000 XOR 110 = 110 → distance 2
+```
+
+The other distinct pairs also have distance 2. Therefore dmin=2. It guarantees detection of `2−1=1` error and correction of `floor((2−1)/2)=0` errors.
+
+For completeness, the six pairwise XOR checks are:
+
+```text
+000 XOR 011 = 011  (2 ones)
+000 XOR 101 = 101  (2 ones)
+000 XOR 110 = 110  (2 ones)
+011 XOR 101 = 110  (2 ones)
+011 XOR 110 = 101  (2 ones)
+101 XOR 110 = 011  (2 ones)
+```
+
+If the transmitted word for data 01 is 011 and the receiver gets 111, 111 is not a valid codeword in the table. The receiver detects an error. If it receives 000 instead, 000 is another valid word, so the two-bit corruption can go undetected and be decoded as 00.
+
+### Five-bit codebook example
+
+**Question:** For the valid set below, find dmin and decide whether the set is linear and cyclic.
+
+Valid words: `{00000, 01111, 10001, 11110}`.
+
+Compare pairs using XOR. Some examples are:
+
+```text
+00000 XOR 01111 = 01111 → distance 4
+00000 XOR 10001 = 10001 → distance 2
+00000 XOR 11110 = 11110 → distance 4
+```
+
+All pair distances are either 2 or 4, so dmin=2. The code guarantees detection of one error. It is linear because XOR of any two codewords remains in the set. It is not cyclic: circularly shifting 10001 gives 00011, which is not in the set.
+
+Pairwise distances, showing why the minimum is 2:
+
+| Pair | XOR | Distance |
+|---|---|---:|
+|00000 and 01111|01111|4|
+|00000 and 10001|10001|2|
+|00000 and 11110|11110|4|
+|01111 and 10001|11110|4|
+|01111 and 11110|10001|2|
+|10001 and 11110|01111|4|
+
+### Designs with dmin=3 and dmin=5
+
+For dmin=3:
+
+```text
+Detection guarantee = 3−1 = 2 errors
+Correction guarantee = floor((3−1)/2) = 1 error
+```
+
+For dmin=5:
+
+```text
+Detection guarantee = 5−1 = 4 errors
+Correction guarantee = floor((5−1)/2) = 2 errors
+```
+
+---
+
+## 4. Parity
+
+### Even parity example
+
+**Question:** Encode data 1011 using even parity. Does the received word 10011 pass the parity check?
+
+**Given:** data 1011. **Find:** the even-parity codeword.
+
+The data has three 1s. Three is odd, so append 1 to make four total 1s.
+
+```text
+Data:       1011  (three 1s)
+Parity bit:    1
+Codeword:   10111 (four 1s, even)
+```
+
+If the receiver gets 10110, it counts three 1s. The total is odd, so the parity check fails and an error is detected. Parity cannot identify which bit changed. Two flipped bits can leave parity even and escape detection.
+
+### Another even-parity example
+
+**Question:** What even-parity bit must be appended to 11010?
+
+Data 11010 contains three 1s. Append 1: codeword 110101 has four 1s. The parity bit is 1.
+
+---
+
+## 5. CRC division
+
+### What to do
+
+For a generator of degree r:
+
+1. Append r zeroes to the data.
+2. Align the generator under the leftmost 1.
+3. XOR the aligned strings.
+4. Continue aligning and XORing until fewer than r+1 bits remain.
+5. Keep the final r-bit remainder, including leading zeroes.
+6. Append the remainder to the original data to make the codeword.
+
+Modulo-2 subtraction is exactly XOR. There are no borrows.
+
+```mermaid
+flowchart LR
+    D[Data] --> Z[Append r zeroes]
+    Z --> X[XOR long division by generator]
+    X --> R[r-bit remainder]
+    D --> C[Append remainder to original data]
+    R --> C
+    C --> W[Codeword]
+    W --> V[Receiver divides codeword by same generator]
+    V -->|remainder 000...0| OK[No error detected]
+    V -->|nonzero remainder| ERR[Error detected]
+```
+
+### Worked CRC 1
+
+**Question:** Encode data 0110 using generator 1110. Show the XOR division, give the transmitted codeword, and explain how the receiver checks it.
+
+**Given:** data 0110, generator 1110. Generator length is four bits, so append three zeroes.
+
+```text
+Data:       0110
+Augmented:  0110000
+```
+
+Align 1110 under the first 1 and XOR. Then align it under the remaining 1:
+
+```text
+  0110000
+  0111000
+  ------- XOR
+  0001000
+  0001110
+  ------- XOR
+  0000110
+```
+
+The last three bits are remainder 110. Append that remainder to the original data:
+
+```text
+Data:       0110
+Remainder:   110
+Codeword:   0110110
+```
+
+Check the codeword 0110110 by aligning and XORing:
+
+```text
+  0110110
+  0111000
+  ------- XOR
+  0001110
+  0001110
+  ------- XOR
+  0000000 → syndrome 000, no error detected
+```
+
+For received word 1110110:
+
+```text
+  1110110
+  1110000
+  ------- XOR
+  0000110 → syndrome 110, error detected
+```
+
+### Worked CRC 2
+
+**Question:** Encode data 1101 using generator 1001. Then decide whether received word 1111100 is valid.
+
+**Given:** data 1101, generator 1001. Append three zeroes: 1101000.
+
+```text
+  1101000
+  1001000
+  ------- XOR
+  0100000
+  0100100
+  ------- XOR
+  0000100
+```
+
+Remainder = 100. Append it to the original data:
+
+```text
+1101 + 100 = 1101100
+```
+
+The transmitted codeword is 1101100. Dividing it by 1001 gives remainder 000. Altered words 1111100 and 0111100 give nonzero remainders and are rejected.
+
+Show both receiver checks:
+
+```text
+Valid 1101100:
+  1101100
+  1001000
+  ------- XOR
+  0100100
+  0100100
+  ------- XOR
+  0000000 → syndrome 000
+
+Received 1111100:
+  1111100
+  1001000
+  ------- XOR
+  0110100
+  0100100
+  ------- XOR
+  0010000
+  0010010
+  ------- XOR
+  0000010 → syndrome 010, error detected
+
+Received 0111100:
+  0111100
+  0100100
+  ------- XOR
+  0011000
+  0010010
+  ------- XOR
+  0001010
+  0001001
+  ------- XOR
+  0000011 → syndrome 011, error detected
+```
+
+### Worked CRC 3: an undetected error
+
+**Question:** Encode data 1001 with generator 1100. Check received words 1010000 and 1001010. Which corruption is detected?
+
+**Given:** data 1001, generator 1100. Append three zeroes: 1001000.
+
+```text
+  1001000
+  1100000
+  ------- XOR
+  0101000
+  0110000
+  ------- XOR
+  0011000
+  0011000
+  ------- XOR
+  0000000
+```
+
+The final remainder is 000. The codeword is therefore 1001000. A corrupted received word 1010000 also gives remainder 000 in this example. That error is **undetected**. A different corruption, 1001010, gives a nonzero remainder and is detected.
+
+The receiver divisions are:
+
+```text
+Received 1010000:
+  1010000
+  1100000
+  ------- XOR
+  0110000
+  0110000
+  ------- XOR
+  0000000 → syndrome 000, error is undetected
+
+Received 1001010:
+  1001010
+  1100000
+  ------- XOR
+  0101010
+  0110000
+  ------- XOR
+  0011010
+  0011000
+  ------- XOR
+  0000010 → syndrome 010, error detected
+```
+
+> A zero CRC remainder means “no error detected,” not “the data is definitely unchanged.”
+
+### Worked CRC 4: polynomial example
+
+**Question:** Data polynomial is x³+1 and the generator is x³+x+1. Find the remainder and codeword.
+
+Data 1001 represents the polynomial x³+1. Generator 1011 represents x³+x+1. Append three zeroes, giving 1001000.
+
+```text
+  1001000
+  1011000
+  ------- XOR
+  0010000
+  0010110
+  ------- XOR
+  0000110
+```
+
+Remainder 110 represents x²+x. Append it to the original data:
+
+```text
+1001 + 110 = 1001110
+```
+
+The codeword is 1001110. It divides evenly by 1011.
+
+### Worked CRC 5: receiver checks a word
+
+**Question:** With generator 1011, check received codewords 1001110 and 1000110. Give each syndrome and decision.
+
+Generator 1011. For received word 1001110:
+
+```text
+  1001110
+  1011000
+  ------- XOR
+  0010110
+  0010110
+  ------- XOR
+  0000000
+```
+
+Remainder 000: no error detected.
+
+For received word 1000110:
+
+```text
+  1000110
+  1011000
+  ------- XOR
+  0011110
+  0010110
+  ------- XOR
+  0001000
+  0001011
+  ------- XOR
+  0000011
+```
+
+Remainder 011: error detected; reject the word.
+
+### Added CRC practice
+
+**Not a lecture example.** Data 1101, generator 1011. Append 000 to get 1101000.
+
+**Question:** Find the CRC codeword and verify that its receiver remainder is zero.
+
+```text
+  1101000
+  1011000
+  ------- XOR
+  0110000
+  0101100
+  ------- XOR
+  0011100
+  0010110
+  ------- XOR
+  0001010
+  0001011
+  ------- XOR
+  0000001
+```
+
+Remainder 001. Append it to data 1101. **Answer:** codeword 1101001. Dividing by 1011 gives remainder 000.
+
+---
+
+## 6. IPv4 conversion
+
+The bit weights of an 8-bit octet, from left to right, are 128, 64, 32, 16, 8, 4, 2, 1.
+
+### Binary to dotted decimal
+
+**Questions:** Convert each binary address to dotted decimal.
+
+#### Example 1
+
+```text
+10000001 = 128 + 1 = 129
+00001011 = 8 + 2 + 1 = 11
+00001011 = 11
+11101111 = 128 + 64 + 32 + 8 + 4 + 2 + 1 = 239
+```
+
+**Answer:** 129.11.11.239.
+
+#### Example 2
+
+```text
+11000001 = 128 + 64 + 1 = 193
+10000011 = 128 + 2 + 1 = 131
+00011011 = 16 + 8 + 2 + 1 = 27
+11111111 = 255
+```
+
+**Answer:** 193.131.27.255.
+
+### Dotted decimal to binary
+
+**Questions:** Convert each dotted-decimal address to four 8-bit binary octets.
+
+#### Example 1: 111.56.45.78
+
+```text
+111 = 64+32+8+4+2+1  = 01101111
+ 56 = 32+16+8        = 00111000
+ 45 = 32+8+4+1       = 00101101
+ 78 = 64+8+4+2       = 01001110
+```
+
+**Answer:** `01101111.00111000.00101101.01001110`.
+
+#### Example 2: 221.34.7.82
+
+```text
+221 = 128+64+16+8+4+1 = 11011101
+ 34 = 32+2            = 00100010
+  7 = 4+2+1           = 00000111
+ 82 = 64+16+2         = 01010010
+```
+
+**Answer:** `11011101.00100010.00000111.01010010`.
+
+### Check whether an address is valid dotted decimal
+
+**Question:** For each item in the table, decide whether it is a valid dotted-decimal IPv4 address and state the reason.
+
+Check that it has four decimal octets, each from 0 through 255, with no leading zero in a multi-digit octet.
+
+| Address | Result | Reason |
+|---|---|---|
+| 111.56.045.78 | Invalid | leading zero in 045 |
+| 221.34.7.8.20 | Invalid | five octets |
+| 75.45.301.14 | Invalid | 301 is greater than 255 |
+| 11100010.23.14.67 | Invalid | mixes binary and decimal notation |
+
+---
+
+## 7. CIDR and subnet ranges
+
+For prefix `/p`:
+
+```text
+host bits h = 32 − p
+block size = 2^h addresses
+usable hosts in an ordinary subnet = block size − 2
+```
+
+### Worked example: 167.199.170.82/27
+
+**Question:** Find the network address, broadcast address, usable host range, and usable host count for 167.199.170.82/27.
+
+1. Prefix p=27.
+2. Host bits h=32−27=5.
+3. Block size=2⁵=32.
+4. The last octet 82 belongs to the aligned range 64–95.
+5. Network is the first address: 167.199.170.64.
+6. Broadcast is the last address: 167.199.170.95.
+7. Usable addresses are 167.199.170.65 through 167.199.170.94.
+8. Usable count is 32−2=30.
+
+### Added CIDR practice: 10.2.5.130/26
+
+**Question:** Find the network, broadcast, usable range, and usable-host count for 10.2.5.130/26.
+
+1. Host bits: 32−26=6.
+2. Block size: 2⁶=64.
+3. The final octet 130 lies in the aligned range 128–191.
+4. Network: 10.2.5.128.
+5. Broadcast: 10.2.5.191.
+6. Usable range: 10.2.5.129–10.2.5.190.
+7. Usable count: 64−2=62.
+
+---
+
+## 8. VLSM allocation
+
+### The method
+
+1. Write the parent network and its full address range.
+2. Sort requests from largest to smallest.
+3. If the request is for usable hosts, add two addresses for network and broadcast.
+4. Round up to the smallest power-of-two block that fits.
+5. Convert block size to prefix using `prefix = 32 − log₂(block size)`.
+6. Place the block at an aligned address.
+7. Mark network, usable range, and broadcast.
+8. Check for overlap and confirm everything remains inside the parent.
+
+```mermaid
+flowchart TD
+    A[Requests] --> B[Sort largest first]
+    B --> C[Choose block size]
+    C --> D[Calculate prefix]
+    D --> E[Allocate at aligned boundary]
+    E --> F[Write network, usable range, broadcast]
+    F --> G[Check no overlap and within parent]
+```
+
+### Worked allocation 1
+
+**Question:** Subnet 171.82.252.0/22 for requests of 495 and 100 addresses. Give each prefix, network, usable range, and broadcast.
+
+**Parent:** 171.82.252.0/22. **Requests:** 495 and 100 addresses.
+
+The parent has `32−22=10` host bits, so it contains `2¹⁰=1024` addresses. Its range is 171.82.252.0 through 171.82.255.255.
+
+#### First request: 495
+
+```text
+256 is too small.
+Next power of two = 512 addresses.
+log₂(512)=9 host bits; prefix = 32−9 = /23.
+```
+
+A /23 block advances by two in the third octet. Start at 171.82.252.0:
+
+```text
+Network:    171.82.252.0/23
+Range:      171.82.252.0 – 171.82.253.255
+Usable:     171.82.252.1 – 171.82.253.254
+Broadcast:  171.82.253.255
+```
+
+#### Second request: 100
+
+```text
+64 is too small.
+Next power of two = 128 addresses.
+log₂(128)=7 host bits; prefix = 32−7 = /25.
+```
+
+The next aligned free network is 171.82.254.0:
+
+```text
+Network:    171.82.254.0/25
+Range:      171.82.254.0 – 171.82.254.127
+Usable:     171.82.254.1 – 171.82.254.126
+Broadcast:  171.82.254.127
+```
+
+The two allocations do not overlap and fit inside the /22 parent.
+
+### Worked allocation 2
+
+**Question:** Subnet 182.179.188.0/23 for 200 hosts and 7 hosts. Give each prefix, network, usable range, and broadcast.
+
+**Parent:** 182.179.188.0/23. **Requests:** 200 hosts and 7 hosts.
+
+#### Request for 200 hosts
+
+```text
+Need at least 200 + 2 = 202 addresses.
+128 is too small; choose 256 addresses.
+256 = 2⁸, so prefix = 32−8 = /24.
+```
+
+```text
+Network:    182.179.188.0/24
+Range:      182.179.188.0 – 182.179.188.255
+Usable:     182.179.188.1 – 182.179.188.254 (254 hosts)
+Broadcast:  182.179.188.255
+```
+
+#### Request for 7 hosts
+
+```text
+Need at least 7 + 2 = 9 addresses.
+8 is too small; choose 16 addresses.
+16 = 2⁴, so prefix = 32−4 = /28.
+```
+
+```text
+Network:    182.179.189.0/28
+Range:      182.179.189.0 – 182.179.189.15
+Usable:     182.179.189.1 – 182.179.189.14 (14 hosts)
+Broadcast:  182.179.189.15
+```
+
+### Worked allocation 3
+
+**Question:** Subnet 212.65.194.0/25 for 42, 25, and 9 usable hosts. Give each prefix and address range.
+
+**Parent:** 212.65.194.0/25. **Requests:** 42, 25, and 9 hosts.
+
+The parent contains 128 addresses. Allocate largest first.
+
+| Hosts needed | Add 2 | Smallest fitting block | Prefix |
+|---:|---:|---:|---:|
+| 42 | 44 | 64 addresses | /26 |
+| 25 | 27 | 32 addresses | /27 |
+| 9 | 11 | 16 addresses | /28 |
+
+#### Subnet for 42 hosts
+
+```text
+64-address block starts at .0 and ends at .63.
+Network:   212.65.194.0/26
+Usable:    212.65.194.1 – 212.65.194.62
+Broadcast: 212.65.194.63
+```
+
+#### Subnet for 25 hosts
+
+The next free /27 boundary is .64. A /27 has 32 addresses and ends at .95.
+
+```text
+Network:   212.65.194.64/27
+Usable:    212.65.194.65 – 212.65.194.94
+Broadcast: 212.65.194.95
+```
+
+#### Subnet for 9 hosts
+
+The next free /28 boundary is .96. A /28 has 16 addresses and ends at .111.
+
+```text
+Network:   212.65.194.96/28
+Usable:    212.65.194.97 – 212.65.194.110
+Broadcast: 212.65.194.111
+```
+
+The allocations are aligned and non-overlapping. Addresses .112 through .127 remain unused in the parent.
+
+### Worked allocation 4
+
+**Question:** Subnet 14.24.74.0/24 for 120, 60, and 10 usable hosts. Give each prefix and address range.
+
+**Parent:** 14.24.74.0/24. **Requests:** 120, 60, and 10 hosts.
+
+```text
+120 + 2 = 122 → next power of two is 128 → /25
+ 60 + 2 =  62 → next power of two is  64 → /26
+ 10 + 2 =  12 → next power of two is  16 → /28
+```
+
+```text
+14.24.74.0/24: .0 through .255
+├── 14.24.74.0/25:   .0–.127   usable .1–.126   broadcast .127
+├── 14.24.74.128/26: .128–.191 usable .129–.190 broadcast .191
+├── 14.24.74.192/28: .192–.207 usable .193–.206 broadcast .207
+└── unused:          .208–.255
+```
+
+---
+
+## 9. Distance-vector routing
+
+### The update rule
+
+For each destination, calculate one candidate through each neighbor:
+
+```text
+candidate through neighbor = local link cost + neighbor's advertised distance
+```
+
+Choose the smallest candidate. Repeat exchanges until the table stops changing.
+
+### Worked network
+
+**Question:** In the weighted graph below, find A’s least-cost route to D and C’s least-cost route to B after neighbor information is available.
+
+```mermaid
+graph LR
+    A((A)) ---|2| B((B))
+    A ---|3| C((C))
+    B ---|7| C
+    B ---|1| D((D))
+    C ---|4| D
+```
+
+#### A’s route to D
+
+```text
+Via B: A-to-B link cost 2 + B's cost to D 1 = 3
+Via C: A-to-C link cost 3 + C's cost to D 4 = 7
+Choose the lower cost: 3 via B.
+```
+
+#### C’s route to B
+
+```text
+Direct via B: cost 7
+Via D: C-to-D cost 4 + D's cost to B 1 = 5
+Choose the lower cost: 5 via D.
+```
+
+Do not copy a neighbor’s advertised cost by itself. Add the cost of the link to that neighbor.
+
+### Chain network and converged distances
+
+**Question:** Find the converged shortest distance between every pair in this chain and fill the distance table.
+
+```mermaid
+graph LR
+    A((A)) ---|4| B((B))
+    B ---|3| C((C))
+    C ---|2| D((D))
+    D ---|1| E((E))
+```
+
+There is only one path between any two nodes, so add the edge costs on that path.
+
+From A:
+
+```text
+A to B = 4
+A to C = 4+3 = 7
+A to D = 4+3+2 = 9
+A to E = 4+3+2+1 = 10
+```
+
+From E:
+
+```text
+E to D = 1
+E to C = 1+2 = 3
+E to B = 1+2+3 = 6
+E to A = 1+2+3+4 = 10
+```
+
+The complete converged distance table is:
+
+| From \ To | A | B | C | D | E |
+|---|---:|---:|---:|---:|---:|
+| A | 0 | 4 | 7 | 9 | 10 |
+| B | 4 | 0 | 3 | 5 | 6 |
+| C | 7 | 3 | 0 | 2 | 3 |
+| D | 9 | 5 | 2 | 0 | 1 |
+| E | 10 | 6 | 3 | 1 | 0 |
+
+### What changes after a link changes
+
+When a link cost changes or a link fails, directly affected routers update their tables first. They advertise the changed values to neighbors. Those neighbors recalculate and pass on further changes. For a specific problem, copy the exact before/after graph, then apply the update formula; do not assume which edge changed if the diagram is unclear.
+
+---
+
+## 10. Dijkstra’s algorithm
+
+### The method
+
+Use a permanent set and tentative distances. Start with source 0 and every other node infinity. Make the smallest tentative node permanent, then relax its edges.
+
+```mermaid
+flowchart TD
+    S[Set source to 0; others to infinity] --> P[Choose smallest tentative node]
+    P --> B[Make it permanent]
+    B --> R[For each neighbor: test current cost + edge cost]
+    R --> U[Replace tentative cost only if smaller]
+    U --> Q{Any reachable tentative nodes left?}
+    Q -->|Yes| P
+    Q -->|No| E[Read final costs and predecessor tree]
+```
+
+### Worked graph 1: start at A
+
+**Question:** Use Dijkstra’s algorithm to calculate minimum costs from A to every node and give a valid predecessor tree.
+
+Edges: A-B=4, A-C=1, B-C=3, B-D=2, C-D=5, C-E=1, D-E=6.
+
+```mermaid
+graph LR
+    A((A)) ---|4| B((B))
+    A ---|1| C((C))
+    B ---|3| C
+    B ---|2| D((D))
+    C ---|5| D
+    C ---|1| E((E))
+    D ---|6| E
+```
+
+Start with A=0 and B,C,D,E=∞. Relax edges from A: B=4 and C=1.
+
+| Step | Permanent node | What is tested | Tentative distances after step (B, C, D, E) |
+|---:|---|---|---|
+| 0 | A=0 | A-B=4; A-C=1 | (4, 1, ∞, ∞) |
+| 1 | C=1 | B via C=1+3=4, tie; D=1+5=6; E=1+1=2 | (4, —, 6, 2) |
+| 2 | E=2 | D via E=2+6=8, keep 6 | (4, —, 6, —) |
+| 3 | B=4 | D via B=4+2=6, tie | (—, —, 6, —) |
+| 4 | D=6 | No smaller route remains | done |
+
+**Final distances from A:** A=0, C=1, E=2, B=4, D=6. A valid predecessor tree is A-C, C-E, A-B, and either C-D or B-D because both give cost 6.
+
+### Worked graph 2: roots A and C
+
+**Question:** Run Dijkstra once from A and once from C. Find all final distances and give a shortest-path tree for each root.
+
+Edges: A-B=1, A-C=2, B-C=3, B-D=1, C-D=2, C-E=3, D-E=4.
+
+#### Start at A
+
+```text
+Initialize: A=0; B=1; C=2; D=∞; E=∞
+Make B=1 permanent: D=min(∞,1+1)=2; C via B=4, keep 2.
+Make C=2 permanent: E=2+3=5; D via C=4, keep 2.
+Make D=2 permanent: E via D=2+4=6, keep 5.
+Make E=5 permanent: done.
+```
+
+**Final distances:** A=0, B=1, C=2, D=2, E=5. Tree: A-B, A-C, B-D, C-E.
+
+#### Start at C
+
+```text
+Initialize: C=0; A=2; B=3; D=2; E=3
+Make A=2 permanent: B via A=2+1=3, tie; keep 3.
+Make D=2 permanent: E via D=2+4=6, keep 3.
+Make B=3 permanent: no better route to E.
+Make E=3 permanent: done.
+```
+
+**Final distances:** C=0, A=2, D=2, B=3, E=3. Direct links from C form a valid shortest tree for these destinations.
+
+### Worked graph 3: start at F
+
+**Question:** Run Dijkstra from F. Show tentative distances after each permanent node and give the final distances and tree.
+
+Edges: A-B=2, A-C=3, B-C=4, B-D=1, B-E=2, C-E=5, D-E=6, D-F=4, E-F=1.
+
+```mermaid
+graph LR
+    A((A)) ---|2| B((B))
+    A ---|3| C((C))
+    B ---|4| C
+    B ---|1| D((D))
+    B ---|2| E((E))
+    C ---|5| E
+    D ---|6| E
+    D ---|4| F((F))
+    E ---|1| F
+```
+
+Start F=0. Direct neighbors: D=4 and E=1. A, B, and C are infinity.
+
+| Step | Permanent node | Relaxation | Tentative distances (A, B, C, D, E) |
+|---:|---|---|---|
+| 0 | F=0 | D=4, E=1 | (∞, ∞, ∞, 4, 1) |
+| 1 | E=1 | B=1+2=3; C=1+5=6; D via E=7, keep 4 | (∞, 3, 6, 4, —) |
+| 2 | B=3 | A=3+2=5; D via B=4 tie; C via B=7, keep 6 | (5, —, 6, 4, —) |
+| 3 | D=4 | No improvement to remaining A or C | (5, —, 6, —, —) |
+| 4 | A=5 | C via A=5+3=8, keep 6 | (—, —, 6, —, —) |
+| 5 | C=6 | Done | done |
+
+**Final distances from F:** F=0, E=1, B=3, D=4, A=5, C=6. A shortest-path tree is F-E, E-B, F-D, B-A, E-C.
+
+---
+
+## 11. TCP sequence numbers and windows
+
+### Sequence-number example
+
+**Question:** Five consecutive TCP segments each carry 1000 bytes. If the first segment begins at sequence number 10001, give every segment’s byte range and the ACK after segment 1 arrives.
+
+Five segments each carry 1000 bytes. The first segment begins with sequence number 10001. A segment’s sequence number is the first byte it contains.
+
+```text
+Segment 1: starts 10001; contains bytes 10001–11000
+Segment 2: starts 11001; contains bytes 11001–12000
+Segment 3: starts 12001; contains bytes 12001–13000
+Segment 4: starts 13001; contains bytes 13001–14000
+Segment 5: starts 14001; contains bytes 14001–15000
+```
+
+Each next sequence number is the previous starting number plus 1000. If bytes through 11000 arrived correctly, the acknowledgment is 11001 because that is the next byte expected.
+
+### Receive window
+
+**Question:** A 5000-byte receiver buffer has 1000 unprocessed bytes. Find rwnd.
+
+**Given:** receive buffer capacity=5000 bytes; 1000 bytes are still unprocessed.
+
+```text
+rwnd = buffer capacity − bytes occupying the buffer
+     = 5000 − 1000
+     = 4000 bytes
+```
+
+### Sender window
+
+**Question:** If rwnd=3000 bytes and cwnd=3500 bytes, find the send window.
+
+**Given:** rwnd=3000 bytes and cwnd=3500 bytes.
+
+```text
+send window = min(rwnd, cwnd)
+            = min(3000, 3500)
+            = 3000 bytes
+```
+
+### Added window practice
+
+**Question:** A receive buffer has capacity 8192 bytes and 2048 bytes are occupied. Find rwnd.
+
+Buffer capacity=8192 bytes, with 2048 bytes occupied:
+
+```text
+rwnd = 8192 − 2048 = 6144 bytes
+```
+
+---
+
+## 12. Extra practice with worked solutions
+
+These practice questions are additional exercises built from the same methods.
+
+### Practice 1: CIDR range
+
+Find the network, broadcast, and usable range for 192.168.10.77/28.
+
+```text
+Host bits = 32−28 = 4
+Block size = 2⁴ = 16
+Aligned final-octet blocks: 0–15, 16–31, 32–47, 48–63, 64–79, ...
+77 falls inside 64–79.
+```
+
+**Answer:** network 192.168.10.64; broadcast 192.168.10.79; usable 192.168.10.65–192.168.10.78; 14 usable addresses.
+
+### Practice 2: error guarantees
+
+A code has dmin=4. How many errors can it guarantee detecting and correcting?
+
+```text
+Detection: dmin−1 = 4−1 = 3 errors
+Correction: floor((dmin−1)/2) = floor(3/2) = 1 error
+```
+
+### Practice 3: distance-vector choice
+
+Router R has cost 2 to neighbor X and cost 6 to neighbor Y. X advertises cost 7 to destination Z. Y advertises cost 1 to Z.
+
+```text
+Via X = 2+7 = 9
+Via Y = 6+1 = 7
+```
+
+**Answer:** choose Y; total route cost is 7.
+
+### Practice 4: Dijkstra
+
+Edges: S-A=2, S-B=5, A-B=1, A-C=4, B-C=1. Find all shortest distances from S.
+
+```text
+Start: S=0; A=2; B=5; C=∞
+Make A=2 permanent:
+  B=min(5, 2+1)=3
+  C=min(∞, 2+4)=6
+Make B=3 permanent:
+  C=min(6, 3+1)=4
+Make C=4 permanent: done
+```
+
+**Answer:** S=0, A=2, B=3 via A, C=4 via B.
+</script></section></div>
+  </main>
+  <footer class="footer"><div class="footer-inner"><span>CCN Fieldnotes · beginner study edition</span><span>Built for reading, practice, and print</span></div></footer></template>
+<template id="tpl-review">
+  <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
+  <header class="site-header">
+    <a class="brand" href="#page-home">CCN · Fieldnotes</a>
+    <nav class="topnav" aria-label="Study sections"><a href="#page-home">Home</a><a href="#page-theory">Theory</a><a href="#page-numericals">Numericals</a><a href="#page-review" aria-current="page">Review kit</a></nav>
+  </header>
+  <section class="hero">
+    <p class="eyebrow">03 / Recall and rehearse</p>
+    <h1>The review room</h1>
+    <p>Formula reference, diagram practice, model answers, a timed mock paper, last-minute revision, and a transparent coverage report.</p>
+    <div class="hero-meta"><span>Start from zero</span><span class="slash">/</span><span>Learn · work · review</span></div>
+  </section>
+  <main class="reader">
+    <aside class="rail">
+      <p class="rail-label">REVIEW MATERIAL</p>
+      <nav id="toc" aria-label="Contents"><span class="loading-note">Building contents…</span></nav>
+      <div class="rail-tools"><button type="button" onclick="window.print()">Print guide</button></div>
+    </aside>
+    <div class="document" id="document"><section class="doc-section" id="doc-syllabus"><div class="doc-kicker">01 / Syllabus map</div><div class="markdown-body" data-render="syllabus"><p class="loading-note">Preparing the guide…</p></div><script type="text/markdown" data-source="syllabus"># Complete syllabus inventory (available source)
+
+P = lecture PPTX; B = board PDF. Cross-source status is based on visual inspection of all board pages and PPTX text/media.
+
+| Topic | Subtopics | Source | Type | Priority | Match |
+|---|---|---:|---|---|---|
+| Data-link overview | hop-by-hop, encapsulation, DLC/MAC | PPT 1–4 | theory/diagram | Medium | Both |
+| Link addressing/ARP | frame vs datagram, unicast/multicast/broadcast, request/reply | PPT 5–9 | theory/diagram | High | Both |
+| MAC/channelization and access | FDMA, TDMA, CDMA/Walsh/correlation; pure/slotted ALOHA; CSMA, CSMA/CD, CSMA/CA; RTS/CTS; token passing, reservation, polling | Board 1–11; PPT 10–23 | theory/numerical/diagram | High | Both; access methods expanded on board |
+| Line coding | NRZ, NRZI, RZ, Manchester, differential Manchester, AMI, pseudoternary; transition rules | Board 14–17 | theory/diagram | Medium | Board only |
+| Error coding | error types, redundancy, block/dataword/codeword; professor's five-bit codebooks | Board 12, 15, 18; PPT 25–33 | theory/numerical | High | Both; board has codebook exercises |
+| Hamming/linear codes | distance, dmin, detection/correction, XOR, linear/cyclic classification | Board 12, 15, 18; PPT 34–37 | theory/numerical | High | Both |
+| Parity | even parity, syndrome, 2-D parity and limits | PPT 38–47 | theory/numerical/diagram | High | PPT; board does CRC/block codes |
+| Cyclic codes/CRC | modulo-2 division, generator, remainder, worked codewords/syndromes, polynomials | Board 13, 16, 19; PPT 48–56 | theory/numerical | High | Both; board has extra examples |
+| Classful IPv4 | 32-bit notation, classes, masks, host/network IDs, conversion | PPT 58–82 | theory/numerical | High | PPT text and figures |
+| CIDR/subnetting | variable prefix, ranges, masks, allocation/VLSM | Board 21–23; PPT 83–102 | theory/numerical | High | Both; board has 3 worked allocations |
+| NAT | private/public mappings and ports | PPT 103–109 | theory/diagram | Medium | PPT text and figures |
+| Internet/unicast routing | ISP structure, routing tables, AS, graphs/cost | PPT 111–123 | theory/diagram | High | PPT text and figures |
+| Distance vector | initialization, neighbor updates, triggered/periodic updates, topology change | Board 24–29; PPT 124–132 | theory/numerical | High | Both; board has multiple rounds |
+| Link state and Dijkstra | LSP flooding; Dijkstra iterations; shortest-path trees for roots A–F | Board 30–35; PPT 133–145 | theory/numerical/diagram | High | Both; board has worked trees/floods |
+| Process delivery | ports, sockets, multiplex/demultiplex, service types | PPT 147–157 | theory/diagram | High | PPT text and figures |
+| UDP | datagram, checksum, queues, use | PPT 158–162 | theory/diagram | Medium | PPT text and figures |
+| TCP | byte stream, sequence/ACK, flags, handshakes, windows, retransmission | PPT 163–196 | theory/numerical/diagram | High | PPT text and figures |
+| SCTP | association, streams, multihoming, chunks | PPT 197–206 | theory/diagram | Medium | PPT text and figures |
+
+Board PDF has 35 pages. All 35 pages were inspected visually after extracting the embedded scan images. PPTX text and 134 embedded media files (PNG/JPEG/EMF/WMF) were also inspected in contact sheets. Image-heavy examples are integrated where the values were legible; see gap report for remaining fine-print limitations.
+</script></section>
+<section class="doc-section" id="doc-formulas"><div class="doc-kicker">02 / Formula desk</div><div class="markdown-body" data-render="formulas"><p class="loading-note">Preparing the guide…</p></div><script type="text/markdown" data-source="formulas"># Formula cheatsheet
+
+Use this as a quick lookup after learning the methods in the theory and numerical guides. “Bits” are dimensionless; network capacities, buffers, and TCP windows are counts of addresses or bytes as labeled.
+
+## Error-control formulas
+
+| Name | Formula | Variables and units | Use it when | Quick example |
+|---|---|---|---|---|
+| Codeword length | `n = k + r` | `k`: data bits; `r`: redundant bits; `n`: total bits | Finding the length of a block code | k=4 and r=3 → n=7 bits |
+| Number of datawords | `2^k` | `k`: data bits; count has no unit | Counting possible input messages | k=4 → 16 datawords |
+| Number of bit patterns | `2^n` | `n`: codeword bits; count has no unit | Counting all possible received patterns | n=7 → 128 patterns |
+| Hamming distance | `d(x,y)=number of 1s in x XOR y` | `x,y`: equal-length bit strings; `d`: differing bit positions | Comparing two words | 1011 XOR 1001=0010 → distance 1 |
+| Guaranteed detection | `s ≤ dmin−1` | `dmin`: minimum code distance; `s`: errors | Finding the detection guarantee | dmin=4 → detect up to 3 errors |
+| Guaranteed correction | `s ≤ floor((dmin−1)/2)` | `dmin`: minimum code distance; `s`: errors | Finding the correction guarantee | dmin=5 → correct up to 2 errors |
+| Even parity bit | `p = (number of data 1s) mod 2` | `p`: one parity bit | Making total number of 1s even | 1011 has 3 ones → p=1 |
+| CRC remainder length | `r = degree(generator)` | `r`: bits; generator degree is highest polynomial exponent | Knowing how many zeroes to append and remainder bits to retain | Generator 1011 has degree 3 → append 3 zeroes |
+
+For a CRC, append r zeroes, divide with XOR, and append the r-bit remainder to the original data. A zero receiver remainder means no error was detected; it is not proof that the data was unchanged.
+
+## IPv4 and subnetting
+
+| Name | Formula | Variables and units | Use it when | Quick example |
+|---|---|---|---|---|
+| IPv4 address length | `32 bits = 4 × 8 bits` | Bits | Converting between binary and dotted decimal | Four octets, each 0–255 |
+| Host bits | `h = 32−p` | `p`: prefix length in bits; `h`: host bits | An address has prefix `/p` | /27 → h=5 |
+| Addresses per block | `B = 2^h` | `B`: addresses; `h`: host bits | Finding subnet size | h=5 → B=32 addresses |
+| Ordinary usable hosts | `U = 2^h−2` | `U`: usable host addresses; `h`: host bits | Standard subnet with network and broadcast reserved | /27 → 32−2=30 usable |
+| Prefix from block size | `p = 32−log₂(B)` | `B`: power-of-two address count | Converting an allocated block to CIDR | B=64 → p=26, or /26 |
+| VLSM block choice | `B = next power of 2 ≥ H+2` | `H`: requested usable hosts; `B`: total addresses | Allocating a conventional IPv4 subnet | H=25 → B≥27 → 32 addresses, /27 |
+
+If the request explicitly asks for total addresses rather than usable hosts, do not add two. Always allocate at aligned boundaries and check that subnets do not overlap.
+
+## CDMA
+
+| Name | Formula | Variables and units | Use it when | Quick example |
+|---|---|---|---|---|
+| CDMA correlation | `d=(S·C)/N` | `S`: combined chip values; `C`: target code; `N`: chips per code; `d`: symbol +1, −1, or 0 | Recovering one user from the combined signal | Dot product −8, N=8 → d=−1, bit 0 |
+
+Dot product means multiply corresponding chips and add the products. +1 represents bit 1, −1 represents bit 0, and 0 represents idle.
+
+## Routing
+
+| Name | Formula | Variables and units | Use it when | Quick example |
+|---|---|---|---|---|
+| Distance-vector candidate | `candidate = c(u,v)+Dᵥ(d)` | `c(u,v)`: link cost from u to v; `Dᵥ(d)`: v’s advertised cost to destination d; costs use the problem’s units | Comparing a route through each neighbor | Link 2 + neighbor distance 5 = candidate 7 |
+| Bellman-Ford choice | `Dᵤ(d)=minᵥ[c(u,v)+Dᵥ(d)]` | `Dᵤ(d)`: best known cost from u to d; `v`: each neighbor | Updating a distance-vector table | Compare candidates 7 and 9; choose 7 |
+| Dijkstra relaxation | `D(w)=min(D(w),D(v)+c(v,w))` | `D(w)`: tentative path cost; `D(v)`: permanent cost; `c(v,w)`: edge cost | Improving a tentative shortest-path value | Current 9, via v cost 4+edge 3=7 → update to 7 |
+
+## TCP
+
+| Name | Formula | Variables and units | Use it when | Quick example |
+|---|---|---|---|---|
+| Receive window | `rwnd = buffer capacity − occupied bytes` | All values in bytes | Finding receiver’s available buffer space | 5000−1000=4000 bytes |
+| Sender window | `send window=min(rwnd,cwnd)` | `rwnd`, `cwnd`, and result in bytes | Limiting bytes that may be in flight | min(3000,3500)=3000 bytes |
+| ACK number | `next byte expected` | Byte sequence number | Reading a cumulative ACK | Received through byte 11000 → ACK 11001 |
+| Next segment sequence | `current sequence + payload bytes` | Sequence and payload measured in bytes | Numbering consecutive data segments | 10001+1000=11001 |
+
+SYN and FIN each consume one sequence number. A pure ACK with no data consumes none.
+
+## Access-method facts
+
+These are performance facts, not formulas to derive in a numerical: ideal pure ALOHA success is about 18%; ideal slotted ALOHA success is about 36%. CSMA senses first; CSMA/CD detects a collision; CSMA/CA attempts to avoid one.
+</script></section>
+<section class="doc-section" id="doc-diagrams"><div class="doc-kicker">03 / Diagram room</div><div class="markdown-body" data-render="diagrams"><p class="loading-note">Preparing the guide…</p></div><script type="text/markdown" data-source="diagrams"># Diagrams and concepts
+
+These diagrams are ready to review and redraw in an exam. Mermaid renders in compatible Markdown viewers. The labels state what each component does and show the direction of information flow.
+
+## 1. Frame delivery across routers
+
+The IP datagram keeps its end-to-end destination. Each router removes the incoming frame and wraps the datagram in a new frame for the next link.
+
+```mermaid
+flowchart LR
+    A[Host A] -->|Frame A to R1<br/>contains IP datagram A to B| R1[Router 1]
+    R1 -->|New frame R1 to R2<br/>same datagram A to B| R2[Router 2]
+    R2 -->|New frame R2 to B<br/>same datagram A to B| B[Host B]
+```
+
+**Redraw labels:** source/destination host, routers, local frame destination on each hop, and unchanged IP destination.
+
+## 2. ARP request and reply
+
+The sender broadcasts a local question. The matching target replies directly with its link-layer address.
+
+```mermaid
+sequenceDiagram
+    participant Sender
+    participant Local as Other local devices
+    participant Target
+    Sender->>Local: Broadcast request asks for target IP
+    Local-->>Sender: Devices without that IP ignore request
+    Target-->>Sender: Unicast reply with target MAC address
+    Sender->>Target: Send local frame to learned MAC address
+```
+
+If the destination is remote, the sender resolves the router’s local MAC address rather than the distant host’s MAC address.
+
+## 3. Shared-medium access methods
+
+```mermaid
+flowchart TD
+    M[Shared medium] --> CH[Channelization]
+    M --> RA[Random access]
+    M --> CA[Controlled access]
+    CH --> FD[FDMA: frequency bands]
+    CH --> TD[TDMA: time slots]
+    CH --> CDMA[CDMA: orthogonal codes]
+    RA --> ALOHA[ALOHA: transmit and contend]
+    RA --> CSMA[CSMA: listen first]
+    CSMA --> CD[CSMA/CD: detect then stop]
+    CSMA --> CAV[CSMA/CA: reserve or defer]
+    CA --> POLL[Polling: master grants turns]
+    CA --> RES[Reservation: allocate requested slots]
+    CA --> TOKEN[Token: holder may transmit]
+```
+
+For wireless CSMA/CA, draw the exchange in this order:
+
+```mermaid
+sequenceDiagram
+    participant Sender
+    participant Receiver
+    participant Nearby as Nearby stations
+    Sender->>Receiver: RTS
+    Receiver-->>Sender: CTS
+    Receiver-->>Nearby: Reservation heard, wait
+    Sender->>Receiver: Data
+```
+
+## 4. CDMA correlation
+
+```mermaid
+flowchart LR
+    A[Symbol A times code A] --> SUM[Add chip values by position]
+    B[Symbol B times code B] --> SUM
+    C[Symbol C times code C] --> SUM
+    SUM --> S[Combined signal S]
+    S --> DOT[Multiply by desired code and add]
+    DOT --> DIV[Divide by N chips]
+    DIV --> OUT[+1 means 1, −1 means 0, 0 means idle]
+```
+
+**Redraw labels:** code length N, each user’s code, chipwise sum, target code, dot product, division by N, and decoded symbol. The four-chip codes are C1=[1,1,1,1], C2=[1,−1,1,−1], C3=[1,1,−1,−1], and C4=[1,−1,−1,1].
+
+## 5. Line coding waveform layout
+
+For waveform questions, draw the bit sequence above the signal and mark boundaries. Then apply the exact scheme rule.
+
+```text
+Bits:       | 1 | 0 | 1 | 1 | 0 |
+Time:       0   1   2   3   4   5
+Voltage:    +V / 0 / −V levels according to selected code
+```
+
+Manchester has a mid-bit transition in every bit. Differential Manchester also has a mid-bit transition and uses the start transition to represent the bit. AMI alternates polarity for 1s; pseudoternary alternates polarity for 0s. Always label the starting level and convention.
+
+## 6. Error-detection flow and CRC
+
+```mermaid
+flowchart LR
+    DATA[Data bits] --> APP[Append r zeroes]
+    APP --> DIV[XOR divide by generator]
+    DIV --> REM[Keep r-bit remainder]
+    DATA --> JOIN[Append remainder to original data]
+    REM --> JOIN
+    JOIN --> SEND[Transmit codeword]
+    SEND --> CHECK[Receiver divides by same generator]
+    CHECK -->|zero remainder| ACCEPT[No error detected]
+    CHECK -->|nonzero remainder| ERROR[Error detected]
+```
+
+Zero remainder means no error was detected; a corrupted codeword can occasionally produce zero remainder. In a block-code distance diagram, show valid codewords as points and explain that increasing their minimum separation improves detection and correction.
+
+## 7. IPv4 prefix and subnet ranges
+
+```mermaid
+flowchart LR
+    IP[32-bit IPv4 address] --> PREFIX[First p bits: network]
+    IP --> SUFFIX[Remaining 32−p bits: host]
+    PREFIX --> N[Host suffix all zero: network address]
+    SUFFIX --> B[Host suffix all one: broadcast address]
+    N --> RANGE[Addresses between: usable hosts]
+    B --> RANGE
+```
+
+For VLSM, draw the parent block as a range and place largest aligned subnets first. Label each subnet’s network, first and last usable address, broadcast, and any unused range.
+
+## 8. NAT mapping
+
+```mermaid
+flowchart LR
+    HOST[Internal host<br/>private IP and port] -->|outgoing flow| NAT[NAT router<br/>mapping table]
+    NAT -->|translated public IP and port| EXT[External server]
+    EXT -->|reply to public mapping| NAT
+    NAT -->|lookup mapping and restore destination| HOST
+```
+
+The port distinguishes flows that share a public IP address.
+
+## 9. Distance-vector update
+
+```mermaid
+flowchart LR
+    U[Router U] -->|link cost c(U,V)| V[Neighbor V]
+    V -->|advertised distance Dv to destination| U
+    U --> ADD[Candidate = link cost + advertised distance]
+    ADD --> MIN[Compare every neighbor candidate]
+    MIN --> TABLE[Keep lowest cost and next hop]
+    TABLE --> UPDATE[Advertise table changes]
+```
+
+When one link changes, the routers directly affected recalculate first. Further changes propagate as neighbors exchange updated distances.
+
+## 10. Link-state flooding and shortest-path tree
+
+```mermaid
+flowchart TD
+    L[Router records neighbor links and costs] --> P[Create link-state packet]
+    P --> F[Flood new packet to neighbors]
+    F --> D[Do not send copy back on incoming link]
+    D --> S[Store newest copy and suppress duplicates]
+    S --> G[Build topology graph]
+    G --> DJ[Run Dijkstra from local router]
+    DJ --> T[Shortest-path tree and next-hop table]
+```
+
+To draw a shortest-path tree, label graph edges with costs, circle the selected source, show tentative/permanent distances, then draw predecessor edges from the final result.
+
+## 11. TCP handshake and byte window
+
+```mermaid
+sequenceDiagram
+    participant Client
+    participant Server
+    Client->>Server: SYN
+    Server-->>Client: SYN ACK
+    Client->>Server: ACK
+    Note over Client,Server: Connection established
+```
+
+```mermaid
+flowchart LR
+    APP[Application bytes] --> TX[TCP sender]
+    TX -->|sequence number is first byte| NET[Network]
+    NET --> RX[TCP receiver buffer]
+    RX -->|ACK is next byte expected| TX
+    RX -->|rwnd is free buffer bytes| TX
+    TX -->|send window is min of rwnd and cwnd| NET
+```
+
+SYN and FIN consume one sequence number. A pure ACK consumes none. FIN closes one direction; the opposite direction can remain open temporarily.
+
+## 12. SCTP association
+
+```mermaid
+flowchart LR
+    A[Endpoint A<br/>IP addresses A1 and A2] --> ASSOC[SCTP association]
+    ASSOC --> S1[Stream 1: ordered messages]
+    ASSOC --> S2[Stream 2: independent ordered messages]
+    ASSOC --> CHUNK[Packet carries control or data chunks]
+    ASSOC --> B[Endpoint B<br/>multiple IP addresses]
+```
+
+An association can use multiple streams and multiple endpoint addresses. Separate streams reduce blocking between unrelated message sequences.
+</script></section>
+<section class="doc-section" id="doc-questions"><div class="doc-kicker">04 / Question bank</div><div class="markdown-body" data-render="questions"><p class="loading-note">Preparing the guide…</p></div><script type="text/markdown" data-source="questions"># Important questions with model answers
+
+These are revision questions, not predictions. Answers give the main points to explain in your own words.
+
+## A. Essential definitions
+
+### 1. What is a frame?
+
+A frame is a data-link unit used to transfer data across one link. It carries a network-layer datagram and local delivery information.
+
+### 2. What is ARP?
+
+ARP, the Address Resolution Protocol, maps a local next-hop IPv4 address to a link-layer address. A sender broadcasts a request on the local network; the matching device replies with its link-layer address.
+
+### 3. What is CDMA?
+
+Code Division Multiple Access allows several users to share a channel using different codes. A receiver correlates the combined signal with one user’s code to recover that user’s symbol.
+
+### 4. Define Hamming distance.
+
+Hamming distance is the number of bit positions in which two equal-length bit strings differ. XOR reveals the differing positions; count its 1s.
+
+### 5. What is CRC?
+
+CRC, Cyclic Redundancy Check, is an error-detection method. The sender appends a remainder found by modulo-2 division; the receiver divides by the same generator and checks the remainder.
+
+### 6. What is a socket address?
+
+A socket address combines an IP address and a port number. The IP address identifies the host/interface; the port identifies an application process.
+
+### 7. What is a shortest-path tree?
+
+A shortest-path tree is a set of predecessor links that connects a source to reachable destinations using minimum-cost paths from that source.
+
+## B. Short and conceptual questions
+
+### 8. Why does a router replace the frame?
+
+A frame is for one local link. At a router, the incoming frame is removed, the datagram is examined, and the datagram is placed in a new frame addressed to the next hop. The IP destination can remain the same while link addresses change.
+
+### 9. Why can CSMA still have collisions?
+
+Signals take time to travel. Two distant devices can each sense an idle channel before either device’s transmission reaches the other. Both may start, causing a collision.
+
+### 10. What happens in RTS/CTS?
+
+The sender sends Request to Send (RTS). The receiver replies Clear to Send (CTS). Nearby wireless devices that hear the reservation wait, and the sender transmits data. This reduces collision risk.
+
+### 11. What does a zero CRC remainder mean?
+
+It means the receiver’s CRC check detected no error. It does not prove that the bits were unchanged, because some error patterns can produce a zero remainder.
+
+### 12. What do white, gray, and black mean in Dijkstra’s method?
+
+White means unseen. Gray means discovered with a tentative cost. Black means permanent: its shortest-path cost has been finalized.
+
+### 13. What does a TCP ACK number mean?
+
+It identifies the next byte the receiver expects. Because acknowledgments are cumulative, it confirms receipt of all earlier bytes as well.
+
+### 14. Why does NAT use port numbers?
+
+Several internal conversations may share one public IP address. Port numbers help the NAT router distinguish flows and send each reply to the correct internal process.
+
+## C. Compare and contrast
+
+### 15. Compare FDMA, TDMA, and CDMA.
+
+| Method | Resource divided | How users are separated |
+|---|---|---|
+| FDMA | Frequency | Each user gets a frequency band |
+| TDMA | Time | Each user gets a time slot |
+| CDMA | Code | Each user gets a distinct code |
+
+### 16. Compare ALOHA, CSMA, CSMA/CD, and CSMA/CA.
+
+| Method | Main rule |
+|---|---|
+| ALOHA | Transmit without first sensing; collisions may occur |
+| CSMA | Sense first; transmit if the channel seems idle |
+| CSMA/CD | Detect a collision during transmission, stop, and retry after backoff |
+| CSMA/CA | Try to avoid collisions, often using RTS/CTS and deferral |
+
+### 17. Compare parity and CRC.
+
+Parity adds a small check value and is simple, but it misses some even-numbered bit errors. CRC adds a division remainder and detects many error patterns more reliably. Neither method guarantees that every possible corruption will be detected.
+
+### 18. Compare distance-vector and link-state routing.
+
+| Distance vector | Link state |
+|---|---|
+| Routers exchange destination costs with neighbors | Routers flood their link and cost information |
+| Each router calculates routes from neighbor advertisements | Each router builds a topology map |
+| Uses repeated neighbor updates | Uses Dijkstra’s algorithm locally |
+
+### 19. Compare UDP, TCP, and SCTP.
+
+| UDP | TCP | SCTP |
+|---|---|---|
+| Connectionless datagrams; no built-in delivery or ordering guarantee | Reliable, ordered byte stream with connection setup | Reliable, message-oriented association with multiple streams and multihoming |
+
+## D. Longer-answer questions
+
+### 20. Explain the TCP three-way handshake.
+
+The client begins by sending SYN, which requests a connection and synchronizes a sequence number. The server replies with SYN and ACK: it acknowledges the client and supplies its own synchronization information. The client sends ACK to acknowledge the server. After these three messages, both sides can exchange data.
+
+```mermaid
+sequenceDiagram
+    participant Client
+    participant Server
+    Client->>Server: SYN
+    Server-->>Client: SYN ACK
+    Client->>Server: ACK
+    Note over Client,Server: Connection established
+```
+
+### 21. Explain how VLSM allocates subnets.
+
+List the requested subnet sizes and sort them largest first. For a usable-host request, add two addresses for network and broadcast. Round up to a power-of-two block, convert that size to a prefix, and allocate at an aligned boundary. For each subnet, give the network, usable range, and broadcast. Finally check that the blocks fit inside the parent and do not overlap.
+
+### 22. Explain how distance-vector routing updates a route.
+
+For each destination, a router adds the link cost to a neighbor to that neighbor’s advertised distance to the destination. It compares the candidates and chooses the least-cost one. If a table changes, it advertises the update. The process repeats until values stabilize.
+
+### 23. Explain link-state routing.
+
+Each router identifies its neighbors and link costs, creates a link-state packet, and floods new information through the network. Routers store the newest copy and suppress duplicates. Each router builds a topology graph and runs Dijkstra from itself to form its own least-cost paths and next-hop table.
+
+## E. Diagram questions
+
+### 24. Draw and explain ARP.
+
+Show a sender broadcasting a request that names a target IP. Show other local devices ignoring it and the matching target unicast-replying with its MAC address. Explain that a remote destination uses the next-hop router’s MAC.
+
+### 25. Draw frame replacement at a router.
+
+Draw two hosts and a router between them. Label the incoming frame’s local source/destination, the IP datagram inside, and the new outgoing frame. State that the local frame changes at the router while the end-to-end datagram continues.
+
+### 26. Draw CDMA encoding and decoding.
+
+Show each user’s symbol multiplied by its code, chipwise addition into a composite signal, and the receiver’s dot product with one target code divided by N. Label +1 as bit 1, −1 as bit 0, and 0 as idle.
+
+### 27. Draw CRC sender and receiver steps.
+
+Show data, appended zeroes, XOR division, remainder appended to form a codeword, and receiver division. Label zero remainder “no error detected” and nonzero remainder “error detected.”
+
+### 28. Draw a shortest-path tree.
+
+Draw a weighted graph, mark a chosen source, show tentative and permanent costs during Dijkstra, then highlight predecessor links that form the final tree.
+
+## F. Numerical questions
+
+### 29. If dmin=5, how many errors are guaranteed detectable and correctable?
+
+Detection: `5−1=4` errors. Correction: `floor((5−1)/2)=2` errors.
+
+### 30. Encode 1011 with even parity.
+
+The data contains three 1s, so append 1. The codeword is 10111, containing four 1s. If 10011 is received, it has three 1s and fails even parity.
+
+### 31. Encode data 1101 with generator 1001.
+
+Append three zeroes to obtain 1101000. XOR division by 1001 gives remainder 100. Append that remainder to the original data: codeword 1101100. Dividing 1101100 by 1001 gives zero remainder.
+
+### 32. Allocate a /25 parent for 42, 25, and 9 hosts.
+
+42 hosts need at least 44 addresses, so allocate 64 addresses or /26 at .0–.63; usable .1–.62, broadcast .63. 25 hosts need at least 27, so allocate 32 or /27 at .64–.95; usable .65–.94, broadcast .95. 9 hosts need at least 11, so allocate 16 or /28 at .96–.111; usable .97–.110, broadcast .111. The allocations are aligned and non-overlapping.
+
+### 33. Find a TCP sender window.
+
+Receive buffer capacity=6000 bytes and 1500 bytes are occupied. `rwnd=6000−1500=4500 bytes`. If `cwnd=3800 bytes`, sender window is `min(4500,3800)=3800 bytes`.
+</script></section>
+<section class="doc-section" id="doc-exam"><div class="doc-kicker">05 / Practice paper</div><div class="markdown-body" data-render="exam"><p class="loading-note">Preparing the guide…</p></div><script type="text/markdown" data-source="exam"># Practice examination
+
+**Proposed practice format:** 50 marks, 100 minutes. This is a study exercise, not a claim about the actual examination pattern.
+
+## Questions
+
+### Question 1 — ARP (4 marks)
+
+Define ARP. Explain how a sender learns the link-layer address needed to deliver a frame to a local next hop.
+
+### Question 2 — Medium access (4 marks)
+
+Explain random access and controlled access. Include ALOHA, CSMA, CSMA/CD, and CSMA/CA in your answer.
+
+### Question 3 — Error correction (3 marks)
+
+A block code has minimum distance dmin=5. What is the maximum number of errors it guarantees detecting?
+
+### Question 4 — Even parity (4 marks)
+
+Add an even-parity bit to data 1011. Then check the received word 10011. State whether the receiver detects an error.
+
+### Question 5 — CRC (6 marks)
+
+Data is 1101 and the generator is 1001.
+
+1. Find the transmitted codeword.
+2. Check received word 1101100.
+3. Check received word 1111100.
+
+Show the XOR division steps.
+
+### Question 6 — VLSM (6 marks)
+
+Divide parent network 212.65.194.0/25 into subnets for 42, 25, and 9 usable hosts. For each subnet, give its prefix, network address, usable range, and broadcast address.
+
+### Question 7 — TCP window (4 marks)
+
+A TCP receiver has a 6000-byte buffer, of which 1500 bytes are occupied. If cwnd is 3800 bytes, find rwnd and the sender window.
+
+### Question 8 — Routing methods (5 marks)
+
+Compare distance-vector routing with link-state routing. Explain how each router learns the information used to calculate routes.
+
+### Question 9 — TCP connection and byte numbering (5 marks)
+
+Describe the three-way handshake. Explain what a TCP sequence number and acknowledgment number represent.
+
+### Question 10 — Transport protocols (5 marks)
+
+Compare UDP, TCP, and SCTP. Define a socket address.
+
+### Question 11 — NAT (4 marks)
+
+Explain how NAT maps an internal flow to a public address and why it uses port numbers.
+
+**Total: 50 marks**
+
+---
+
+## Answer key and marking guidance
+
+### Answer 1 — ARP (4 marks)
+
+- ARP maps a local next-hop IPv4 address to a link-layer address (1).
+- Sender broadcasts a request on the local network naming the target IP (1).
+- Other devices ignore it unless the IP matches (1).
+- Matching device unicasts a reply containing its link-layer address (1).
+
+### Answer 2 — Medium access (4 marks)
+
+- Random access allows devices to contend; collisions can occur (1).
+- Controlled access coordinates turns, such as reservation, polling, or a token (1).
+- ALOHA transmits without sensing; slotted ALOHA waits for a slot. CSMA senses first (1).
+- CSMA/CD detects a collision and stops; CSMA/CA attempts to avoid collisions, often using RTS/CTS (1).
+
+### Answer 3 — Error correction (3 marks)
+
+```text
+Maximum guaranteed detected errors = dmin − 1
+                                   = 5 − 1
+                                   = 4
+```
+
+Award 1 mark for the rule, 1 for substitution, and 1 for the answer: **4 errors**.
+
+### Answer 4 — Even parity (4 marks)
+
+Data 1011 has three 1s. Append 1 to make the total even:
+
+```text
+Data:       1011
+Parity bit:    1
+Codeword:   10111  (four 1s)
+```
+
+Received 10011 has three 1s, which is odd. The receiver detects a parity error. Award 2 marks for the correct codeword and 2 for the check and conclusion.
+
+### Answer 5 — CRC (6 marks)
+
+Generator 1001 is four bits long, so append three zeroes:
+
+```text
+Data:       1101
+Augmented:  1101000
+```
+
+Divide using XOR:
+
+```text
+  1101000
+  1001000
+  ------- XOR
+  0100000
+  0100100
+  ------- XOR
+  0000100
+```
+
+The three-bit remainder is 100. Append it to the original data: **codeword 1101100**. This earns 3 marks.
+
+For received 1101100, division by 1001 gives remainder 000, so no error is detected. For 1111100:
+
+```text
+  1111100
+  1001000
+  ------- XOR
+  0110100
+  0100100
+  ------- XOR
+  0010000
+  0010010
+  ------- XOR
+  0000010  → remainder 010
+```
+
+Remainder 010 is nonzero, so an error is detected. Award 1.5 marks for each receiver check and conclusion.
+
+### Answer 6 — VLSM (6 marks)
+
+Allocate largest first. Add two addresses for network and broadcast, then round up to a power of two.
+
+| Request | Required total | Block and prefix | Network | Usable range | Broadcast |
+|---:|---:|---:|---|---|---|
+|42 hosts|44|64 addresses, /26|212.65.194.0|212.65.194.1–.62|212.65.194.63|
+|25 hosts|27|32 addresses, /27|212.65.194.64|212.65.194.65–.94|212.65.194.95|
+|9 hosts|11|16 addresses, /28|212.65.194.96|212.65.194.97–.110|212.65.194.111|
+
+The starts .0, .64, and .96 are aligned to their block sizes. The ranges do not overlap and fit inside the /25 parent. Award 2 marks per correctly sized and described subnet.
+
+### Answer 7 — TCP window (4 marks)
+
+```text
+rwnd = capacity − occupied bytes
+     = 6000 − 1500
+     = 4500 bytes
+
+sender window = min(rwnd,cwnd)
+              = min(4500,3800)
+              = 3800 bytes
+```
+
+Award 2 marks for rwnd and 2 for the sender-window calculation.
+
+### Answer 8 — Routing methods (5 marks)
+
+- Distance-vector routers exchange destination costs with immediate neighbors (2).
+- A router adds its link cost to the neighbor’s advertised destination cost and chooses the smallest candidate (1).
+- Link-state routers flood link and cost information and build a topology map (1).
+- Each link-state router runs Dijkstra locally to calculate paths and next hops (1).
+
+### Answer 9 — TCP connection and byte numbering (5 marks)
+
+```mermaid
+sequenceDiagram
+    participant Client
+    participant Server
+    Client->>Server: SYN
+    Server-->>Client: SYN ACK
+    Client->>Server: ACK
+```
+
+The client sends SYN. The server responds with SYN and ACK. The client acknowledges with ACK. Award 3 marks for the correct order. A sequence number is the first byte in a segment; an ACK is the next byte expected and cumulatively acknowledges earlier bytes. Award 1 mark for each definition.
+
+### Answer 10 — Transport protocols (5 marks)
+
+- UDP sends connectionless datagrams and does not guarantee delivery or order (1.5).
+- TCP establishes a connection and provides reliable ordered byte-stream delivery (1.5).
+- SCTP provides reliable messages, multiple streams, and multihoming (1.5).
+- A socket address combines IP address and port (0.5).
+
+### Answer 11 — NAT (4 marks)
+
+NAT records a mapping from an internal IP address and port to a public IP address and port (2). Replies return to the public mapping, and the router uses its table to restore the internal destination (1). Port numbers distinguish simultaneous internal flows that share a public address (1).
+</script></section>
+<section class="doc-section" id="doc-revision"><div class="doc-kicker">06 / Last-minute pass</div><div class="markdown-body" data-render="revision"><p class="loading-note">Preparing the guide…</p></div><script type="text/markdown" data-source="revision"># Last-minute revision
+
+Use this for a quick final pass. It is a memory aid; the theory and numerical guides contain the full explanations and working.
+
+## Core ideas
+
+- A **frame** carries data over one link. An **IP datagram** can cross several links. A router replaces the frame at each hop.
+- **ARP** broadcasts a request for a local next-hop IP’s link address; the matching device replies directly.
+- **FDMA** divides frequency, **TDMA** divides time, and **CDMA** divides by code.
+- Pure ALOHA can transmit at any time; slotted ALOHA waits for a slot. CSMA senses first. CSMA/CD detects and stops after a collision. CSMA/CA tries to avoid collisions, often with RTS/CTS.
+- Controlled access includes reservation, polling, and token passing.
+
+## CDMA and line coding
+
+- CDMA decode: `(combined signal · target code) / number of chips`.
+- +1 means bit 1; −1 means bit 0; 0 means idle.
+- NRZ-L assigns a level to each bit. NRZI changes level for 1 in the course convention. RZ returns to zero. Manchester has a middle transition. Differential Manchester also encodes a transition at the start. AMI alternates pulse polarity for 1s; pseudoternary alternates for 0s.
+- Label bit boundaries, starting level, and voltage on waveform diagrams.
+
+## Error control
+
+- Codeword length: `n=k+r`.
+- Hamming distance: count 1s in `XOR` of two equal-length words.
+- Detect s errors if `dmin ≥ s+1`.
+- Correct s errors if `dmin ≥ 2s+1`.
+- Even parity: append 1 when the data has an odd number of 1s. It detects odd flips and may miss even flips.
+- CRC: append r zeroes; XOR-divide by the generator; append the r-bit remainder. A zero receiver remainder means no error was detected, not proof of no corruption.
+
+## IPv4 and subnetting
+
+- IPv4 has 32 bits in four octets from 0 to 255.
+- `/p`: host bits `h=32−p`; block size `2^h`; ordinary usable hosts `2^h−2`.
+- Network has host bits all 0; broadcast has host bits all 1.
+- VLSM: sort largest first; if the request is for usable hosts, add 2; round to a power-of-two block; allocate at an aligned boundary; check overlap.
+- Examples: 42,25,9 hosts require /26, /27, /28. 120,60,10 hosts require /25, /26, /28.
+- Historical classes: A 0–127, B 128–191, C 192–223, D multicast, E reserved. CIDR uses an explicit prefix.
+
+## Routing
+
+- Distance-vector candidate = link cost to neighbor + neighbor’s advertised destination cost. Choose the smallest.
+- Link state floods new link/cost information; each router builds the graph and runs Dijkstra.
+- Dijkstra: source=0, others=infinity; make smallest tentative node permanent; relax its neighbors; repeat.
+- White=unseen, gray=tentative, black=permanent.
+- In a tie, more than one shortest-path tree can be correct if costs agree.
+
+## Transport
+
+- IP reaches a host; a port identifies a process. Socket address = IP address + port.
+- UDP: connectionless datagrams, no built-in delivery/order guarantee. It has a checksum but no TCP-style retransmission.
+- TCP: reliable ordered byte stream. Sequence number is first byte; ACK is next byte expected.
+- TCP opening: SYN → SYN ACK → ACK. SYN and FIN consume one sequence number; a pure ACK consumes none.
+- `rwnd = buffer capacity − occupied bytes`; `send window=min(rwnd,cwnd)`.
+- SCTP: reliable messages in chunks, multiple streams, and multihoming.
+- NAT maps internal IP/port flows to public IP/port mappings and reverses replies.
+
+## Frequent mistakes
+
+- Confusing a local link address with an end-to-end IP address.
+- Forgetting to add the local link cost in a distance-vector calculation.
+- Using ordinary subtraction instead of XOR in CRC division.
+- Dropping leading zeroes from a CRC remainder.
+- Counting network and broadcast addresses as ordinary usable hosts.
+- Treating an ACK as the last byte received instead of the next byte expected.
+- Claiming that error detection guarantees correction.
+- Treating zero CRC remainder as proof that no bit changed.
+
+## Numerical checklist
+
+1. Write givens and the requested result.
+2. Name the formula or method.
+3. Substitute values and show intermediate steps.
+4. Include units where relevant.
+5. Check alignment, range, remainder length, or route cost before boxing the answer.
+</script></section>
+<section class="doc-section" id="doc-coverage"><div class="doc-kicker">07 / Coverage report</div><div class="markdown-body" data-render="coverage"><p class="loading-note">Preparing the guide…</p></div><script type="text/markdown" data-source="coverage"># Coverage and gap report
+
+## Reviewed
+
+- PPTX: all **206 slide XML files** text-extracted and all **134 embedded image assets** (PNG/JPEG/EMF/WMF) inspected in rendered contact sheets. Figure operands/labels were incorporated where legible.
+- PDF: extracted and visually inspected all **35 high-resolution embedded scan images**, one for each PDF page. Page ranges: CDMA/Walsh 1–6; MAC random/controlled access 7–11; block codes and CRC 12–13, 18–20; line coding 14–17; subnetting/VLSM 21–23; distance vector 24–29; Dijkstra 30–32; link-state flooding 33–35.
+- Cross-source overlap: CDMA, error detection/CRC, subnetting, distance-vector/link-state routing. Board adds detailed access methods, line coding, and worked calculations.
+
+## Unreviewed / incomplete
+
+- The 35 board scans were inspected visually, but faint handwriting on board pages 1, 5, 14, 17, and small routing tables on pages 31–32 limits exact transcription of a few side annotations. The board p. 1/p. 5 network rate/delay labels have crossed-out/overwritten arrows and no complete question, so they are reported but not turned into a guessed numerical.
+- The PPT visual set was inspected; image-only examples and diagrams were used. Some decorative/background media do not carry course content. No slide was skipped: text extraction covered 1–206 and all 134 embedded media files were reviewed.
+- The board's p. 29 change scenario is shown in multiple before/after panels; even in the scan, the exact old/new B–C link interpretation is ambiguous, so the notes explain the update method without asserting a replaced edge.
+- The four-chip CDMA example on board p. 6 has a transcribed composite that does not correlate to the listed user symbols under the listed Walsh rows. The numerical guide flags the inconsistency and teaches the repeatable correlation method rather than endorsing incompatible values.
+- Slide 103 lists 169.254/16 as private; it is link-local, not RFC1918.
+
+## Content not reproduced as a worked answer
+
+- Crossed-out/overwritten rate and delay labels on board pp. 1 and 5 are not used to invent a network numerical because no complete question is visible.
+- Faint waveform side annotations and small routing-table handwriting noted above are not transcribed when a value cannot be read confidently. The general line-coding rules and routing procedures are included.
+- Decorative or repeated image assets without additional course information are not reproduced individually. Their course-relevant diagrams and values are represented in the study files.
+
+Inventory labels distinguish board-only and cross-source topics. Formulas and key worked examples from both sources are incorporated. Fine-print ambiguities above remain explicitly flagged.
+
+Study guides and revision documents are written as standalone material and intentionally omit page/slide callouts. The syllabus inventory and this coverage report retain source locators for verification.
+
+An HTML reader is included with a home page, a full theory page, a full numericals page, and a review page containing the remaining study documents. The content is embedded in each page; Markdown and Mermaid rendering use browser libraries loaded from their public CDNs.
+</script></section></div>
+  </main>
+  <footer class="footer"><div class="footer-inner"><span>CCN Fieldnotes · beginner study edition</span><span>Built for reading, practice, and print</span></div></footer></template>
+<script>
+window.addEventListener('DOMContentLoaded', function () {
+  const titles = {"home": "CCN Fieldnotes \u00b7 Exam study desk", "theory": "Theory, made teachable \u00b7 CCN Fieldnotes", "numericals": "Numericals, one move at a time \u00b7 CCN Fieldnotes", "review": "The review room \u00b7 CCN Fieldnotes"};
+  const app = document.getElementById('app');
+  let current = null;
+  function renderPage() { (() => {
+  const sourceNodes = [...document.querySelectorAll('[data-source]')];
+  const rendered = [];
+  for (const source of sourceNodes) {
+    const id = source.dataset.source;
+    const target = document.querySelector('[data-render="' + id + '"]');
+    if (!target) continue;
+    let markdown = source.textContent;
+    if (id === 'theory' || id === 'numericals') {
+      markdown = markdown.replace(/^\s*# [^\n]*\n(?:## [^\n]*\n)?/, '');
+    }
+    if (window.marked && typeof window.marked.parse === 'function') {
+      target.innerHTML = window.marked.parse(markdown, { gfm: true, breaks: false });
+    } else {
+      const fallback = document.createElement('pre');
+      fallback.className = 'offline-note';
+      fallback.textContent = markdown;
+      target.replaceChildren(fallback);
+    }
+    rendered.push(target);
+  }
+
+  for (const article of rendered) {
+    article.querySelectorAll('pre code.language-mermaid').forEach(code => {
+      const diagram = document.createElement('pre');
+      diagram.className = 'mermaid';
+      diagram.textContent = code.textContent;
+      code.parentElement.replaceWith(diagram);
+    });
+  }
+
+  const toc = document.getElementById('toc');
+  const links = [];
+  const sectionLinks = [];
+  for (const article of rendered) {
+    const section = article.closest('.doc-section');
+    const sectionId = section && section.id;
+    article.querySelectorAll('h2, h3').forEach((heading, index) => {
+      const slug = heading.textContent.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+      heading.id = (sectionId ? sectionId + '-' : '') + (slug || 'section-' + index);
+      const link = document.createElement('a');
+      link.href = '#' + heading.id;
+      link.textContent = heading.textContent;
+      if (heading.tagName === 'H3') link.className = 'sub';
+      links.push(link);
+    });
+  }
+  if (toc) {
+    if (document.querySelectorAll('.doc-section').length > 1) {
+      for (const section of document.querySelectorAll('.doc-section')) {
+        const h1 = section.querySelector('h1');
+        if (!h1) continue;
+        const link = document.createElement('a');
+        link.href = '#' + section.id;
+        link.textContent = h1.textContent;
+        link.style.fontWeight = '800';
+        sectionLinks.push(link);
+      }
+    }
+    toc.replaceChildren(...sectionLinks, ...links);
+  }
+
+  const progress = document.getElementById('progressFill');
+  const updateProgress = () => {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const value = max > 0 ? Math.min(100, Math.max(0, (window.scrollY / max) * 100)) : 0;
+    if (progress) progress.style.width = value + '%';
+  };
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+
+  if (window.mermaid) {
+    window.mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme: 'base', themeVariables: {
+      background: '#faf8ee', primaryColor: '#e2e7dc', primaryTextColor: '#263a31', primaryBorderColor: '#64806e',
+      lineColor: '#64806e', secondaryColor: '#f1dfd1', tertiaryColor: '#f1eddf', fontFamily: 'Avenir Next, Segoe UI, sans-serif'
+    }});
+    document.querySelectorAll('pre.mermaid').forEach(diagram => {
+      window.mermaid.run({ nodes: [diagram] }).catch(error => {
+        diagram.classList.add('diagram-error');
+        diagram.title = 'Diagram source is shown because this diagram could not render.';
+        console.error('Mermaid diagram render failed', error);
+      });
+    });
+  }
+
+  const observed = document.querySelectorAll('.markdown-body h2');
+  if ('IntersectionObserver' in window && toc) {
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        toc.querySelectorAll('a').forEach(a => a.classList.toggle('active', a.hash === '#' + entry.target.id));
+      }
+    }, { rootMargin: '-12% 0px -72% 0px' });
+    observed.forEach(h => observer.observe(h));
+  }
+})(); }
+  function route() {
+    const match = location.hash.match(/^#page-(home|theory|numericals|review)$/);
+    const saved = history.state && history.state.page;
+    const name = match ? match[1] : saved || current || 'home';
+    const changed = name !== current;
+    if (changed) {
+      current = name;
+      document.body.dataset.current = name;
+      document.title = titles[name];
+      app.replaceChildren(document.getElementById('tpl-' + name).content.cloneNode(true));
+      renderPage();
+    }
+    try { history.replaceState({ page: name }, ''); } catch (e) {}
+    const target = !match && location.hash && document.getElementById(location.hash.slice(1));
+    if (target) { if (changed) target.scrollIntoView(); }
+    else if (changed) window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+  window.addEventListener('hashchange', route);
+  route();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+week 17 krne ki zrort nhi bs prhlena (maybe mcqs mei asktA)
+
+week 15
+serial communication 
+stm32 code in arduino 
+
+week 16 nhi kro
+
+(if baudrate not given then standard 9600)
+
+IMP
+q1 MCQS 15 marks and give reasoning (likha nhi hoga lkn krna hai) (easy hain)
+2 main things avr controller , arduino and stm32 ( gpt ko dekr mcqs bnawa kr prhlo) basic cheezein like inmei kiya hota hai and pwm mei kia hai, memory kitni 
+and avr vs stm
+
+q2 (35 marks)
+a) theoritical 
+controller k archi diff
+communication protocol uart , i²c and spi
+
+last wale sey aik theory the lec OS kiya hita hai uska aik sawal
+
+-avr k through dc motor interfacing 
+
+stm32 kis tarhan 7 -segment kaise krte (multiplex(direct port p bhejdo) and without multiplex dono) code
+
+-serial communication using stm32 code
+
+-interfaces of io devices with avr  or stm (any device block diagram) simple controller and device output arrow out and input arrow in and code k through interface
+
+-spi code (master sey slave data receive and transfer) 2 codes master and arduino (avr mai)- 
+
+-stm32 k sath adc ko use led ko use and uska code likhna hai
+arduino wala hi but analog port wala code
+data karke display krna hai
+
+interrupts not included
+master slave jo arha woh lec kro bs
+
+16 chohrdo, 10 bhi no
+
+ch 8 sey start
+
+
+Embedded
+Important
+17 se baa read karlena ke os kitne type ke hote hain
+Def realtime network based 
+Baaki sirf naam parlo
+Mcqs mai aa sakta hai 
+
+16 bhi chordo
+
+15 imp nothint 
+Serial communication 
+Sab me tareeka aik hi hai 
+Stm32 ka code arduino ke thorigh hai
+Calculation
+
+Agar baudrate na ho tou 9600
+
+Important:
+Pehla qs 15 marks mcqs reasoning bhi deni hogi 
+Tayari: hamne do cheezain parhi hai main ave controller arduino aur stm32 
+Tayari ke liye teeno ke mcqs read karlo bas gpt pe daalke to know arduino mai aur avr mai kia kia hota hai 
+Io pwm hai ke nahi 
+Memory kitni hai
+Avr ya stm ka diff 
+
+2nd qs: 35 marks
+2 hours
+1st ws theoretical 
+Do ya teen controller parhe hain unke arch wise kia doff hai 
+Iske ilawa comm protocol uart i2c aur spi 
+Last wale lecture se aik theory sawal ke os parhe hain uske function kia hain 
+Then:
+Avr ke thorugh dc motor interfacing 
+
+Stm32 ke sath 7 segment kaise karte hain mux and demux dono aana chahiye 
+
+Serial communication using stm32 
+
+Interfacing of io devices with avr ki block diagram ke controller ke sath keh motor ya pankha interface kara ke dikha do arrows aane chahiye
+Code ke through intergacing aani chahiye 
+
+Aik code hai spi ka 
+spi protocol slave master transmit receive 
+Avr mai 
+
+Last sawal:
+Stm 32 ke sath adc ko use karna hai lcd aur uska code likhna hai 
+Arduino wala hi hai but analog port wala code 
+Data read karke display karna hai 
+
+Interrupts nahi karne 
+Master slave jo aa raha bas woh wala karlena doosra lecture nahi 
+16 chordo (timer wala) nahi karna 
+Ch 7 se start karo 
+7 mai c programming hai io ki usko samajh lo
+And then aage jate jao

@@ -1,0 +1,1 @@
+{"name":"final-papers-formal-methods","private":true,"type":"module","engines":{"node":"22.x"},"scripts":{"build":"node scripts/build.mjs"},"dependencies":{"mammoth":"1.8.0","unpdf":"0.12.1"}}

@@ -1,0 +1,879 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Artificial Intelligence Exam Preparation</title><style>@import url('https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,700&family=Source+Code+Pro&display=swap');
+:root{color-scheme:light dark;--bg:light-dark(oklch(98.5% .014 92),oklch(21% .012 80));--fg:light-dark(oklch(27% .025 75),oklch(92% .025 90));--rail:light-dark(oklch(92% .065 90),oklch(26% .03 80));--on:light-dark(oklch(27% .03 72),oklch(93% .035 90));--dim:light-dark(oklch(46% .06 72),oklch(76% .05 85));--line:light-dark(oklch(85% .06 88),oklch(39% .04 80));--tint:light-dark(oklch(95% .04 92),oklch(30% .03 82));--acc:light-dark(oklch(50% .105 70),oklch(83% .12 88));--code:light-dark(oklch(95.5% .035 92),oklch(25% .018 78));--rust:light-dark(oklch(50% .11 65),oklch(80% .11 80));--mark:oklch(80% .135 85)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.65 Literata,Georgia,serif;font-variant-numeric:tabular-nums;scrollbar-color:var(--line) transparent}
+::selection{background:var(--acc);color:var(--bg)}:focus-visible{outline:2px solid var(--acc);outline-offset:3px}a{color:var(--acc);text-underline-offset:.2em}a:hover{color:var(--rust)}nav a:hover{color:var(--on)}
+header{background:var(--rail);color:var(--on);border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:1rem 1.25rem}h1{font-size:1.3rem;line-height:1.25;margin:0 0 .75rem;text-wrap:balance}
+button,.mb{font:inherit;font-size:.85rem;background:none;color:inherit;border:1px solid currentColor;border-radius:6px;padding:.4rem .8rem;cursor:pointer;display:inline-block}
+#m{position:absolute;opacity:0}#m:focus-visible+.mb{outline:2px solid var(--dim)}nav{display:none;margin-top:.5rem}#m:checked~nav{display:block}
+nav p{margin:1rem 0 .25rem;font-size:.8rem;color:var(--rust)}nav a{display:block;color:var(--on);text-decoration:none;padding:.35rem .6rem;border-radius:6px;font-size:.95rem}nav a:hover{background:var(--tint)}
+main{max-width:42rem;margin:0 auto;padding:0 1.25rem 3rem;min-width:0}
+.page{display:none;scroll-margin-top:30rem}.page:target,.page:has(:target),body:not(:has(.page:target)) #gan{display:block}
+body:not(:has(.page:target)) nav a[href="#gan"],body:has(#gan:target) nav a[href="#gan"],body:has(#gancode:target) nav a[href="#gancode"],body:has(#loss:target) nav a[href="#loss"],body:has(#soft:target) nav a[href="#soft"],body:has(#bn:target) nav a[href="#bn"],body:has(#blur:target) nav a[href="#blur"],body:has(#sharp:target) nav a[href="#sharp"],body:has(#edge:target) nav a[href="#edge"],body:has(#nlp:target) nav a[href="#nlp"],body:has(#yolo:target) nav a[href="#yolo"],body:has(#yolocode:target) nav a[href="#yolocode"],body:has(#vlm:target) nav a[href="#vlm"],body:has(#prac:target) nav a[href="#prac"],body:has(#rev:target) nav a[href="#rev"]{background:var(--mark);color:oklch(24% .035 75);font-weight:700}
+h2{font-size:2rem;line-height:1.2;margin:1.75rem 0 1rem;color:var(--acc);text-wrap:balance}h3{font-size:1.15rem;margin:2.5rem 0 .5rem;text-wrap:balance}
+pre{font:13px/1.65 'Source Code Pro',monospace;background:var(--code);color:var(--fg);border:1px solid var(--line);padding:1.1rem;overflow-x:auto;border-radius:8px;margin:.5rem 0 1.5rem}code{font-family:'Source Code Pro',monospace;font-size:.9em}
+:not(pre)>code{background:var(--tint);padding:.05em .3em;border-radius:4px}.dg{background:var(--tint);color:var(--fg)}
+.k,.kn,.kc,.ow{color:light-dark(oklch(48% .13 50),oklch(80% .11 60))}.s1,.s2,.sa,.sd,.mi,.mf{color:light-dark(oklch(50% .1 85),oklch(85% .12 92))}.c1{color:light-dark(oklch(52% .03 80),oklch(70% .03 85));font-style:italic}.nf,.nc{color:light-dark(oklch(42% .09 70),oklch(88% .07 85));font-weight:700}
+.tw{overflow-x:auto;margin:1rem 0}table{border-collapse:collapse;width:100%;font-size:.9rem;line-height:1.5}th{background:var(--tint)}th,td{border-bottom:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top}
+details{border-bottom:1px solid var(--line);padding:.8rem 0}summary{cursor:pointer;font-weight:700}
+.cp{display:block;margin:1rem 0 0 auto;border:0;color:var(--acc)}.pn{display:flex;justify-content:space-between;gap:1rem;margin-top:3rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.9rem}
+#t{position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));z-index:5;background:var(--rail);color:var(--on);border:1px solid var(--dim);box-shadow:0 3px 10px #0004}
+main{padding-bottom:6rem}.mb::after{content:"";display:inline-block;width:.45em;height:.45em;margin-left:.6em;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-.15em) rotate(45deg)}
+#m:checked+.mb::after{transform:translateY(.1em) rotate(225deg)}
+@media(min-width:60rem){body{display:grid;grid-template-columns:16rem 1fr}header{position:sticky;top:0;height:100vh;overflow-y:auto}nav{display:block}.mb,#m{display:none}}</style></head><body><header><h1>Artificial Intelligence Exam Preparation</h1><input type="checkbox" id="m"><label class="mb" for="m">Topics</label><nav><p>Generative models</p><a href="#gan">GAN theory</a><a href="#gancode">GAN code</a><a href="#loss">GAN loss</a><p>Numericals</p><a href="#soft">Softmax</a><a href="#bn">Batch norm</a><p>Vision</p><a href="#blur">Noise filters</a><a href="#sharp">Sharpen, brightness</a><a href="#edge">Edge detection</a><a href="#yolo">YOLO</a><a href="#yolocode">YOLO code</a><p>Language</p><a href="#nlp">NLP</a><a href="#vlm">VLM</a><p>Before the exam</p><a href="#prac">Practice</a><a href="#rev">Revision</a></nav></header><main><section class="page" id="gan"><h2>GAN theory</h2><p><strong>Idea.</strong> A thief (generator) makes fake notes; police (discriminator) catch them. Both improve by competing. Used for image generation, data augmentation (fixing class imbalance) and style transfer.</p>
+<p><strong>Exam answer.</strong> A GAN is a machine learning framework of two neural networks. The <strong>generator</strong> creates synthetic data from random noise that resembles real data. The <strong>discriminator</strong> is a binary classifier separating real from generated data. They train adversarially until the discriminator cannot reliably tell them apart.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Generator</th>
+<th>Discriminator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Input</td>
+<td>noise, 100 values</td>
+<td>image, 784 values</td>
+</tr>
+<tr>
+<td>Output</td>
+<td>fake 1×28×28 image</td>
+<td>probability of "real"</td>
+</tr>
+<tr>
+<td>Layers</td>
+<td>100→256→512→1024→784</td>
+<td>784→1024→512→256→1</td>
+</tr>
+<tr>
+<td>Last activation</td>
+<td>Tanh (−1 to 1)</td>
+<td>Sigmoid (0 to 1)</td>
+</tr>
+<tr>
+<td>Sees real data?</td>
+<td><strong>No</strong></td>
+<td>Yes, real and fake</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Draw this architecture</strong></p>
+<pre class="dg">Training data → real samples ─────┐
+                                  ├→ Discriminator → D loss, G loss
+Noise → Generator → fake samples ─┘
+D loss --backprop→ Discriminator
+G loss --backprop (through D)→ Generator</pre>
+
+<p><strong>Working.</strong> <em>They take turns, not at once.</em> Generator turn: discriminator paused (weights not updated), noise → image, loss, backpropagation updates G. Discriminator turn: it judges real and fake images and is updated. Repeat. At the start D is untrained, predicting about 0.5.</p>
+<p>The slides describe G first, but the code trains D first then G in every batch. For theory write the slide order; for code keep the code order.</p><div class="pn"><span></span><a href="#gancode">Next: GAN code</a></div></section><section class="page" id="gancode"><h2>GAN code</h2><pre><code><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nn</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch.optim</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">optim</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torchvision</span><span class="w"> </span><span class="kn">import</span> <span class="n">datasets</span><span class="p">,</span> <span class="n">transforms</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+
+<span class="c1"># 1. Setup device</span>
+<span class="n">device</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">device</span><span class="p">(</span><span class="s2">"cuda"</span> <span class="k">if</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">()</span> <span class="k">else</span> <span class="s2">"cpu"</span><span class="p">)</span>
+
+<span class="c1"># 2. Generator (EXPANDER: 100 -&gt; 256 -&gt; 512 -&gt; 1024 -&gt; 784)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Generator</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">latent_dim</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">(</span><span class="n">Generator</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fc1</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">latent_dim</span><span class="p">,</span> <span class="mi">256</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fc2</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">256</span><span class="p">,</span> <span class="mi">512</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fc3</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">512</span><span class="p">,</span> <span class="mi">1024</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fc4</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">1024</span><span class="p">,</span> <span class="mi">28</span> <span class="o">*</span> <span class="mi">28</span><span class="p">)</span>  <span class="c1"># MNIST images (28x28)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tanh</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Tanh</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">z</span><span class="p">):</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">relu</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">fc1</span><span class="p">(</span><span class="n">z</span><span class="p">))</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">relu</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">fc2</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">relu</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">fc3</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">fc4</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">tanh</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">28</span><span class="p">,</span> <span class="mi">28</span><span class="p">)</span>  <span class="c1"># Reshape to 28x28x1</span>
+
+<span class="c1"># 3. Discriminator (SHRINKER: 784 -&gt; 1024 -&gt; 512 -&gt; 256 -&gt; 1)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Discriminator</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">(</span><span class="n">Discriminator</span><span class="p">,</span> <span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fc1</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">28</span> <span class="o">*</span> <span class="mi">28</span><span class="p">,</span> <span class="mi">1024</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fc2</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">1024</span><span class="p">,</span> <span class="mi">512</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fc3</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">512</span><span class="p">,</span> <span class="mi">256</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">fc4</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">256</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">sigmoid</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sigmoid</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">28</span> <span class="o">*</span> <span class="mi">28</span><span class="p">)</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">relu</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">fc1</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">relu</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">fc2</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">relu</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">fc3</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">fc4</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">sigmoid</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+
+<span class="c1"># 4. Initialize models</span>
+<span class="n">latent_dim</span> <span class="o">=</span> <span class="mi">100</span>
+<span class="n">generator</span> <span class="o">=</span> <span class="n">Generator</span><span class="p">(</span><span class="n">latent_dim</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
+<span class="n">discriminator</span> <span class="o">=</span> <span class="n">Discriminator</span><span class="p">()</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
+
+<span class="c1"># 5. Loss function and optimizers</span>
+<span class="n">criterion</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">BCELoss</span><span class="p">()</span>
+<span class="n">optimizer_g</span> <span class="o">=</span> <span class="n">optim</span><span class="o">.</span><span class="n">Adam</span><span class="p">(</span><span class="n">generator</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span> <span class="n">lr</span><span class="o">=</span><span class="mf">0.0002</span><span class="p">,</span> <span class="n">betas</span><span class="o">=</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.999</span><span class="p">))</span>
+<span class="n">optimizer_d</span> <span class="o">=</span> <span class="n">optim</span><span class="o">.</span><span class="n">Adam</span><span class="p">(</span><span class="n">discriminator</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span> <span class="n">lr</span><span class="o">=</span><span class="mf">0.0002</span><span class="p">,</span> <span class="n">betas</span><span class="o">=</span><span class="p">(</span><span class="mf">0.5</span><span class="p">,</span> <span class="mf">0.999</span><span class="p">))</span>
+
+<span class="c1"># 6. Load MNIST data</span>
+<span class="n">transform</span> <span class="o">=</span> <span class="n">transforms</span><span class="o">.</span><span class="n">Compose</span><span class="p">([</span>
+    <span class="n">transforms</span><span class="o">.</span><span class="n">ToTensor</span><span class="p">(),</span>
+    <span class="n">transforms</span><span class="o">.</span><span class="n">Normalize</span><span class="p">([</span><span class="mf">0.5</span><span class="p">],</span> <span class="p">[</span><span class="mf">0.5</span><span class="p">])</span>
+<span class="p">])</span>
+<span class="n">train_data</span> <span class="o">=</span> <span class="n">datasets</span><span class="o">.</span><span class="n">MNIST</span><span class="p">(</span><span class="n">root</span><span class="o">=</span><span class="s1">'./data'</span><span class="p">,</span> <span class="n">train</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">download</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">transform</span><span class="o">=</span><span class="n">transform</span><span class="p">)</span>
+<span class="n">train_loader</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">utils</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">DataLoader</span><span class="p">(</span><span class="n">train_data</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span> <span class="n">shuffle</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="c1"># 7. Training loop</span>
+<span class="n">epochs</span> <span class="o">=</span> <span class="mi">100</span>
+<span class="k">for</span> <span class="n">epoch</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">epochs</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">imgs</span><span class="p">,</span> <span class="n">_</span><span class="p">)</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">train_loader</span><span class="p">):</span>
+        <span class="c1"># Real images</span>
+        <span class="n">real_imgs</span> <span class="o">=</span> <span class="n">imgs</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
+        <span class="n">real_labels</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">imgs</span><span class="o">.</span><span class="n">size</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
+
+        <span class="c1"># Fake images</span>
+        <span class="n">noise</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="n">imgs</span><span class="o">.</span><span class="n">size</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="n">latent_dim</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
+        <span class="n">fake_imgs</span> <span class="o">=</span> <span class="n">generator</span><span class="p">(</span><span class="n">noise</span><span class="p">)</span>
+        <span class="n">fake_labels</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">imgs</span><span class="o">.</span><span class="n">size</span><span class="p">(</span><span class="mi">0</span><span class="p">),</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
+
+        <span class="c1"># Train Discriminator</span>
+        <span class="n">optimizer_d</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">()</span>
+        <span class="n">real_loss</span> <span class="o">=</span> <span class="n">criterion</span><span class="p">(</span><span class="n">discriminator</span><span class="p">(</span><span class="n">real_imgs</span><span class="p">),</span> <span class="n">real_labels</span><span class="p">)</span>
+        <span class="n">fake_loss</span> <span class="o">=</span> <span class="n">criterion</span><span class="p">(</span><span class="n">discriminator</span><span class="p">(</span><span class="n">fake_imgs</span><span class="o">.</span><span class="n">detach</span><span class="p">()),</span> <span class="n">fake_labels</span><span class="p">)</span>
+        <span class="n">d_loss</span> <span class="o">=</span> <span class="p">(</span><span class="n">real_loss</span> <span class="o">+</span> <span class="n">fake_loss</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span>
+        <span class="n">d_loss</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>
+        <span class="n">optimizer_d</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
+
+        <span class="c1"># Train Generator</span>
+        <span class="n">optimizer_g</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">()</span>
+        <span class="n">g_loss</span> <span class="o">=</span> <span class="n">criterion</span><span class="p">(</span><span class="n">discriminator</span><span class="p">(</span><span class="n">fake_imgs</span><span class="p">),</span> <span class="n">real_labels</span><span class="p">)</span>  <span class="c1"># Want to fool the discriminator</span>
+        <span class="n">g_loss</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>
+        <span class="n">optimizer_g</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
+
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Epoch [</span><span class="si">{</span><span class="n">epoch</span><span class="o">+</span><span class="mi">1</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">epochs</span><span class="si">}</span><span class="s2">] | D Loss: </span><span class="si">{</span><span class="n">d_loss</span><span class="o">.</span><span class="n">item</span><span class="p">()</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2"> | G Loss: </span><span class="si">{</span><span class="n">g_loss</span><span class="o">.</span><span class="n">item</span><span class="p">()</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="c1"># 8. Display generated images every 10 epochs</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">epoch</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="mi">10</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">noise</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span> <span class="n">latent_dim</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">device</span><span class="p">)</span>
+        <span class="n">generated_images</span> <span class="o">=</span> <span class="n">generator</span><span class="p">(</span><span class="n">noise</span><span class="p">)</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">detach</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span>
+        <span class="n">generated_images</span> <span class="o">=</span> <span class="p">(</span><span class="n">generated_images</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">/</span> <span class="mi">2</span>  <span class="c1"># Rescale to [0, 1]</span>
+
+        <span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">64</span><span class="p">):</span>
+            <span class="n">plt</span><span class="o">.</span><span class="n">subplot</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+            <span class="n">plt</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">generated_images</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'gray'</span><span class="p">)</span>
+            <span class="n">plt</span><span class="o">.</span><span class="n">axis</span><span class="p">(</span><span class="s1">'off'</span><span class="p">)</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+        <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span></code></pre>
+
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>Meaning and effect of changing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>imports</td>
+<td><code>nn</code> layers, <code>optim</code> optimisers, <code>datasets, transforms</code> MNIST and preprocessing, <code>plt</code> plots</td>
+</tr>
+<tr>
+<td><code>device</code></td>
+<td>GPU if available, else CPU</td>
+</tr>
+<tr>
+<td><code>super().__init__()</code></td>
+<td>sets up <code>nn.Module</code></td>
+</tr>
+<tr>
+<td><code>latent_dim=100</code></td>
+<td>noise length; must match <code>fc1</code> input and <code>torch.randn</code></td>
+</tr>
+<tr>
+<td><code>nn.Linear(a,b)</code></td>
+<td>fully connected layer, a inputs, b outputs; each output must equal the next input</td>
+</tr>
+<tr>
+<td><code>torch.relu</code></td>
+<td>negatives become 0; adds non-linearity</td>
+</tr>
+<tr>
+<td><code>28*28</code></td>
+<td>784 pixels of one MNIST image</td>
+</tr>
+<tr>
+<td><code>.view(-1,1,28,28)</code></td>
+<td>reshape; −1 = infer batch size, 1 = grayscale channel</td>
+</tr>
+<tr>
+<td><code>x.view(-1,784)</code></td>
+<td>flatten image for Linear layer</td>
+</tr>
+<tr>
+<td><code>nn.BCELoss()</code></td>
+<td>binary cross-entropy on probabilities</td>
+</tr>
+<tr>
+<td><code>Adam(..., lr=0.0002)</code></td>
+<td>updates weights; lr = step size (too high: unstable, too low: slow)</td>
+</tr>
+<tr>
+<td><code>betas=(0.5,0.999)</code></td>
+<td>decay rates for averages of gradient and squared gradient</td>
+</tr>
+<tr>
+<td><code>ToTensor</code>, <code>Normalize([0.5],[0.5])</code></td>
+<td>pixels to 0–1, then (x−0.5)/0.5 gives −1 to 1, matching Tanh</td>
+</tr>
+<tr>
+<td><code>root, train, download</code></td>
+<td>data folder, training split, fetch if missing</td>
+</tr>
+<tr>
+<td><code>batch_size=64, shuffle=True</code></td>
+<td>images per step, random order</td>
+</tr>
+<tr>
+<td><code>epochs=100</code></td>
+<td>full passes over data</td>
+</tr>
+<tr>
+<td><code>imgs, _</code></td>
+<td>digit labels are ignored</td>
+</tr>
+<tr>
+<td><code>ones / zeros (size,1)</code></td>
+<td>targets: real = 1, fake = 0</td>
+</tr>
+<tr>
+<td><code>torch.randn</code></td>
+<td>new random normal noise each time, unrelated to real samples</td>
+</tr>
+<tr>
+<td><code>zero_grad()</code></td>
+<td>clear old gradients (they accumulate otherwise)</td>
+</tr>
+<tr>
+<td><code>.detach()</code></td>
+<td>D's loss does not send gradients into G</td>
+</tr>
+<tr>
+<td><code>(real_loss+fake_loss)/2</code></td>
+<td>average D loss</td>
+</tr>
+<tr>
+<td><code>backward()</code>, <code>step()</code></td>
+<td>compute gradients, update weights</td>
+</tr>
+<tr>
+<td><code>g_loss(..., real_labels)</code></td>
+<td>G wants fakes judged real, so target 1; no detach here</td>
+</tr>
+<tr>
+<td><code>.item()</code>, <code>:.4f</code></td>
+<td>plain number, 4 decimals</td>
+</tr>
+<tr>
+<td><code>(epoch+1)%10==0</code></td>
+<td>show images at epochs 10, 20, …</td>
+</tr>
+<tr>
+<td><code>cpu().detach().numpy()</code></td>
+<td>convert for plotting</td>
+</tr>
+<tr>
+<td><code>(x+1)/2</code></td>
+<td>−1..1 back to 0..1</td>
+</tr>
+<tr>
+<td><code>subplot(8,8,i+1)</code></td>
+<td>8×8 grid for 64 images; positions start at 1</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Flow:</strong> load → batch of 64 → label real 1 → make fakes → update D → update G → print per epoch → plot every 10. Slide output: D loss mostly 0.2–0.6, G loss about 1.5–3; digits get clearer. The slide shows a run time of 31m 33s. Judge quality by looking at images, not loss alone.</p><div class="pn"><a href="#gan">Back: GAN theory</a><a href="#loss">Next: GAN loss</a></div></section><section class="page" id="loss"><h2>GAN loss</h2><p>log means <strong>ln</strong>. BCE = −[y ln p + (1−y) ln(1−p)], p = D's probability of "real".</p>
+<ul>
+<li>Real image (y=1): L = −ln(p). Fake (y=0): L = −ln(1−p). D loss = (L_real + L_fake)/2.</li>
+<li>Generator loss = −ln(D(G(z))). Teacher: D=0.8 → <strong>0.223</strong> (G doing well); D=0.3 → <strong>1.204</strong> (needs improvement).</li>
+</ul>
+<p><b>Conflict in class notes.</b> Given real = 0.3, fake = 0.7, several notes compute −ln(0.7)=0.357 for both and call D good. By the teacher's formula: −ln(0.3)=1.204 and −ln(1−0.7)=1.204, so D loss = <b>1.204</b> and D is doing badly. 0.357 is correct for real = 0.7, fake = 0.3. If possible, confirm with your teacher; always write the formula.</p>
+
+<p><strong>Practice:</strong> real 0.9, fake 0.2 → (0.105+0.223)/2 = <strong>0.164</strong>. Both 0.5 → <strong>0.693</strong>. G loss with D(G(z))=0.5 → <strong>0.693</strong>.</p><div class="pn"><a href="#gancode">Back: GAN code</a><a href="#soft">Next: Softmax</a></div></section><section class="page" id="soft"><h2>Softmax</h2><p><strong>Idea.</strong> Turns raw scores (<strong>logits</strong>) into probabilities between 0 and 1 that add to 1. Used at the output layer in classification.</p>
+<p>pᵢ = e^zᵢ / Σ e^zⱼ &nbsp; Loss = −Σ (true label × ln p)</p>
+
+<p><strong>Teacher example:</strong> classes Cat, Dog, Rabbit; truth Dog [0,1,0]; logits [2.0, 1.0, 0.1].</p>
+<ol>
+<li>Exponentiate: 7.39, 2.72, 1.11</li>
+<li>Sum: 11.22</li>
+<li>Divide: [0.659, 0.242, 0.099]</li>
+<li>Loss = −ln(0.242) ≈ <strong>1.417</strong>. Far from 0, so backpropagate.</li>
+</ol>
+<p>Slide writes 1.413, class notes 1.418; the calculator gives about 1.417–1.419 depending on rounding. A notebook's "negative loss" remark is wrong: cross-entropy is never negative. Loss near 0 is good; there is no fixed cut-off such as 1.</p>
+
+<p><strong>Slide problem 1</strong> (Cat, [1,0,0], logits [1.0,0.1,2.0]): e = 2.72, 1.11, 7.39; sum 11.22; p = [0.242, 0.099, 0.659]; loss = −ln(0.242) = <strong>1.417</strong>. Predicts Rabbit (wrong), so backpropagate.</p>
+<p><strong>Slide problem 2</strong> (Rat, Bird, Rabbit; truth Rabbit; same logits): same p; loss = −ln(0.659) = <strong>0.417</strong>. Correct class has the highest probability.</p><div class="pn"><a href="#loss">Back: GAN loss</a><a href="#bn">Next: Batch norm</a></div></section><section class="page" id="bn"><h2>Batch norm</h2><p><strong>Idea.</strong> Keeps each layer's inputs in a comfortable range so the network learns <strong>faster and more reliably</strong>.</p>
+<p>μ = mean; σ² = Σ(x−μ)²/N; x̂ = (x−μ)/√(σ²+ε), ε = 10⁻⁵; y = γx̂ + β</p>
+
+<p>ε avoids division by zero; γ scales; β shifts. Both are learned in a real network.</p>
+<p><strong>Teacher example</strong> X=[[1,2],[3,4]], γ=2, β=0.5: μ=2.5, σ²=1.25, √=1.118; x̂=[[−1.34,−0.45],[0.45,1.34]]; final <strong>[[−2.18,−0.40],[1.40,3.18]]</strong>.</p>
+<p><strong>Slide problem</strong> X=[[3,5],[4,6]]: μ=4.5, σ²=1.25; x̂=[[−1.34,0.45],[−0.45,1.34]]; final <strong>[[−2.18,1.40],[−0.40,3.18]]</strong>.</p>
+<p>The teacher uses one mean over all four values, so do that. Standard batch norm (PyTorch) computes each feature (column) separately. Keep element positions.</p><div class="pn"><a href="#soft">Back: Softmax</a><a href="#blur">Next: Noise filters</a></div></section><section class="page" id="blur"><h2>Noise filters</h2><p><strong>Exam definitions.</strong> <em>Enhancement:</em> improving visual quality so important details are clearer. <em>Noise:</em> unwanted random variations; <em>noise removal</em> cleans them. <em>Sharpening:</em> enhances edges and fine detail. <em>Brightness:</em> how light or dark, controlled by pixel intensity. These are pre-processing steps.</p>
+<p><strong>Why blur?</strong> To reduce noise; also (class note) to train a model on blurred images so it can handle or detect them.</p>
+<h3>Gaussian blur</h3>
+<pre><code><span class="kn">import</span><span class="w"> </span><span class="nn">cv2</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">img</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">imread</span><span class="p">(</span><span class="s1">'/content/cat1.PNG'</span><span class="p">,</span> <span class="n">cv2</span><span class="o">.</span><span class="n">IMREAD_GRAYSCALE</span><span class="p">)</span>
+<span class="n">gaussian</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">GaussianBlur</span><span class="p">(</span><span class="n">img</span><span class="p">,</span> <span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="mi">0</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">img</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'gray'</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'Original Image'</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">gaussian</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'gray'</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'Gaussian Blur'</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span></code></pre>
+
+<p><code>imread(path, IMREAD_GRAYSCALE)</code> loads one channel (same as <code>0</code>); <code>img</code> is a pixel array 0–255. <code>GaussianBlur(src, (5,5), 0)</code>: 5×5 window (odd numbers; bigger = blurrier), sigmaX 0 = OpenCV works out sigma from the kernel size (not "no blur"). <code>imshow(cmap='gray')</code> draws, <code>title</code> labels, <code>show</code> displays.</p>
+<p><strong>Algorithm:</strong> place window on a pixel → multiply neighbours by Gaussian weights (centre highest) → add → that is the new pixel → slide over image.</p>
+<h3>Median blur</h3>
+<pre><code><span class="kn">import</span><span class="w"> </span><span class="nn">cv2</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">img</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">imread</span><span class="p">(</span><span class="s1">'/content/cat1.PNG'</span><span class="p">,</span> <span class="n">cv2</span><span class="o">.</span><span class="n">IMREAD_GRAYSCALE</span><span class="p">)</span>
+<span class="n">median</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">medianBlur</span><span class="p">(</span><span class="n">img</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">subplot</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">img</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'gray'</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'Original'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">subplot</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">median</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'gray'</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'Median Filter'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span></code></pre>
+
+<p><code>5</code> = 5×5 window, one odd integer. <code>figure(figsize=(10,5))</code> 10×5 inch canvas; <code>subplot(1,2,1)</code> = 1 row, 2 columns, position 1.</p>
+<p><strong>Algorithm:</strong> take window values → sort → replace centre with middle value. Example 3×3: 10,10,11,11,<strong>12</strong>,12,12,13,255 → 12. Best for salt-and-pepper noise.</p>
+<h3>Bilateral filter</h3>
+<pre><code><span class="kn">import</span><span class="w"> </span><span class="nn">cv2</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">img</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">imread</span><span class="p">(</span><span class="s1">'/content/cat1.PNG'</span><span class="p">,</span> <span class="n">cv2</span><span class="o">.</span><span class="n">IMREAD_GRAYSCALE</span><span class="p">)</span>
+<span class="n">bilateral</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">bilateralFilter</span><span class="p">(</span><span class="n">img</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">75</span><span class="p">,</span> <span class="mi">75</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">img</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'gray'</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'Original Image'</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">bilateral</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'gray'</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'Bilateral Filter'</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span></code></pre>
+
+<p><code>9</code> neighbourhood diameter; first <code>75</code> sigmaColor (how different intensities may be and still mix); second <code>75</code> sigmaSpace (how far pixels influence). Higher = smoother. Smooths while keeping edges.</p><div class="pn"><a href="#bn">Back: Batch norm</a><a href="#sharp">Next: Sharpen, brightness</a></div></section><section class="page" id="sharp"><h2>Sharpen, brightness</h2><pre><code><span class="kn">import</span><span class="w"> </span><span class="nn">cv2</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">img</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">imread</span><span class="p">(</span><span class="s1">'/content/a2.PNG'</span><span class="p">,</span> <span class="n">cv2</span><span class="o">.</span><span class="n">IMREAD_GRAYSCALE</span><span class="p">)</span>
+<span class="n">kernel</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span>
+    <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span>
+    <span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">],</span>
+    <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
+<span class="p">])</span>
+<span class="n">sharpened</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">filter2D</span><span class="p">(</span><span class="n">img</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">kernel</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">img</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'gray'</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'Original Image'</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">sharpened</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'gray'</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'Sharpened Image'</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span></code></pre>
+
+<p><code>filter2D(src, ddepth, kernel)</code>: <code>-1</code> = output has same depth/data type as input. 5 boosts centre, −1 subtracts the four neighbours, 0 ignores corners. Sum = 1 keeps brightness.</p>
+<p><strong>Algorithm:</strong> overlay kernel → multiply → add → clip to 0–255 → slide. Centre 100, neighbours 90: 500−360 = <strong>140</strong>.</p>
+<h3>Unsharp mask</h3>
+<pre><code><span class="kn">import</span><span class="w"> </span><span class="nn">cv2</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">img</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">imread</span><span class="p">(</span><span class="s1">'/content/a2.PNG'</span><span class="p">,</span> <span class="n">cv2</span><span class="o">.</span><span class="n">IMREAD_GRAYSCALE</span><span class="p">)</span>
+<span class="n">blurred</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">GaussianBlur</span><span class="p">(</span><span class="n">img</span><span class="p">,</span> <span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">9</span><span class="p">),</span> <span class="mf">10.0</span><span class="p">)</span>
+<span class="n">sharpened</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">addWeighted</span><span class="p">(</span><span class="n">img</span><span class="p">,</span> <span class="mf">1.5</span><span class="p">,</span> <span class="n">blurred</span><span class="p">,</span> <span class="o">-</span><span class="mf">0.5</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">img</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'gray'</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'Original'</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">sharpened</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'gray'</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'Unsharp Masking'</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span></code></pre>
+
+<p><code>(9,9)</code> window, <code>10.0</code> sigma. <code>addWeighted(img,1.5,blurred,-0.5,0)</code> = 1.5×img − 0.5×blurred + 0 (last = added brightness). Pixel 100, blur 90: <strong>105</strong>.</p>
+<h3>Brightness</h3>
+<pre><code><span class="kn">from</span><span class="w"> </span><span class="nn">PIL</span><span class="w"> </span><span class="kn">import</span> <span class="n">Image</span><span class="p">,</span> <span class="n">ImageEnhance</span>
+
+<span class="n">image</span> <span class="o">=</span> <span class="n">Image</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s1">'/content/kat1.jpeg'</span><span class="p">)</span>
+<span class="n">enhancer</span> <span class="o">=</span> <span class="n">ImageEnhance</span><span class="o">.</span><span class="n">Brightness</span><span class="p">(</span><span class="n">image</span><span class="p">)</span>
+
+<span class="c1"># 1.0 = original, &gt;1.0 = brighter, &lt;1.0 = darker</span>
+<span class="n">brightened_image</span> <span class="o">=</span> <span class="n">enhancer</span><span class="o">.</span><span class="n">enhance</span><span class="p">(</span><span class="mf">1.5</span><span class="p">)</span>  <span class="c1"># 50% brighter</span>
+<span class="n">brightened_image</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<span class="n">brightened_image</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s1">'brightened_image.jpg'</span><span class="p">)</span></code></pre>
+
+<p><code>Image.open</code> loads; <code>ImageEnhance.Brightness</code> makes an enhancer; <code>enhance(1.5)</code> = 50% brighter (1.0 original, 0.5 darker, 0 black); <code>show</code> displays; <code>save</code> writes file.</p><div class="pn"><a href="#blur">Back: Noise filters</a><a href="#edge">Next: Edge detection</a></div></section><section class="page" id="edge"><h2>Edge detection</h2><p><strong>Exam answer.</strong> Identifying boundaries or sudden intensity changes. It highlights outlines and structure, simplifies analysis, reduces data and improves recognition; used in segmentation and feature extraction. No filter is always best: it depends on dataset and task.</p>
+<h3>Canny</h3>
+<pre><code><span class="kn">import</span><span class="w"> </span><span class="nn">cv2</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">img</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">imread</span><span class="p">(</span><span class="s1">'/content/car1.PNG'</span><span class="p">,</span> <span class="n">cv2</span><span class="o">.</span><span class="n">IMREAD_GRAYSCALE</span><span class="p">)</span>
+<span class="n">edges</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">Canny</span><span class="p">(</span><span class="n">img</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">subplot</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'Original Image'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">img</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'gray'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">subplot</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'Canny Edge Detection'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">edges</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'gray'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span></code></pre>
+
+<p><code>100</code> low (weak) threshold, <code>200</code> high (strong). Gradient above 200: edge. Below 100: discarded. Between: kept only if connected to a strong edge. Lower values give more edges and noise; higher give fewer. Output is black with white lines.</p>
+<h3>Sobel</h3>
+<pre><code><span class="kn">import</span><span class="w"> </span><span class="nn">cv2</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">img</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">imread</span><span class="p">(</span><span class="s1">'/content/car1.PNG'</span><span class="p">,</span> <span class="n">cv2</span><span class="o">.</span><span class="n">IMREAD_GRAYSCALE</span><span class="p">)</span>
+<span class="n">sobel_x</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">Sobel</span><span class="p">(</span><span class="n">img</span><span class="p">,</span> <span class="n">cv2</span><span class="o">.</span><span class="n">CV_64F</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="n">ksize</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>  <span class="c1"># X-direction</span>
+<span class="n">sobel_y</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">Sobel</span><span class="p">(</span><span class="n">img</span><span class="p">,</span> <span class="n">cv2</span><span class="o">.</span><span class="n">CV_64F</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="n">ksize</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>  <span class="c1"># Y-direction</span>
+<span class="n">sobel_combined</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">magnitude</span><span class="p">(</span><span class="n">sobel_x</span><span class="p">,</span> <span class="n">sobel_y</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">subplot</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Original Image"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">img</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'gray'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">subplot</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">"Sobel Edge Detection"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">sobel_combined</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'gray'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span></code></pre>
+
+<p>Arguments: image, output depth <code>CV_64F</code> (keeps negative values), dx, dy, <code>ksize=3</code>. <code>1,0</code> measures left–right change, showing <strong>vertical</strong> edges; <code>0,1</code> shows <strong>horizontal</strong> edges. <code>magnitude</code> = √(x²+y²) merges both.</p>
+<h3>Laplacian</h3>
+<pre><code><span class="kn">import</span><span class="w"> </span><span class="nn">cv2</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">img</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">imread</span><span class="p">(</span><span class="s1">'/content/car1.PNG'</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="n">edges</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">Laplacian</span><span class="p">(</span><span class="n">img</span><span class="p">,</span> <span class="n">cv2</span><span class="o">.</span><span class="n">CV_64F</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">img</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'gray'</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'Original'</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">edges</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'gray'</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'Laplacian Edge'</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span></code></pre>
+
+<p>Second derivative, all directions at once. <code>0</code> = grayscale. Sensitive to noise; output looks grey because it has negatives and positives.</p>
+<h3>Laplacian of Gaussian</h3>
+<pre><code><span class="kn">import</span><span class="w"> </span><span class="nn">cv2</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+
+<span class="n">img</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">imread</span><span class="p">(</span><span class="s1">'/content/car1.PNG'</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+<span class="n">blur</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">GaussianBlur</span><span class="p">(</span><span class="n">img</span><span class="p">,</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="mi">0</span><span class="p">)</span>
+<span class="n">log</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">Laplacian</span><span class="p">(</span><span class="n">blur</span><span class="p">,</span> <span class="n">cv2</span><span class="o">.</span><span class="n">CV_64F</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">log</span><span class="p">,</span> <span class="n">cmap</span><span class="o">=</span><span class="s1">'gray'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s1">'Laplacian of Gaussian (LoG)'</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span></code></pre>
+
+<p>Blur first <code>(3,3)</code>, sigma from size, then Laplacian: less noise. Apply Laplacian to <code>blur</code>, not <code>img</code>.</p><div class="pn"><a href="#sharp">Back: Sharpen, brightness</a><a href="#nlp">Next: NLP</a></div></section><section class="page" id="nlp"><h2>NLP</h2><p><strong>Exam answer.</strong> NLP is a branch of AI that helps computers understand, interpret and respond to spoken and written human language. Applications: chatbots, translation, sentiment analysis, spam filtering, summarization, search, clinical notes.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Token</td>
+<td>single word, number or symbol</td>
+</tr>
+<tr>
+<td>Tokenization</td>
+<td>splitting text into tokens</td>
+</tr>
+<tr>
+<td>Stopwords</td>
+<td>common low-meaning words: the, is, and</td>
+</tr>
+<tr>
+<td>POS tagging</td>
+<td>finding noun, verb, adjective</td>
+</tr>
+<tr>
+<td>Bag of Words</td>
+<td>word counts, ignoring grammar</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Hugging Face:</strong> company and open-source platform of pre-trained models (BERT, GPT, T5, RoBERTa); its library is Transformers. <strong><code>pipeline()</code></strong> is a shortcut that does a whole task without manual model setup or tokenization. First argument = task; <code>model=</code> picks a model (else a default).</p>
+<h3>Sentiment analysis</h3>
+<pre><code><span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">pipeline</span>
+
+<span class="n">classifier</span> <span class="o">=</span> <span class="n">pipeline</span><span class="p">(</span><span class="s2">"sentiment-analysis"</span><span class="p">)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">classifier</span><span class="p">(</span><span class="s2">"I love studying NLP! It's amazing."</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">)</span></code></pre>
+
+<p>Output <code>[{'label': 'POSITIVE', 'score': 0.999}]</code> (list of dictionaries; score = confidence).</p>
+<h3>Question answering</h3>
+<pre><code><span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">pipeline</span>
+
+<span class="n">qa</span> <span class="o">=</span> <span class="n">pipeline</span><span class="p">(</span><span class="s2">"question-answering"</span><span class="p">)</span>
+<span class="n">context</span> <span class="o">=</span> <span class="s2">"Natural Language Processing is a field of Artificial Intelligence that helps computers understand human language."</span>
+<span class="n">question</span> <span class="o">=</span> <span class="s2">"What does NLP help computers do?"</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">qa</span><span class="p">(</span><span class="n">question</span><span class="o">=</span><span class="n">question</span><span class="p">,</span> <span class="n">context</span><span class="o">=</span><span class="n">context</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="s1">'answer'</span><span class="p">])</span></code></pre>
+
+<p><code>context</code> is where the answer is found; returns a dictionary, so <strong>no [0]</strong>. Output: <code>understand human language</code>.</p>
+<h3>Translation</h3>
+<pre><code><span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">pipeline</span>
+
+<span class="n">translator</span> <span class="o">=</span> <span class="n">pipeline</span><span class="p">(</span><span class="s2">"translation"</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s2">"Helsinki-NLP/opus-mt-en-fr"</span><span class="p">)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">translator</span><span class="p">(</span><span class="s2">"I love learning new things."</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">40</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s1">'translation_text'</span><span class="p">])</span></code></pre>
+<pre><code><span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">pipeline</span>
+
+<span class="n">translator</span> <span class="o">=</span> <span class="n">pipeline</span><span class="p">(</span><span class="s2">"translation"</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s2">"Helsinki-NLP/opus-mt-en-ur"</span><span class="p">)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">translator</span><span class="p">(</span><span class="s2">"I love learning new things."</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">40</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s1">'translation_text'</span><span class="p">])</span></code></pre>
+
+<p><code>opus-mt-en-fr</code> / <code>en-ur</code> set direction; <code>max_length</code> = maximum <strong>tokens</strong>; key <code>translation_text</code>. Output: <code>J'aime apprendre de nouvelles choses.</code> / <code>مجھے نئی چیزیں سیکھنا بہت پسند ہے۔</code></p>
+<h3>Summarization</h3>
+<pre><code><span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">pipeline</span>
+
+<span class="n">summarizer</span> <span class="o">=</span> <span class="n">pipeline</span><span class="p">(</span><span class="s2">"summarization"</span><span class="p">)</span>
+<span class="n">text</span> <span class="o">=</span> <span class="s2">"""Natural Language Processing enables computers to understand and respond to human language.</span>
+<span class="s2">It is used in chatbots, translation, sentiment analysis, and many AI applications."""</span>
+<span class="n">summary</span> <span class="o">=</span> <span class="n">summarizer</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">40</span><span class="p">,</span> <span class="n">min_length</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span> <span class="n">do_sample</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">summary</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s1">'summary_text'</span><span class="p">])</span></code></pre>
+
+<p><code>"""</code> multi-line string; <code>max_length=40</code>, <code>min_length=10</code> token limits; key <code>summary_text</code>. <strong><code>do_sample=False</code></strong> = greedy: always the most probable next token, so reruns give the same result. <strong><code>True</code></strong> = sampling by probability, so reruns can differ. Example: "The cat sat on the ___" mat 0.6, sofa 0.3, roof 0.1: greedy always "mat"; sampling sometimes "sofa".</p>
+<h3>Chatbot</h3>
+<pre><code><span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">pipeline</span>
+
+<span class="n">chatbot</span> <span class="o">=</span> <span class="n">pipeline</span><span class="p">(</span><span class="s2">"text-generation"</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s2">"microsoft/DialoGPT-small"</span><span class="p">)</span>
+<span class="n">user_input</span> <span class="o">=</span> <span class="s2">"Hello, how are you?"</span>
+<span class="n">response</span> <span class="o">=</span> <span class="n">chatbot</span><span class="p">(</span><span class="n">user_input</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">response</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="s1">'generated_text'</span><span class="p">])</span></code></pre>
+
+<p>Task <code>text-generation</code>, DialoGPT-small; <code>max_length=50</code> includes the prompt; output repeats the input then the reply.</p><div class="pn"><a href="#edge">Back: Edge detection</a><a href="#yolo">Next: YOLO</a></div></section><section class="page" id="yolo"><h2>YOLO</h2><p><strong>Exam answer.</strong> You Only Look Once is a deep learning object detector using one CNN to predict bounding boxes and classes in <strong>one pass</strong>, trained end to end. Features: real-time, unified single network, global image context, speed/accuracy balance, many versions.</p>
+<h3>Architecture (slide diagram, YOLOv1)</h3>
+<p>Input 448×448×3 → 7×7×64 stride 2 + pool → 3×3×192 + pool → 1×1×128, 3×3×256, 1×1×256, 3×3×512 + pool → (1×1×256, 3×3×512)×4, 1×1×512, 3×3×1024 + pool → (1×1×512, 3×3×1024)×2, 3×3×1024, 3×3×1024 s2 → 3×3×1024 ×2 → FC 4096 → <strong>7×7×30</strong>.</p>
+<p>30 = 2 boxes × 5 (x, y, w, h, confidence) + 20 classes.</p>
+<p><strong>If asked to code it</strong> (written for this guide, <strong>not lecture code</strong>; the diagram draws one block twice, but it must appear once to end at 7×7):</p>
+<pre><code><span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nn</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">conv</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">o</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">1</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Conv2d</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">o</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">s</span><span class="p">,</span> <span class="n">k</span><span class="o">//</span><span class="mi">2</span><span class="p">),</span> <span class="n">nn</span><span class="o">.</span><span class="n">LeakyReLU</span><span class="p">(</span><span class="mf">0.1</span><span class="p">))</span>
+
+<span class="n">pool</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">MaxPool2d</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+<span class="n">layers</span> <span class="o">=</span> <span class="p">[</span><span class="n">conv</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="mi">64</span><span class="p">,</span><span class="mi">7</span><span class="p">,</span><span class="mi">2</span><span class="p">),</span> <span class="n">pool</span><span class="p">,</span> <span class="n">conv</span><span class="p">(</span><span class="mi">64</span><span class="p">,</span><span class="mi">192</span><span class="p">,</span><span class="mi">3</span><span class="p">),</span> <span class="n">pool</span><span class="p">,</span>
+    <span class="n">conv</span><span class="p">(</span><span class="mi">192</span><span class="p">,</span><span class="mi">128</span><span class="p">,</span><span class="mi">1</span><span class="p">),</span> <span class="n">conv</span><span class="p">(</span><span class="mi">128</span><span class="p">,</span><span class="mi">256</span><span class="p">,</span><span class="mi">3</span><span class="p">),</span> <span class="n">conv</span><span class="p">(</span><span class="mi">256</span><span class="p">,</span><span class="mi">256</span><span class="p">,</span><span class="mi">1</span><span class="p">),</span> <span class="n">conv</span><span class="p">(</span><span class="mi">256</span><span class="p">,</span><span class="mi">512</span><span class="p">,</span><span class="mi">3</span><span class="p">),</span> <span class="n">pool</span><span class="p">]</span>
+<span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">):</span>
+    <span class="n">layers</span> <span class="o">+=</span> <span class="p">[</span><span class="n">conv</span><span class="p">(</span><span class="mi">512</span><span class="p">,</span><span class="mi">256</span><span class="p">,</span><span class="mi">1</span><span class="p">),</span> <span class="n">conv</span><span class="p">(</span><span class="mi">256</span><span class="p">,</span><span class="mi">512</span><span class="p">,</span><span class="mi">3</span><span class="p">)]</span>
+<span class="n">layers</span> <span class="o">+=</span> <span class="p">[</span><span class="n">conv</span><span class="p">(</span><span class="mi">512</span><span class="p">,</span><span class="mi">512</span><span class="p">,</span><span class="mi">1</span><span class="p">),</span> <span class="n">conv</span><span class="p">(</span><span class="mi">512</span><span class="p">,</span><span class="mi">1024</span><span class="p">,</span><span class="mi">3</span><span class="p">),</span> <span class="n">pool</span><span class="p">]</span>
+<span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">):</span>
+    <span class="n">layers</span> <span class="o">+=</span> <span class="p">[</span><span class="n">conv</span><span class="p">(</span><span class="mi">1024</span><span class="p">,</span><span class="mi">512</span><span class="p">,</span><span class="mi">1</span><span class="p">),</span> <span class="n">conv</span><span class="p">(</span><span class="mi">512</span><span class="p">,</span><span class="mi">1024</span><span class="p">,</span><span class="mi">3</span><span class="p">)]</span>
+<span class="n">layers</span> <span class="o">+=</span> <span class="p">[</span><span class="n">conv</span><span class="p">(</span><span class="mi">1024</span><span class="p">,</span><span class="mi">1024</span><span class="p">,</span><span class="mi">3</span><span class="p">),</span> <span class="n">conv</span><span class="p">(</span><span class="mi">1024</span><span class="p">,</span><span class="mi">1024</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">2</span><span class="p">),</span>
+    <span class="n">conv</span><span class="p">(</span><span class="mi">1024</span><span class="p">,</span><span class="mi">1024</span><span class="p">,</span><span class="mi">3</span><span class="p">),</span> <span class="n">conv</span><span class="p">(</span><span class="mi">1024</span><span class="p">,</span><span class="mi">1024</span><span class="p">,</span><span class="mi">3</span><span class="p">),</span>
+    <span class="n">nn</span><span class="o">.</span><span class="n">Flatten</span><span class="p">(),</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">7</span><span class="o">*</span><span class="mi">7</span><span class="o">*</span><span class="mi">1024</span><span class="p">,</span> <span class="mi">4096</span><span class="p">),</span> <span class="n">nn</span><span class="o">.</span><span class="n">LeakyReLU</span><span class="p">(</span><span class="mf">0.1</span><span class="p">),</span>
+    <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="mi">4096</span><span class="p">,</span> <span class="mi">7</span><span class="o">*</span><span class="mi">7</span><span class="o">*</span><span class="mi">30</span><span class="p">)]</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span><span class="o">*</span><span class="n">layers</span><span class="p">)</span></code></pre>
+<p><code>Conv2d(in, out, kernel, stride, padding)</code>; stride 2 and 2×2 pooling halve the size.</p><div class="pn"><a href="#nlp">Back: NLP</a><a href="#yolocode">Next: YOLO code</a></div></section><section class="page" id="yolocode"><h2>YOLO code</h2><pre><code><span class="err">!</span><span class="n">git</span> <span class="n">clone</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">github</span><span class="o">.</span><span class="n">com</span><span class="o">/</span><span class="n">ultralytics</span><span class="o">/</span><span class="n">yolov5</span>
+<span class="err">!</span><span class="n">pip</span> <span class="n">install</span> <span class="o">-</span><span class="n">r</span> <span class="n">yolov5</span><span class="o">/</span><span class="n">requirements</span><span class="o">.</span><span class="n">txt</span></code></pre>
+<pre><code><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">cv2</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="c1"># Load the YOLOv5 model (pre-trained on COCO dataset)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">hub</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s1">'ultralytics/yolov5'</span><span class="p">,</span> <span class="s1">'yolov5s'</span><span class="p">)</span>  <span class="c1"># yolov5s, yolov5m, yolov5l, or yolov5x</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">detect_objects</span><span class="p">(</span><span class="n">image_path</span><span class="p">,</span> <span class="n">output_path</span><span class="p">):</span>
+    <span class="n">img</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">imread</span><span class="p">(</span><span class="n">image_path</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">img</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">FileNotFoundError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Image not found at </span><span class="si">{</span><span class="n">image_path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="c1"># Perform inference</span>
+    <span class="n">results</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">img</span><span class="p">)</span>
+    <span class="n">detections</span> <span class="o">=</span> <span class="n">results</span><span class="o">.</span><span class="n">pandas</span><span class="p">()</span><span class="o">.</span><span class="n">xyxy</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+
+    <span class="c1"># Draw bounding boxes and labels</span>
+    <span class="k">for</span> <span class="n">_</span><span class="p">,</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">detections</span><span class="o">.</span><span class="n">iterrows</span><span class="p">():</span>
+        <span class="n">x1</span><span class="p">,</span> <span class="n">y1</span><span class="p">,</span> <span class="n">x2</span><span class="p">,</span> <span class="n">y2</span><span class="p">,</span> <span class="n">conf</span><span class="p">,</span> <span class="bp">cls</span><span class="p">,</span> <span class="n">label</span> <span class="o">=</span> <span class="p">(</span>
+            <span class="nb">int</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s1">'xmin'</span><span class="p">]),</span>
+            <span class="nb">int</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s1">'ymin'</span><span class="p">]),</span>
+            <span class="nb">int</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s1">'xmax'</span><span class="p">]),</span>
+            <span class="nb">int</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s1">'ymax'</span><span class="p">]),</span>
+            <span class="n">row</span><span class="p">[</span><span class="s1">'confidence'</span><span class="p">],</span>
+            <span class="nb">int</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s1">'class'</span><span class="p">]),</span>
+            <span class="n">row</span><span class="p">[</span><span class="s1">'name'</span><span class="p">],</span>
+        <span class="p">)</span>
+        <span class="n">cv2</span><span class="o">.</span><span class="n">rectangle</span><span class="p">(</span><span class="n">img</span><span class="p">,</span> <span class="p">(</span><span class="n">x1</span><span class="p">,</span> <span class="n">y1</span><span class="p">),</span> <span class="p">(</span><span class="n">x2</span><span class="p">,</span> <span class="n">y2</span><span class="p">),</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">255</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="mi">2</span><span class="p">)</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">conf</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">"</span>
+        <span class="n">cv2</span><span class="o">.</span><span class="n">putText</span><span class="p">(</span><span class="n">img</span><span class="p">,</span> <span class="n">text</span><span class="p">,</span> <span class="p">(</span><span class="n">x1</span><span class="p">,</span> <span class="n">y1</span> <span class="o">-</span> <span class="mi">10</span><span class="p">),</span> <span class="n">cv2</span><span class="o">.</span><span class="n">FONT_HERSHEY_SIMPLEX</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">,</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">255</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="mi">2</span><span class="p">)</span>
+
+    <span class="n">cv2</span><span class="o">.</span><span class="n">imwrite</span><span class="p">(</span><span class="n">output_path</span><span class="p">,</span> <span class="n">img</span><span class="p">)</span>
+
+<span class="c1"># Example usage</span>
+<span class="n">image_path</span> <span class="o">=</span> <span class="s1">'/content/jon1-min.png'</span>
+<span class="n">output_path</span> <span class="o">=</span> <span class="s1">'output.jpg'</span>
+<span class="n">detect_objects</span><span class="p">(</span><span class="n">image_path</span><span class="p">,</span> <span class="n">output_path</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Detection completed. Results saved to </span><span class="si">{</span><span class="n">output_path</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></code></pre>
+
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git clone</code>, <code>pip install -r</code></td>
+<td>download repository, install requirements</td>
+</tr>
+<tr>
+<td><code>torch.hub.load(repo,'yolov5s')</code></td>
+<td>pre-trained on COCO; s, m, l, x = bigger, more accurate, slower</td>
+</tr>
+<tr>
+<td><code>cv2.imread</code>, <code>is None</code></td>
+<td>read image; raise error if path is wrong</td>
+</tr>
+<tr>
+<td><code>model(img)</code></td>
+<td>inference</td>
+</tr>
+<tr>
+<td><code>results.pandas().xyxy[0]</code></td>
+<td>table of boxes for first image</td>
+</tr>
+<tr>
+<td><code>iterrows()</code></td>
+<td>one detected object per row; <code>_</code> ignores index</td>
+</tr>
+<tr>
+<td><code>int(...)</code></td>
+<td>drawing needs whole pixel numbers</td>
+</tr>
+<tr>
+<td><code>rectangle(img,p1,p2,(0,255,0),2)</code></td>
+<td>top-left, bottom-right, green (BGR), thickness 2</td>
+</tr>
+<tr>
+<td><code>putText(...)</code></td>
+<td>text, position 10 px above box, font, scale 0.5, colour, thickness</td>
+</tr>
+<tr>
+<td><code>{conf:.2f}</code></td>
+<td>2 decimals</td>
+</tr>
+<tr>
+<td><code>imwrite</code></td>
+<td>save annotated image</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The four values:</strong> <code>(xmin,ymin)</code> top-left and <code>(xmax,ymax)</code> bottom-right. Other corners: <code>(xmax,ymin)</code>, <code>(xmin,ymax)</code>. Origin is the image's top-left; y increases downward.</p><div class="pn"><a href="#yolo">Back: YOLO</a><a href="#vlm">Next: VLM</a></div></section><section class="page" id="vlm"><h2>VLM</h2><p><strong>Exam answer.</strong> A VLM understands images and text together, combining computer vision and NLP. VQA = visual question answering.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Full name</th>
+<th>Job</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BLIP</td>
+<td>Bootstrapping Language-Image Pretraining</td>
+<td>captions, VQA</td>
+</tr>
+<tr>
+<td>LLaVA</td>
+<td>Large Language and Vision Assistant</td>
+<td>vision encoder + LLM; chat, reasoning</td>
+</tr>
+<tr>
+<td>CLIP</td>
+<td>Contrastive Language-Image Pretraining</td>
+<td>image–text similarity; <strong>no captions</strong></td>
+</tr>
+<tr>
+<td>PaLI</td>
+<td>Pathways Language and Image (Google)</td>
+<td>multilingual, 100+ languages</td>
+</tr>
+</tbody>
+</table></div>
+<h3>HF login</h3>
+<pre><code><span class="kn">from</span><span class="w"> </span><span class="nn">huggingface_hub</span><span class="w"> </span><span class="kn">import</span> <span class="n">login</span>
+<span class="n">login</span><span class="p">()</span>  <span class="c1"># Paste your HF token when asked</span></code></pre>
+
+<p>Token: huggingface.co/settings/tokens → New token → Read access. Keep it secret.</p>
+<h3>BLIP</h3>
+<pre><code><span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">pipeline</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PIL</span><span class="w"> </span><span class="kn">import</span> <span class="n">Image</span>
+
+<span class="n">img</span> <span class="o">=</span> <span class="n">Image</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"/content/bench.jpg"</span><span class="p">)</span>
+<span class="n">vlm</span> <span class="o">=</span> <span class="n">pipeline</span><span class="p">(</span><span class="s2">"image-to-text"</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s2">"Salesforce/blip-image-captioning-base"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">vlm</span><span class="p">(</span><span class="n">img</span><span class="p">)[</span><span class="mi">0</span><span class="p">][</span><span class="s2">"generated_text"</span><span class="p">])</span></code></pre>
+
+<p><code>image-to-text</code> task; <code>[0]["generated_text"]</code>. Output: <code>a man sitting on a bench in a park</code>.</p>
+<h3>LLaVA</h3>
+<pre><code><span class="c1"># !pip install -q transformers accelerate sentencepiece pillow huggingface_hub</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">AutoProcessor</span><span class="p">,</span> <span class="n">LlavaForConditionalGeneration</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PIL</span><span class="w"> </span><span class="kn">import</span> <span class="n">Image</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+
+<span class="n">model_id</span> <span class="o">=</span> <span class="s2">"llava-hf/llava-1.5-7b-hf"</span>
+<span class="n">processor</span> <span class="o">=</span> <span class="n">AutoProcessor</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="n">model_id</span><span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">LlavaForConditionalGeneration</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span>
+    <span class="n">model_id</span><span class="p">,</span>
+    <span class="n">torch_dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float16</span><span class="p">,</span>
+    <span class="n">device_map</span><span class="o">=</span><span class="s2">"auto"</span>
+<span class="p">)</span>
+
+<span class="n">image</span> <span class="o">=</span> <span class="n">Image</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"/content/bench.jpg"</span><span class="p">)</span>
+<span class="n">prompt</span> <span class="o">=</span> <span class="s2">"USER: &lt;image&gt;</span><span class="se">\n</span><span class="s2">Describe this image in one sentence.</span><span class="se">\n</span><span class="s2">ASSISTANT:"</span>
+<span class="n">inputs</span> <span class="o">=</span> <span class="n">processor</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="n">prompt</span><span class="p">,</span> <span class="n">images</span><span class="o">=</span><span class="n">image</span><span class="p">,</span> <span class="n">return_tensors</span><span class="o">=</span><span class="s2">"pt"</span><span class="p">)</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">device</span><span class="p">)</span>
+
+<span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">inference_mode</span><span class="p">():</span>
+    <span class="n">output</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="o">**</span><span class="n">inputs</span><span class="p">,</span> <span class="n">max_new_tokens</span><span class="o">=</span><span class="mi">80</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">processor</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">output</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">skip_special_tokens</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span></code></pre>
+
+<p><code>AutoProcessor</code> prepares text and image; <code>from_pretrained</code> downloads; <code>float16</code> saves memory (newer versions call it <code>dtype</code>); <code>device_map="auto"</code> picks GPU/CPU; <code>&lt;image&gt;</code> marks the image; <code>return_tensors="pt"</code> PyTorch tensors; <code>**inputs</code> unpacks them; <code>inference_mode</code> no gradients; <code>max_new_tokens=80</code> limits reply; <code>decode</code> turns IDs to text, skipping special tokens. Output: a man in a blue shirt and jeans on a green bench.</p>
+<h3>CLIP</h3>
+<pre><code><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PIL</span><span class="w"> </span><span class="kn">import</span> <span class="n">Image</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">CLIPProcessor</span><span class="p">,</span> <span class="n">CLIPModel</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">CLIPModel</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s2">"openai/clip-vit-base-patch32"</span><span class="p">)</span>
+<span class="n">processor</span> <span class="o">=</span> <span class="n">CLIPProcessor</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s2">"openai/clip-vit-base-patch32"</span><span class="p">)</span>
+
+<span class="n">image</span> <span class="o">=</span> <span class="n">Image</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"/content/bench.jpg"</span><span class="p">)</span>
+<span class="n">texts</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"a cat"</span><span class="p">,</span> <span class="s2">"a person"</span><span class="p">,</span> <span class="s2">"a bench"</span><span class="p">,</span> <span class="s2">"a dog"</span><span class="p">,</span> <span class="s2">"a car"</span><span class="p">]</span>
+
+<span class="n">inputs</span> <span class="o">=</span> <span class="n">processor</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="n">texts</span><span class="p">,</span> <span class="n">images</span><span class="o">=</span><span class="n">image</span><span class="p">,</span> <span class="n">return_tensors</span><span class="o">=</span><span class="s2">"pt"</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">outputs</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="o">**</span><span class="n">inputs</span><span class="p">)</span>
+<span class="n">similarity</span> <span class="o">=</span> <span class="n">outputs</span><span class="o">.</span><span class="n">logits_per_image</span><span class="o">.</span><span class="n">softmax</span><span class="p">(</span><span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">similarity</span><span class="p">)</span>
+
+<span class="n">probs</span> <span class="o">=</span> <span class="n">similarity</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">best_index</span> <span class="o">=</span> <span class="n">probs</span><span class="o">.</span><span class="n">argmax</span><span class="p">()</span><span class="o">.</span><span class="n">item</span><span class="p">()</span>
+<span class="n">best_label</span> <span class="o">=</span> <span class="n">texts</span><span class="p">[</span><span class="n">best_index</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Scores:"</span><span class="p">,</span> <span class="n">probs</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Best match:"</span><span class="p">,</span> <span class="n">best_label</span><span class="p">,</span> <span class="s2">"with probability"</span><span class="p">,</span> <span class="n">probs</span><span class="p">[</span><span class="n">best_index</span><span class="p">]</span><span class="o">.</span><span class="n">item</span><span class="p">())</span></code></pre>
+
+<p><code>vit-base-patch32</code> = vision transformer, 32×32 patches; <code>padding=True</code> equalises text lengths; <code>logits_per_image</code> raw scores; <code>softmax(dim=1)</code> probabilities across the labels; <code>argmax()</code> index of highest; <code>[0]</code> first image. Output: <code>a bench</code>, about 0.974. Softmax is needed because raw scores are hard to read.</p>
+<h3>PaLI (PaliGemma)</h3>
+<pre><code><span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">PaliGemmaForConditionalGeneration</span><span class="p">,</span> <span class="n">AutoProcessor</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">PIL</span><span class="w"> </span><span class="kn">import</span> <span class="n">Image</span>
+
+<span class="n">model</span> <span class="o">=</span> <span class="n">PaliGemmaForConditionalGeneration</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s2">"google/paligemma-3b-mix-224"</span><span class="p">)</span>
+<span class="n">processor</span> <span class="o">=</span> <span class="n">AutoProcessor</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s2">"google/paligemma-3b-mix-224"</span><span class="p">)</span>
+<span class="n">image</span> <span class="o">=</span> <span class="n">Image</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"/content/bench.jpg"</span><span class="p">)</span>
+
+<span class="c1"># English</span>
+<span class="n">prompt</span> <span class="o">=</span> <span class="s2">"&lt;image&gt; caption en"</span>
+<span class="n">inputs</span> <span class="o">=</span> <span class="n">processor</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="n">prompt</span><span class="p">,</span> <span class="n">images</span><span class="o">=</span><span class="n">image</span><span class="p">,</span> <span class="n">return_tensors</span><span class="o">=</span><span class="s2">"pt"</span><span class="p">)</span>
+<span class="n">output</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="o">**</span><span class="n">inputs</span><span class="p">,</span> <span class="n">max_new_tokens</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">processor</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">output</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">skip_special_tokens</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+
+<span class="c1"># French</span>
+<span class="n">prompt_fr</span> <span class="o">=</span> <span class="s2">"caption fr"</span>
+<span class="n">inputs_fr</span> <span class="o">=</span> <span class="n">processor</span><span class="p">(</span><span class="n">text</span><span class="o">=</span><span class="n">prompt_fr</span><span class="p">,</span> <span class="n">images</span><span class="o">=</span><span class="n">image</span><span class="p">,</span> <span class="n">return_tensors</span><span class="o">=</span><span class="s2">"pt"</span><span class="p">)</span>
+<span class="n">output_fr</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="o">**</span><span class="n">inputs_fr</span><span class="p">,</span> <span class="n">max_new_tokens</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">processor</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">output_fr</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">skip_special_tokens</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span></code></pre>
+
+<p><code>caption en</code> / <code>caption fr</code> choose the language; <code>max_new_tokens=50</code>. French output: <code>Un homme assis sur un banc dans un parc.</code> The French slide omits <code>&lt;image&gt;</code> (and triggers a warning).</p><div class="pn"><a href="#yolocode">Back: YOLO code</a><a href="#prac">Next: Practice</a></div></section><section class="page" id="prac"><h2>Practice</h2><h3>Change the code</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Noise 128</td>
+<td><code>latent_dim = 128</code></td>
+</tr>
+<tr>
+<td>Images every 5 epochs</td>
+<td><code>(epoch+1) % 5 == 0</code></td>
+</tr>
+<tr>
+<td>Stronger blur</td>
+<td><code>(11, 11)</code></td>
+</tr>
+<tr>
+<td>Fewer Canny edges</td>
+<td><code>150, 250</code></td>
+</tr>
+<tr>
+<td>Only horizontal edges</td>
+<td>show <code>sobel_y</code></td>
+</tr>
+<tr>
+<td>30% darker</td>
+<td><code>enhance(0.7)</code></td>
+</tr>
+<tr>
+<td>Only confident boxes</td>
+<td>in loop: <code>if row['confidence'] &lt; 0.5: continue</code></td>
+</tr>
+<tr>
+<td>Only people</td>
+<td><code>if row['name'] != 'person': continue</code></td>
+</tr>
+<tr>
+<td>Red box</td>
+<td><code>(0, 0, 255)</code></td>
+</tr>
+<tr>
+<td>Varied summaries</td>
+<td><code>do_sample=True</code></td>
+</tr>
+<tr>
+<td>New CLIP label</td>
+<td>add <code>"a tree"</code> to <code>texts</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3>Questions (think, then open)</h3>
+<details>
+<summary>Why <code>detach()</code> in D training but not in G training?</summary>
+<p>D's update must not flow into G. G's update needs gradients to pass back through D into G.</p>
+</details>
+<details>
+<summary>What if Tanh is replaced by Sigmoid in G?</summary>
+<p>Fakes lie in 0..1 but real images in −1..1, so D can tell them apart easily.</p>
+</details>
+<details>
+<summary>Change G's first layer to 128 outputs. What else changes?</summary>
+<p><code>fc2 = nn.Linear(128, 512)</code>.</p>
+</details>
+<details>
+<summary>Output shape of <code>generator(torch.randn(16,100))</code>? And D on it?</summary>
+<p>(16,1,28,28) and (16,1).</p>
+</details>
+<details>
+<summary>What does <code>cv2.medianBlur(img, 4)</code> do?</summary>
+<p>Error: the size must be odd.</p>
+</details>
+<details>
+<summary>Salt-and-pepper noise, and edges must stay: which filters?</summary>
+<p>Median for salt-and-pepper; bilateral for general smoothing that keeps edges.</p>
+</details>
+<details>
+<summary>Does CLIP write a caption?</summary>
+<p>No, it scores how well given texts match an image. Use BLIP to caption.</p>
+</details>
+<details>
+<summary>Fill the blank: <code>print(result[0]['____'])</code> for translation.</summary>
+<p><code>translation_text</code>.</p>
+</details><div class="pn"><a href="#vlm">Back: VLM</a><a href="#rev">Next: Revision</a></div></section><section class="page" id="rev"><h2>Revision</h2><ul>
+<li>GAN: G 100→784, Tanh; D 784→1, Sigmoid; BCELoss; Adam 0.0002, (0.5, 0.999); batch 64; 100 epochs.</li>
+<li>G loss −ln D(G(z)); D loss average of real and fake.</li>
+<li>Softmax: exponent, sum, divide, −ln(true class).</li>
+<li>Batch norm: mean, variance, normalise (ε), γx+β.</li>
+<li>Gaussian (5,5),0; median 5; bilateral 9,75,75; unsharp 1.5, −0.5; brightness 1.5.</li>
+<li>Canny 100,200; Sobel x=1,0 y=0,1; LoG (3,3).</li>
+<li>Keys: <code>generated_text</code>, <code>translation_text</code>, <code>summary_text</code>, <code>answer</code>.</li>
+<li>YOLO: one pass; 7×7×30; xmin, ymin, xmax, ymax.</li>
+</ul><div class="pn"><a href="#prac">Back: Practice</a><span></span></div></section></main><button id="t">Light / dark</button><script>t.onclick=()=>{let r=document.documentElement,d=r.dataset.theme?r.dataset.theme=='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=d?'light':'dark'};
+document.querySelectorAll('pre:not(.dg)').forEach(p=>{let b=document.createElement('button');b.className='cp';b.textContent='Copy';b.onclick=()=>{let a=document.createElement('textarea');a.value=p.textContent;document.body.append(a);a.select();document.execCommand('copy');a.remove();b.textContent='Copied'};p.before(b)});addEventListener("hashchange",()=>m.checked=false)</script></body></html>

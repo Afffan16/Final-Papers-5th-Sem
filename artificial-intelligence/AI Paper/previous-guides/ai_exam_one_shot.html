@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI exam one-shot</title>
+<style>
+:root{color-scheme:light dark;--bg:#fbfcff;--ink:#17213b;--pen:#2446b8;--red:#b3213c;--line:#d5dcef;--code:#eef1fa}
+@media(prefers-color-scheme:dark){:root{--bg:#121726;--ink:#e3e8f7;--pen:#96adff;--red:#ff8b9d;--line:#303a57;--code:#1b2237}}
+body{margin:0 auto;max-width:780px;padding:16px;background:var(--bg);color:var(--ink);font:16px/1.55 Georgia,serif}
+h1,h2,h3{color:var(--pen);line-height:1.25}h2{margin-top:40px;border-bottom:2px solid var(--line)}
+nav a{display:inline-block;margin:0 12px 6px 0;color:var(--pen)}
+pre{background:var(--code);padding:10px;overflow-x:auto;border-radius:4px;font:13px/1.45 Consolas,monospace}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--line);padding:5px;text-align:left;vertical-align:top}
+.x{color:var(--red);border-left:3px solid var(--red);padding-left:10px}
+</style>
+</head>
+<body>
+<h1>AI exam one-shot</h1>
+<p class="x">Red text marks exam tips and corrections to the notes.</p>
+<nav><a href="#gan">GAN</a><a href="#num">Numericals</a><a href="#img">Image processing</a><a href="#edge">Edges</a><a href="#yolo">YOLO</a><a href="#nlp">NLP</a><a href="#vlm">VLM</a></nav>
+
+<h2 id="gan">GAN (Generative Adversarial Network)</h2>
+<p>Two neural networks compete to make synthetic data, for example to fix <b>class imbalance</b> (classes unequally represented). Diffusion models can also make synthetic images.</p>
+<table><tr><th></th><th>Generator (chor)</th><th>Discriminator (police)</th></tr>
+<tr><td>Job</td><td>Make fakes that fool D</td><td>Binary classifier: real or fake</td></tr>
+<tr><td>Input</td><td>Random noise z</td><td>Real samples and fake samples</td></tr>
+<tr><td>Output</td><td>Fake image</td><td>Probability of being real</td></tr>
+<tr><td>Sees real data?</td><td><b>No</b>, it learns only from D's gradients</td><td>Yes</td></tr></table>
+<p><b>Noise z:</b> a random set of values (size <code>latent_dim</code>), new each time, unrelated to the real samples.</p>
+<h3>Architecture</h3>
+<pre>Training data ──► real ─────────────┐
+                                    ├─► Discriminator ─► D loss (updates D)
+Noise z ─► Generator ─► fake ───────┘         │
+              ▲                               ▼
+              └──── backpropagation ◄───── G loss</pre>
+<h3>Working</h3>
+<ol><li>G makes fakes from noise.</li><li>Train D on real and fake images while G is frozen.</li><li>Train G to fool D while D is frozen.</li><li>Repeat. They take turns; they do not update at the same time.</li></ol>
+<p>Class view: early on D is strong (loss near 0) and G is weak (high loss). Later D can't tell them apart (D(x) ≈ 0.5). Run 100 epochs, check output every 10. Judge quality by looking at the images, not the loss alone, then validate and remove bad ones.</p>
+<h3>Code (as on the slide)</h3>
+<pre>import torch
+import torch.nn as nn
+
+# Define the Generator Model
+class Generator(nn.Module):
+    def __init__(self, latent_dim):
+        super(Generator, self).__init__()
+        self.fc1 = nn.Linear(latent_dim, 256)
+        self.fc2 = nn.Linear(256, 512)
+        self.fc3 = nn.Linear(512, 1024)
+        self.fc4 = nn.Linear(1024, 28 * 28)  # MNIST images (28x28)
+        self.tanh = nn.Tanh()
+
+    def forward(self, z):
+        x = torch.relu(self.fc1(z))
+        x = torch.relu(self.fc2(x))
+        x = torch.relu(self.fc3(x))
+        x = self.fc4(x)
+        return self.tanh(x).view(-1, 1, 28, 28)  # -1 = batch size
+
+# Define the Discriminator Model
+class Discriminator(nn.Module):
+    def __init__(self):
+        super(Discriminator, self).__init__()
+        self.fc1 = nn.Linear(28 * 28, 1024)
+        self.fc2 = nn.Linear(1024, 512)
+        self.fc3 = nn.Linear(512, 256)
+        self.fc4 = nn.Linear(256, 1)
+        self.sigmoid = nn.Sigmoid()
+
+    def forward(self, x):
+        x = x.view(-1, 28 * 28)
+        x = torch.relu(self.fc1(x))
+        x = torch.relu(self.fc2(x))
+        x = torch.relu(self.fc3(x))
+        x = self.fc4(x)
+        return self.sigmoid(x)</pre>
+<h3>Execution and one training step</h3>
+<pre>latent_dim = 100
+G, D = Generator(latent_dim), Discriminator()
+loss_fn = nn.BCELoss()
+opt_G = torch.optim.Adam(G.parameters(), lr=0.0002)
+opt_D = torch.optim.Adam(D.parameters(), lr=0.0002)
+
+real = torch.rand(64, 1, 28, 28) * 2 - 1   # stand-in for a real batch in [-1, 1]
+ones, zeros = torch.ones(64, 1), torch.zeros(64, 1)
+
+fake = G(torch.randn(64, latent_dim))
+
+# train D (detach keeps G unchanged)
+loss_D = (loss_fn(D(real), ones) + loss_fn(D(fake.detach()), zeros)) / 2
+opt_D.zero_grad(); loss_D.backward(); opt_D.step()
+
+# train G (wants D to say "real")
+loss_G = loss_fn(D(fake), ones)
+opt_G.zero_grad(); loss_G.backward(); opt_G.step()
+
+print(fake.shape, loss_D.item(), loss_G.item())</pre>
+
+<h2 id="num">Numericals</h2>
+<p><b>log means ln</b> here.</p>
+<h3>GAN loss</h3>
+<p>L<sub>real</sub> = −ln(D(x))<br>L<sub>fake</sub> = −ln(1 − D(G(z)))<br>L<sub>D</sub> = ½(L<sub>real</sub> + L<sub>fake</sub>)<br>L<sub>G</sub> = −ln(D(G(z)))</p>
+<p>With D(x) = 0.7 and D(G(z)) = 0.3: L<sub>real</sub> = L<sub>fake</sub> = 0.357, so <b>L<sub>D</sub> = 0.357</b> and L<sub>G</sub> = 1.204. High G loss means G needs improvement.</p>
+<p class="x">The class notes give P_real = 0.3, P_fake = 0.7 and get 0.357 using −ln(1−0.3) and −ln(0.7). That swaps the standard formulas. If 0.3 and 0.7 are D(x) and D(G(z)), the standard answer is <b>1.204</b>. Ask your teacher which convention she will mark.</p>
+<h3>Softmax and cross-entropy</h3>
+<p>p<sub>i</sub> = e<sup>zi</sup> / Σe<sup>z</sup>  and  Loss = −Σ y ln(p). Softmax turns scores into values from 0 to 1 that sum to 1.</p>
+<p>Logits [2.0, 1.0, 0.1] (cat, dog, rabbit), true = dog [0,1,0]:</p>
+<ol><li>e<sup>z</sup>: 7.39, 2.72, 1.11</li><li>Sum: 11.22</li><li>Probabilities: 0.659, 0.242, 0.099</li><li>Loss: −ln(0.242) ≈ <b>1.42</b></li></ol>
+<p>Slide practice, logits [1.0, 0.1, 2.0]: probabilities <b>[0.242, 0.099, 0.659]</b>. True = cat: loss <b>1.417</b>. True = rabbit (third class): loss <b>0.417</b>.</p>
+<p class="x">Cross-entropy loss is never negative (the notes say it can be). The log is negative; the minus sign makes the loss positive. Closer to 0 is better, otherwise backpropagate.</p>
+<h3>Batch normalization</h3>
+<p>Keeps layer inputs in a stable range so training is faster and more reliable.</p>
+<p>μ = mean; σ² = average of (x−μ)²; x̂ = (x−μ)/√(σ²+ε), ε = 10⁻⁵; output = γx̂ + β (γ scales, β shifts).</p>
+<p>X = [[1,2],[3,4]], γ=2, β=0.5: μ=2.5, σ²=1.25, √=1.118<br>x̂ = [[−1.34, −0.45], [0.45, 1.34]]<br>Output = <b>[[−2.18, −0.40], [1.40, 3.18]]</b></p>
+<p>Slide practice X = [[3,5],[4,6]]: μ=4.5, σ²=1.25<br>x̂ = [[−1.34, 0.45], [−0.45, 1.34]]<br>Output = <b>[[−2.18, 1.40], [−0.40, 3.18]]</b></p>
+<p class="x">Use the class method (all four values together). Real BatchNorm works per feature (column).</p>
+
+<h2 id="img">Image processing (pre-processing)</h2>
+<p>Noise = unwanted random variation in pixel values. <b>Why blur?</b> To remove noise before later steps (edges, OCR). Class answer: also to train models on blurred images and detect blur.</p>
+<h3>Algorithms</h3>
+<p><b>Gaussian blur:</b> (1) choose an odd kernel size, (2) build weights from a Gaussian, centre highest, summing to 1, (3) slide over each pixel, (4) replace it with the weighted sum. 3×3 example: 1/16 × [[1,2,1],[2,4,2],[1,2,1]].</p>
+<p><b>Median blur:</b> (1) take the pixel's neighbourhood, (2) sort, (3) replace the pixel with the middle value. Best for salt-and-pepper noise. [10,12,11,13,255,12,11,10,12] gives 12.</p>
+<p><b>Kernel sharpening:</b> (1) define [[0,−1,0],[−1,5,−1],[0,−1,0]], (2) centre it on each pixel, (3) multiply and add, (4) clip to 0–255.</p>
+<p><b>Unsharp mask:</b> blur, then 1.5×original − 0.5×blurred + 0.</p>
+<h3>Code</h3>
+<pre>import cv2
+import numpy as np
+import matplotlib.pyplot as plt
+from PIL import Image, ImageFilter, ImageEnhance
+
+img = cv2.imread('/content/car1.PNG')
+
+gauss = cv2.GaussianBlur(img, (5, 5), 0)
+median = cv2.medianBlur(img, 5)
+bilateral = cv2.bilateralFilter(img, 9, 75, 75)
+
+kernel = np.array([[0, -1, 0], [-1, 5, -1], [0, -1, 0]])
+sharp = cv2.filter2D(img, -1, kernel)
+unsharp = cv2.addWeighted(img, 1.5, gauss, -0.5, 0)
+bright = cv2.convertScaleAbs(img, alpha=1.0, beta=50)
+
+plt.subplot(1, 2, 1); plt.imshow(cv2.cvtColor(img, cv2.COLOR_BGR2RGB))
+plt.subplot(1, 2, 2); plt.imshow(cv2.cvtColor(sharp, cv2.COLOR_BGR2RGB))
+plt.show()
+
+# Pillow
+pil = Image.open('/content/car1.PNG').convert('RGB')
+p_blur = pil.filter(ImageFilter.GaussianBlur(radius=2))
+p_median = pil.filter(ImageFilter.MedianFilter(size=3))
+p_sharp = pil.filter(ImageFilter.UnsharpMask(radius=2, percent=150))
+p_bright = ImageEnhance.Brightness(pil).enhance(1.5)</pre>
+<h3>Parameters (analytical)</h3>
+<table><tr><th>Value</th><th>Meaning</th></tr>
+<tr><td>(5,5) / 5</td><td>Kernel size, odd</td></tr>
+<tr><td>sigma = 0</td><td>Not "off": OpenCV calculates it from the kernel size</td></tr>
+<tr><td>9, 75, 75</td><td>Neighbourhood diameter, sigmaColor (colour mixing), sigmaSpace (distance); larger sigma = more smoothing</td></tr>
+<tr><td>−1 in filter2D</td><td>Output depth same as input (8-bit stays 8-bit, 0–255)</td></tr>
+<tr><td>1.5, −0.5, 0</td><td>Original weight, blurred weight, added brightness</td></tr>
+<tr><td>alpha, beta</td><td>Contrast, brightness</td></tr>
+<tr><td>subplot(1,2,1)</td><td>Rows, columns, position</td></tr></table>
+
+<h2 id="edge">Edge detection</h2>
+<p>Finds boundaries (sudden intensity changes), highlights outlines, reduces data, helps object recognition (e.g. TB or tumour scans).</p>
+<pre>import cv2
+import matplotlib.pyplot as plt
+
+img = cv2.imread('/content/car1.PNG', cv2.IMREAD_GRAYSCALE)
+
+canny = cv2.Canny(img, 100, 200)
+
+sobel_x = cv2.Sobel(img, cv2.CV_64F, 1, 0, ksize=3)
+sobel_y = cv2.Sobel(img, cv2.CV_64F, 0, 1, ksize=3)
+sobel = cv2.magnitude(sobel_x, sobel_y)
+
+laplacian = cv2.Laplacian(img, cv2.CV_64F)
+
+blur = cv2.GaussianBlur(img, (3, 3), 0)
+log = cv2.Laplacian(blur, cv2.CV_64F)
+
+for i, (name, out) in enumerate([('Canny', canny), ('Sobel', sobel),
+                                 ('Laplacian', laplacian), ('LoG', log)]):
+    plt.subplot(2, 2, i + 1); plt.imshow(out, cmap='gray'); plt.title(name)
+plt.show()</pre>
+<ul><li><b>Canny 100, 200:</b> lower and upper thresholds. Above 200 = strong edge; below 100 = rejected; between = kept only if connected to a strong edge.</li>
+<li><b>Sobel:</b> (1,0) is the x-derivative and finds vertical edges; (0,1) is the y-derivative and finds horizontal edges. Outputs are merged. <code>ksize=3</code> is kernel size.</li>
+<li><b>Laplacian:</b> second derivative, all directions, noise-sensitive. <code>CV_64F</code> keeps negative values.</li>
+<li><b>LoG:</b> Gaussian blur first, then Laplacian.</li>
+<li><b>Which is best?</b> It depends on your dataset and project.</li></ul>
+
+<h2 id="yolo">YOLO (You Only Look Once)</h2>
+<p>CNN-family detector that predicts boxes and classes in one pass. COCO benchmark has 80 classes.</p>
+<p>Image origin (0,0) is <b>top-left</b>; y increases downward. The four values <b>xmin, ymin, xmax, ymax</b> define the bounding box: top-left (xmin,ymin), top-right (xmax,ymin), bottom-left (xmin,ymax), bottom-right (xmax,ymax).</p>
+<p>YOLO label file line: <code>class x_center y_center width height</code> (scaled 0–1). Example classes: 0 and 1.</p>
+<h3>Diagram to code</h3>
+<p>Conv box → <code>nn.Conv2d(in, out, kernel, stride, padding)</code>; pool → <code>nn.MaxPool2d(2, 2)</code>; dense → <code>nn.Linear</code>. Output size = (W − K + 2P)/S + 1, rounded down. The next layer's input channels = previous output channels.</p>
+<p class="x">Your exam diagram may differ. This is a small practice version, so copy the diagram's numbers.</p>
+<pre>import torch
+import torch.nn as nn
+
+class MiniYOLO(nn.Module):
+    def __init__(self, S=7, B=2, C=2):
+        super().__init__()
+        self.S, self.B, self.C = S, B, C
+        layers, c_in = [], 3
+        for c_out in [16, 32, 64, 128, 256, 512]:   # 448 -> 7
+            layers += [nn.Conv2d(c_in, c_out, 3, padding=1),
+                       nn.LeakyReLU(0.1),
+                       nn.MaxPool2d(2, 2)]
+            c_in = c_out
+        self.features = nn.Sequential(*layers)
+        self.head = nn.Sequential(
+            nn.Flatten(),
+            nn.Linear(512 * S * S, 496),
+            nn.LeakyReLU(0.1),
+            nn.Linear(496, S * S * (B * 5 + C)))
+
+    def forward(self, x):
+        x = self.head(self.features(x))
+        return x.view(-1, self.S, self.S, self.B * 5 + self.C)
+
+print(MiniYOLO()(torch.randn(1, 3, 448, 448)).shape)  # [1, 7, 7, 12]</pre>
+<h3>YOLO toolbox</h3>
+<pre># pip install ultralytics
+from ultralytics import YOLO
+
+model = YOLO('yolov8n.pt')
+model.train(data='data.yaml', epochs=50, imgsz=640)
+results = model('test.jpg')
+results[0].show()</pre>
+
+<h2 id="nlp">NLP</h2>
+<p>AI that lets computers understand and generate human language. <b>Token:</b> a word, number or symbol piece. <b>Tokenization:</b> splitting text. <b>Stopwords:</b> the, is, and. <b>POS tagging:</b> noun, verb etc. <b>Bag of Words:</b> word counts. <b>pipeline():</b> helper that does a whole task.</p>
+<p><b>do_sample=False:</b> greedy, always the most probable next token, same output on rerun.<br><b>do_sample=True:</b> sampling by probability, output can differ on every rerun.</p>
+<pre>from transformers import pipeline
+
+# Sentiment
+classifier = pipeline("sentiment-analysis")
+print(classifier("I love studying NLP! It's amazing."))  # POSITIVE, 0.999
+
+# Question answering
+qa = pipeline("question-answering")
+context = "Natural Language Processing is a field of Artificial Intelligence that helps computers understand human language."
+question = "What does NLP help computers do?"
+result = qa(question=question, context=context)
+print(result['answer'])   # understand human language
+
+# Translation (use opus-mt-en-ur for Urdu)
+translator = pipeline("translation", model="Helsinki-NLP/opus-mt-en-fr")
+result = translator("I love learning new things.", max_length=40)
+print(result[0]['translation_text'])
+
+# Summarization
+summarizer = pipeline("summarization")
+text = """Natural Language Processing enables computers to understand and respond to human language.
+It is used in chatbots, translation, sentiment analysis, and many AI applications."""
+summary = summarizer(text, max_length=40, min_length=10, do_sample=False)
+print(summary[0]['summary_text'])
+
+# Chatbot
+chatbot = pipeline("text-generation", model="microsoft/DialoGPT-small")
+response = chatbot("Hello, how are you?", max_length=50)
+print(response[0]['generated_text'])</pre>
+<p class="x">To run these, use <code>pip install "transformers&lt;5"</code>. Version 5 dropped some of these pipeline tasks.</p>
+
+<h2 id="vlm">Vision-Language Models</h2>
+<p>Understand images and text together (CV + NLP). VQA = Visual Question Answering.</p>
+<table><tr><th>Model</th><th>Full form and use</th></tr>
+<tr><td>BLIP</td><td>Bootstrapping Language-Image Pretraining: captions, VQA</td></tr>
+<tr><td>LLaVA</td><td>Large Language and Vision Assistant: chat and reasoning about images</td></tr>
+<tr><td>CLIP</td><td>Contrastive Language-Image Pretraining: image-text similarity, no captions</td></tr>
+<tr><td>PaLI</td><td>Pathways Language and Image (Google): 100+ languages</td></tr></table>
+<h3>BLIP</h3>
+<pre>from transformers import pipeline
+from PIL import Image
+
+img = Image.open("/content/bench.jpg")
+vlm = pipeline("image-to-text", model="Salesforce/blip-image-captioning-base")
+print(vlm(img)[0]["generated_text"])</pre>
+<p>Output (one line): <b>a man sitting on a bench in a park</b></p>
+<h3>CLIP</h3>
+<pre>from PIL import Image
+from transformers import CLIPProcessor, CLIPModel
+
+model = CLIPModel.from_pretrained("openai/clip-vit-base-patch32")
+processor = CLIPProcessor.from_pretrained("openai/clip-vit-base-patch32")
+image = Image.open("/content/bench.jpg")
+texts = ["a cat", "a person", "a bench", "a dog", "a car"]
+
+inputs = processor(text=texts, images=image, return_tensors="pt", padding=True)
+outputs = model(**inputs)
+similarity = outputs.logits_per_image.softmax(dim=1)
+probs = similarity[0]
+best_index = probs.argmax().item()
+print("Best match:", texts[best_index], "with probability", probs[best_index].item())</pre>
+<p>CLIP gives tensor scores, so softmax turns them into probabilities. Output: a bench, about 0.97.</p>
+<h3>LLaVA</h3>
+<pre>from transformers import AutoProcessor, LlavaForConditionalGeneration
+from PIL import Image
+import torch
+
+model_id = "llava-hf/llava-1.5-7b-hf"
+processor = AutoProcessor.from_pretrained(model_id)
+model = LlavaForConditionalGeneration.from_pretrained(
+    model_id, torch_dtype=torch.float16, device_map="auto")
+
+image = Image.open("/content/bench.jpg")
+prompt = "USER: &lt;image&gt;\nDescribe this image in one sentence.\nASSISTANT:"
+inputs = processor(text=prompt, images=image, return_tensors="pt").to(model.device)
+with torch.inference_mode():
+    output = model.generate(**inputs, max_new_tokens=80)
+print(processor.decode(output[0], skip_special_tokens=True))</pre>
+<h3>PaLI (PaliGemma)</h3>
+<pre>from transformers import PaliGemmaForConditionalGeneration, AutoProcessor
+from PIL import Image
+
+model_id = "google/paligemma-3b-mix-224"
+model = PaliGemmaForConditionalGeneration.from_pretrained(model_id)
+processor = AutoProcessor.from_pretrained(model_id)
+
+image = Image.open("/content/bench.jpg")
+prompt = "&lt;image&gt; caption en"   # French: caption fr
+inputs = processor(text=prompt, images=image, return_tensors="pt")
+output = model.generate(**inputs, max_new_tokens=50)
+print(processor.decode(output[0], skip_special_tokens=True))</pre>
+<p><b>HF token:</b> a secret key needed for gated models like PaliGemma. Request model access, create a Read token at huggingface.co/settings/tokens, then:</p>
+<pre>from huggingface_hub import login
+login()   # paste your own token</pre>
+<h3>Last check</h3>
+<p>In code questions verify model name, module/class name, processor, <code>[0]</code> index and output key. Before training, check data leakage (test information reaching training) and class imbalance.</p>
+</body>
+</html>

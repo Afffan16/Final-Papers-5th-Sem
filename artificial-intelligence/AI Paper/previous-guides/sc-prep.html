@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SEN-311 study notes</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,700&family=Source+Code+Pro&display=swap');
+:root{color-scheme:light dark;--bg:light-dark(oklch(98% .003 150),oklch(19% .008 150));--fg:light-dark(oklch(22% .012 150),oklch(89% .008 150));--line:light-dark(oklch(86% .008 150),oklch(34% .01 150));--acc:light-dark(oklch(40% .08 155),oklch(78% .09 155));--code:light-dark(oklch(94.5% .006 150),oklch(24% .01 150))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+#t{position:fixed;right:1rem;bottom:1rem;font:inherit;font-size:.9rem;padding:.55rem 1rem;background:var(--code);color:var(--fg);border:1px solid var(--line);border-radius:6px;cursor:pointer}
+body{margin:0 auto;max-width:38rem;padding:1.5rem 1.25rem 4rem;background:var(--bg);color:var(--fg);font:17px/1.7 Literata,Georgia,serif}
+h1{font-size:2rem;line-height:1.15;letter-spacing:-.015em;margin:1.5rem 0 .5rem}
+details{border-top:1px solid var(--line)}details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;font-size:1.15rem;padding:1.1rem 0}
+details[open] summary{color:var(--acc)}
+summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+pre{font:13px/1.6 'Source Code Pro',monospace;background:var(--code);padding:1rem;overflow-x:auto;border-radius:6px}
+code{font-family:'Source Code Pro',monospace;font-size:.88em}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin-bottom:1rem}
+th,td{border-bottom:1px solid var(--line);padding:.55rem .75rem .55rem 0;text-align:left;vertical-align:top}
+h3{font-size:1rem;margin:1.25rem 0 .25rem}details details{margin:1rem 0}details details summary{font-size:1rem}
+.dg{font:13px/1.6 monospace;background:none;padding:.5rem 0;text-align:center}.dg svg{max-width:100%;height:auto}
+nav{position:sticky;top:0;z-index:2;display:flex;gap:.4rem;overflow-x:auto;padding:.6rem 0;background:var(--bg);border-bottom:1px solid var(--line)}
+nav button,.pn button{font:inherit;font-size:.85rem;white-space:nowrap;padding:.4rem .8rem;background:none;color:var(--fg);border:1px solid var(--line);border-radius:6px;cursor:pointer}
+nav button[aria-current=true]{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+section h2{font-size:1.45rem;line-height:1.25;color:var(--acc)}
+.exam{background:var(--code);padding:.25rem 1rem;border-radius:6px;margin:1rem 0}.exam pre{background:var(--bg)}
+.pn{display:flex;justify-content:space-between;gap:1rem;margin-top:2rem}.pn button:disabled{visibility:hidden}
+</style></head><body>
+<h1>Software Construction</h1>
+<p>Pick a topic from the bar. Each topic explains the idea first, then what to write in the exam.</p>
+
+<details open><summary>1. Code smells and refactoring</summary>
+<h3>Understand it</h3>
+<p>Code is the set of instructions we write for a computer. Sometimes it works correctly but is written badly: the same lines are copied in many places, or one part does too many jobs. Changing it later becomes hard. Such a warning sign is called a <strong>code smell</strong>.</p>
+<p>Cleaning the code without changing what it does is called <strong>refactoring</strong>. If a program printed 100 before cleaning, it must still print 100 after.</p>
+<h3>Write this in the exam</h3>
+<p>A code smell is not a bug. It is a sign of poor design that may cause problems later. Refactoring is improving the internal structure of code without changing its external behaviour.</p>
+<table>
+<thead>
+<tr>
+<th>Smell</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Duplicated code</td>
+<td>Same code repeated</td>
+</tr>
+<tr>
+<td>Long method or class</td>
+<td>Does too much</td>
+</tr>
+<tr>
+<td>Long parameter list</td>
+<td>Takes too many inputs</td>
+</tr>
+<tr>
+<td>Divergent change</td>
+<td>One class changes for many reasons</td>
+</tr>
+<tr>
+<td>Shotgun surgery</td>
+<td>One change needs edits in many classes</td>
+</tr>
+<tr>
+<td>Data clumps</td>
+<td>Same data always travels together</td>
+</tr>
+<tr>
+<td>Lazy class</td>
+<td>Does too little</td>
+</tr>
+<tr>
+<td>Comments</td>
+<td>Used to explain confusing code</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Steps:</strong> make sure tests pass → find the smell → decide the fix → apply it → test again.</p>
+<p><strong>Good practices:</strong> use IDE tools, test first, make small changes, rewrite when needed, don't work under pressure. The best time is <strong>before adding a new feature</strong>.</p>
+<p><strong>Techniques:</strong> <em>Red-Green-Refactor</em> (write a failing test, make it pass, clean up), <em>Extract Method</em> (move lines into their own method), <em>Inline</em> (put a tiny method's code back where it is used), <em>Moving Features</em> (put data in the class it belongs to).</p>
+<p><strong>Last year's email question:</strong> three methods did the same job, so the smell is duplicated code. Let Customer, Supplier and Manager share one interface, and write one method:</p>
+<pre><code class="language-csharp">public interface IEmailRecipient { string Name { get; } string Email { get; } }
+
+public void SendEmail(IEmailRecipient r)
+{
+    Console.WriteLine(&quot;Sending email to &quot; + r.Name + &quot; at &quot; + r.Email);
+    Console.WriteLine(&quot;Email sent successfully!&quot;);
+}
+</code></pre>
+<p>Each of the three classes adds <code>: IEmailRecipient</code>. If the question says to rewrite the code, write those classes too.</p>
+<pre class="dg">flowchart TD
+A["Tests pass"] --&gt; B["Find the smell"] --&gt; C["Decide the fix"] --&gt; D["Apply a small change"] --&gt; E{"Tests still pass?"}
+E -- Yes --&gt; F["Done"]
+E -- No --&gt; D</pre>
+<h3>Scenario: canteen bill</h3>
+<p>A canteen repeats the same 10% discount in two methods. Changing the discount means editing both.</p>
+<pre><code>// Before
+double StudentBurger(double p) { return p - p * 0.10; }
+double StudentPizza(double p)  { return p - p * 0.10; }
+
+// After
+double StudentPrice(double p)  { return p - p * 0.10; }</code></pre>
+<p><b>Answer:</b> The smell is duplicated code. Keep one method. The output is the same as before.</p>
+</details>
+
+<details><summary>2. Exception handling</summary>
+<h3>Understand it</h3>
+<p>Sometimes a running program meets a problem: the user types "abc" where a number is needed, or a file is missing. This is an <strong>exception</strong>. If nobody deals with it, the program crashes. Dealing with it is <strong>exception handling</strong>.</p>
+<h3>Write this in the exam</h3>
+<p>An exception is a runtime problem that interrupts the normal flow of a program. Exception handling responds to it in a controlled way.</p>
+<ul>
+<li><strong>try</strong> holds code that may fail.</li>
+<li><strong>catch</strong> handles the failure.</li>
+<li><strong>finally</strong> always runs, and is used for cleanup.</li>
+<li><strong>throw</strong> raises an exception on purpose.</li>
+</ul>
+<pre><code class="language-csharp">try
+{
+    if (fee &lt; 5000)
+        throw new ArgumentException(&quot;Fee cannot be less than 5000.&quot;);
+}
+catch (ArgumentException ex)
+{
+    Console.WriteLine(ex.Message);
+}
+</code></pre>
+<p>For your own exception class, write <code>class RegException : Exception</code>.</p>
+<p><strong>Invariant</strong> means a rule that must always be true. For last year's constructor, check all three before saving: <code>name.Length &gt; 10</code>, <code>regNo.Length != 5</code> and <code>fee &lt; 5000</code>. If any is true, <code>throw</code>.</p>
+<pre class="dg">flowchart TD
+A["Run try block"] --&gt; B{"Exception thrown?"}
+B -- No --&gt; D["finally"]
+B -- Yes --&gt; C["Matching catch"] --&gt; D
+D --&gt; E["Program continues"]</pre>
+<h3>Scenario: ATM withdrawal</h3>
+<p>A user tries to withdraw more money than the account has.</p>
+<pre><code>try
+{
+    if (amount &gt; balance)
+        throw new InvalidOperationException("Not enough balance.");
+    balance -= amount;
+}
+catch (InvalidOperationException ex)
+{
+    Console.WriteLine(ex.Message);
+}
+finally
+{
+    Console.WriteLine("Card returned.");
+}</code></pre>
+<p><b>Answer:</b> With balance 500 and amount 900, it prints the error, then "Card returned." The balance stays 500.</p>
+</details>
+
+<details><summary>3. Faults and fault tolerance</summary>
+<h3>Understand it</h3>
+<p>A programmer makes a mistake. That mistake sits in the code. When the code runs, something inside goes wrong. Then the user doesn't get what they wanted.</p>
+<h3>Write this in the exam</h3>
+<p>Human error → <strong>fault</strong> (problem in the code) → <strong>error</strong> (wrong state while running) → <strong>failure</strong> (service not delivered).</p>
+<p><strong>Fault tolerance</strong> means the system detects and handles faults while running, so that it does not fail.</p>
+<p>Three ways to get reliability:</p>
+<ol>
+<li><strong>Fault avoidance:</strong> prevent mistakes while building.</li>
+<li><strong>Fault detection and correction:</strong> find and fix them by testing before release.</li>
+<li><strong>Fault tolerance:</strong> survive them while running.</li>
+</ol>
+<p>Removing the last few faults costs far more than removing the first ones.</p>
+<p>Architectures:</p>
+<ul>
+<li>
+<p><strong>Protection system:</strong> a separate system watches for danger and moves everything to a safe state.</p>
+</li>
+<li>
+<p><strong>Self-monitoring:</strong> two channels do the same calculation and compare answers. A mismatch means something is wrong.</p>
+</li>
+<li>
+<p><strong>N-version programming:</strong> several versions of the software run together, and the majority answer wins.</p>
+</li>
+<li>
+<p><strong>Software diversity:</strong> the versions are built differently, so they are unlikely to share a bug.</p>
+</li>
+</ul>
+<p><strong>Air traffic control answer:</strong> failures can be software bugs, sensor failure or hardware crash. Use extra sensors and servers, N-version software and a separate collision protection system.</p>
+<pre class="dg">flowchart TD
+H["Human error"] --&gt; F["Fault in code"] --&gt; E["Error while running"] --&gt; X["Failure of service"]</pre>
+<p>Self-monitoring:</p>
+<pre class="dg">flowchart TD
+I["Input"] --&gt; A["Channel 1"]
+I --&gt; B["Channel 2"]
+A --&gt; C{"Same answer?"}
+B --&gt; C
+C -- Yes --&gt; O["Use output"]
+C -- No --&gt; W["Report failure"]</pre>
+<p>N-version programming:</p>
+<pre class="dg">flowchart TD
+I["Input"] --&gt; A["Version 1"]
+I --&gt; B["Version 2"]
+I --&gt; C["Version 3"]
+A --&gt; V["Majority vote"]
+B --&gt; V
+C --&gt; V
+V --&gt; O["Output"]</pre>
+<h3>Scenario: lift controller</h3>
+<p>Three versions decide which floor a lift is on. Two say floor 4 and one says floor 9. What happens?</p>
+<p><b>Answer:</b> The majority wins, so floor 4 is used. The odd version is reported as faulty.</p>
+</details>
+
+<details><summary>4. Testing and code review</summary>
+<h3>Understand it</h3>
+<p>Testing means running a program to find what is wrong with it. You can't try every possible input, so you choose tests carefully.</p>
+<h3>Write this in the exam</h3>
+<p>Testing is executing a program with the intent of finding errors. It can show that errors exist, but not that none remain. A good test is likely to find a new error.</p>
+<p><strong>Principles:</strong> tests follow requirements, are planned early, go from small to large, and are best done by independent people. Exhaustive testing is impossible. About 80% of errors are in 20% of the code.</p>
+<p><strong>Validation</strong> has three methods: verification (mathematical proof), code review (another person reads the code) and testing.</p>
+<ul>
+<li>
+<p><strong>Static testing:</strong> without running code (review, walkthrough, inspection).</p>
+</li>
+<li>
+<p><strong>Dynamic testing:</strong> by running code. It is functional (does it work) or non-functional (speed, security, recovery).</p>
+</li>
+<li>
+<p><strong>Static checking:</strong> errors found before running, such as wrong types.</p>
+</li>
+<li>
+<p><strong>Dynamic checking:</strong> errors found while running, such as divide by zero.</p>
+</li>
+<li>
+<p><strong>Black box:</strong> tests made from requirements, without seeing code.</p>
+</li>
+<li>
+<p><strong>White box:</strong> tests made by looking at the code.</p>
+</li>
+<li>
+<p><strong>Exhaustive testing:</strong> trying everything, which is too much.</p>
+</li>
+<li>
+<p><strong>Haphazard testing:</strong> random trying, which gives no confidence.</p>
+</li>
+</ul>
+<pre class="dg">flowchart TD
+V["Validation"] --&gt; P["Verification"]
+V --&gt; R["Code review"]
+V --&gt; T["Testing"]
+T --&gt; S["Static"]
+T --&gt; D["Dynamic"]
+D --&gt; F["Functional"]
+D --&gt; N["Non-functional"]</pre>
+<h3>Scenario: exam grade</h3>
+<p>Marks from 0 to 100 are valid, and 50 or more is a pass. Choose test cases.</p>
+<pre><code>string Result(int marks)
+{
+    if (marks &lt; 0 || marks &gt; 100) throw new ArgumentException("Invalid marks");
+    return marks &gt;= 50 ? "Pass" : "Fail";
+}</code></pre>
+<p><b>Answer:</b> Test -1 (error), 0 (Fail), 49 (Fail), 50 (Pass), 100 (Pass) and 101 (error). Bugs often hide at the edges.</p>
+</details>
+
+<details><summary>5. Concurrency</summary>
+<h3>Understand it</h3>
+<p>Concurrency means many things running at the same time. A <strong>process</strong> is a running program with its own memory. A <strong>thread</strong> is one path of work inside it.</p>
+<p>Say the balance is 0 and two threads each add 1. Both read 0. Both write 1. The answer should be 2, but it is 1.</p>
+<h3>Write this in the exam</h3>
+<p><strong>Interleaving</strong> is the mixing of instructions from different threads. A <strong>race condition</strong> occurs when correctness depends on their timing.</p>
+<p>Threads communicate by <strong>shared memory</strong> (same data) or <strong>message passing</strong> (sending messages). Both can have races.</p>
+<p><strong>Thread safe</strong> means code works correctly with many threads, without the caller having to coordinate them.</p>
+<p>Four ways to be safe:</p>
+<ol>
+<li><strong>Confinement:</strong> don't share the variable.</li>
+<li><strong>Immutability:</strong> make data unchangeable.</li>
+<li><strong>Threadsafe data type:</strong> use a type that protects itself.</li>
+<li><strong>Synchronization:</strong> use locks, so one thread works at a time.</li>
+</ol>
+<p><strong>Interleaving question:</strong> write both processes' steps mixed, keeping each one's own order. For example, P1 reads x, P2 reads x, P1 changes and writes, P2 changes and writes. P1's update is lost.</p>
+<pre class="dg">sequenceDiagram
+participant A as Thread A
+participant S as Seats = 1
+participant B as Thread B
+A-&gt;&gt;S: Read 1
+B-&gt;&gt;S: Read 1
+A-&gt;&gt;S: Book, write 0
+B-&gt;&gt;S: Book, write 0</pre>
+<h3>Scenario: last bus seat</h3>
+<p>Two people book the last seat at once, and both get it. A lock fixes this.</p>
+<pre><code>private readonly object door = new object();
+
+bool Book()
+{
+    lock (door)
+    {
+        if (seats == 0) return false;
+        seats--;
+        return true;
+    }
+}</code></pre>
+<p><b>Answer:</b> This is a race condition. With the lock, one thread checks and books before the other can enter.</p>
+</details>
+
+<details><summary>6. Interfaces and abstract classes</summary>
+<h3>Understand it</h3>
+<p>A <strong>class</strong> is a design for making objects. An <strong>interface</strong> is only a list of things a class promises to do. An <strong>abstract class</strong> is an unfinished class: some work is written and some is left for child classes.</p>
+<h3>Write this in the exam</h3>
+<table>
+<thead>
+<tr>
+<th>Abstract class</th>
+<th>Interface</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Has finished and unfinished methods</td>
+<td>Methods are only declared</td>
+</tr>
+<tr>
+<td>A class inherits only one</td>
+<td>A class can use many</td>
+</tr>
+<tr>
+<td>For related objects sharing code</td>
+<td>For a shared ability done differently</td>
+</tr>
+</tbody>
+</table>
+<p>Neither can be directly created with <code>new</code>. Implementing several interfaces gives C# a form of multiple inheritance.</p>
+<p>Interfaces help <strong>testing</strong> (a fake class can replace a real one) and <strong>extension</strong> (add a new class without changing old logic).</p>
+<p><strong>OOP</strong> teaches concepts such as classes and inheritance. <strong>OOC</strong> is about using them well to build maintainable software.</p>
+<pre><code class="language-csharp">public interface IFareCalculator { double CalculateFare(double distanceInKm); }
+public class BikeFare : IFareCalculator
+{
+    public double CalculateFare(double km) =&gt; 30 + 10 * km;
+}
+</code></pre>
+<p>Rickshaw is <code>50 + 15 * km</code> and Car is <code>100 + 25 * km</code>.</p>
+<pre class="dg">classDiagram
+class IPayment {
+  &lt;&lt;interface&gt;&gt;
+  +Pay(amount)
+}
+IPayment &lt;|.. CashPayment
+IPayment &lt;|.. CardPayment</pre>
+<h3>Scenario: shop payment</h3>
+<p>A shop takes cash and card today, and may add a mobile wallet later.</p>
+<pre><code>interface IPayment { void Pay(double amount); }
+
+class CashPayment : IPayment
+{
+    public void Pay(double amount) =&gt; Console.WriteLine("Cash: " + amount);
+}
+
+class CardPayment : IPayment
+{
+    public void Pay(double amount) =&gt; Console.WriteLine("Card: " + amount);
+}
+
+void Checkout(IPayment method, double total) =&gt; method.Pay(total);</code></pre>
+<p><b>Answer:</b> A wallet is just one new class. Checkout does not change.</p>
+</details>
+
+<details><summary>7. Representation invariant</summary>
+<h3>Understand it</h3>
+<p>an object has a rule about its own data, such as "balance is never negative".</p>
+<h3>Write this in the exam</h3>
+<p>a representation invariant is a condition on an object's internal data that must always be true. If it is broken, later operations use bad data and can cause failures. Protect it with private fields and validation.</p>
+</details>
+
+<details><summary>8. Sockets</summary>
+<h3>Write this in the exam</h3>
+<p>a client asks for a service and a server provides it. A socket is one end of their two-way connection, identified by an IP address (which machine) and a port (which service on it).</p>
+<pre class="dg">sequenceDiagram
+participant C as Client
+participant S as Server
+C-&gt;&gt;S: Connect (IP and port)
+C-&gt;&gt;S: Request
+S--&gt;&gt;C: Response
+C-&gt;&gt;S: Disconnect</pre>
+</details>
+
+<details><summary>9. Recursive data types</summary>
+<h3>Write this in the exam</h3>
+<p>a recursive data type refers to itself. In a linked list, each node holds data and a link to the next node. Trees and folders are other examples.</p>
+</details>
+
+<details><summary>Past paper: answers</summary>
+<p><b>Q1a. Assuming x=5, y=10:</b> P1 then P2 gives x=12, y=18. P2 then P1 gives x=11, y=19.</p>
+<pre>Bad order: P1 reads x=5, P2 reads x=5,
+P1 writes 6, P2 writes 10      -> x=10
+P1 reads y=10, P2 reads y=10,
+P2 writes 20, P1 writes 9      -> y=9</pre>
+<p><b>Registration constructor</b></p>
+<pre>public class RegException : Exception
+{ public RegException(string m) : base(m) {} }
+
+public Registration(string regNo, float fee, string std_name)
+{
+    if (std_name == null || std_name.Length > 10)
+        throw new RegException("Name cannot exceed 10 characters.");
+    if (regNo == null || regNo.Length != 5)
+        throw new RegException("Registration number must be 5 characters.");
+    if (fee < 5000)
+        throw new RegException("Fee cannot be less than 5000.");
+    Student_Name = std_name; RegistrationNumber = regNo; RegistrationFee = fee;
+}
+// try { ... } catch (RegException ex) { Console.WriteLine(ex.Message); }</pre>
+<p><b>EmailService rewrite</b> (the smell is duplicated code)</p>
+<pre>public interface IEmailRecipient { string Name {get;} string Email {get;} }
+public class Customer : IEmailRecipient { public string Name {get;set;} public string Email {get;set;} }
+public class Supplier : IEmailRecipient { public string Name {get;set;} public string Email {get;set;} }
+public class Manager  : IEmailRecipient { public string Name {get;set;} public string Email {get;set;} }
+public class Sender   { public string Name {get;set;} public string Email {get;set;} }
+
+public class EmailService
+{
+    public void SendEmail(Sender s, IEmailRecipient r)
+    {
+        Console.WriteLine("From: " + s.Name + " (" + s.Email + ")");
+        Console.WriteLine("Sending email to " + r.Name + " at " + r.Email);
+        Console.WriteLine("Email sent successfully!");
+    }
+}</pre>
+<p><b>Fare classes</b></p>
+<pre>public interface IFareCalculator { double CalculateFare(double distanceInKm); }
+public class BikeFare : IFareCalculator
+{ public double CalculateFare(double d) => 30 + 10 * d; }
+public class RickshawFare : IFareCalculator
+{ public double CalculateFare(double d) => 50 + 15 * d; }
+public class CarFare : IFareCalculator
+{ public double CalculateFare(double d) => 100 + 25 * d; }
+
+IFareCalculator c = new BikeFare();
+Console.WriteLine(c.CalculateFare(10));   // 130</pre>
+<p><b>Q2a. Why interfaces?</b> Business logic depends on what must be done, not how. A fake class can replace a real database in tests. A new behaviour is a new class, so tested code stays unchanged.</p>
+<p><b>Q3b.</b> One new class (Sender), plus one interface (IEmailRecipient). The wording is a little unclear, so state this.</p>
+<p><b>Q4a.</b> Confinement, immutability, threadsafe data type, synchronization (topic 5).</p>
+<p><b>Q4b. Representation invariant</b> (mostly outside your lectures): a condition on an object's internal data that must always be true, such as balance &ge; 0. If broken, methods work on a bad state, causing errors and then failures. Prevent it with private fields and validation.</p>
+<p><b>Q5 i.</b> Software bugs (wrong route, race), sensor failure (wrong position), hardware crash (server, power).<br><b>ii.</b> Redundant sensors, N-version software with majority voting, independent collision protection, backup server.<br><b>iii.</b> Exhaustive testing has too many cases. Haphazard testing misses rare dangers and gives no confidence. Use planned black box, white box, stress and recovery testing, simulation and review.</p></details>
+
+<details><summary>Extra detail: recursion and sockets</summary>
+<p><b>Recursive data type:</b> defined using itself. A list is empty, or an item followed by a list. A tree is empty, or a node with two subtrees. Folders and family trees work the same way. It is easy to understand, safe and ready for change.</p>
+<pre>class Node { public int Data; public Node Next; }
+static int Count(Node h) {
+    if (h == null) return 0;      // stop
+    return 1 + Count(h.Next);     // this node + the rest
+}</pre>
+<p><b>Client/server:</b> client connects, requests, gets replies, disconnects. A <b>socket</b> is one end of a two-way link, addressed by IP and port. 127.0.0.1 is your own machine. DNS turns names into IPs. Ports run to 65535; 80 is HTTP, 25 email.</p></details>
+
+<details><summary>Practice paper and answers</summary>
+<ol><li>Differentiate fault, error and failure with an ATM example.</li><li>Why can testing not prove a program correct?</li><li>Balance is 100. One thread subtracts 30, another adds 50. Show a bad interleaving.</li><li>Three methods each return length × width for different places. Name the smell and fix it.</li><li>Create IDiscount with a student class giving 10% off.</li></ol>
+<details><summary>Show answers</summary>
+<p>1. Fault: no balance check in code. Error: balance turns negative. Failure: bank pays money the customer does not have.</p>
+<p>2. It runs only some inputs, so it shows errors exist, not that none remain.</p>
+<p>3. Both read 100; first writes 70; second writes 150. The withdrawal is lost.</p>
+<p>4. Duplicated code.</p><pre>static double Area(double l, double w) => l * w;</pre>
+<p>5.</p><pre>interface IDiscount { double Apply(double a); }
+class Student : IDiscount { public double Apply(double a) => a * 0.90; }</pre></details></details>
+<details><summary>Target paper: 50 marks</summary>
+<p>50 marks, 150 minutes, attempt all, code in C#. A practice paper, not a predicted one.</p><h3>Question 1: the pharmacy counter (10 marks)</h3>
+<p>A hospital pharmacy has <code>stock = 6</code> packs of a medicine. Two counters run at the same moment. Counter A issues 4 packs. Counter B receives 10 new packs.</p>
+<table>
+<thead>
+<tr>
+<th>Counter A</th>
+<th>Counter B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A1: a = stock</td>
+<td>B1: b = stock</td>
+</tr>
+<tr>
+<td>A2: a = a - 4</td>
+<td>B2: b = b + 10</td>
+</tr>
+<tr>
+<td>A3: stock = a</td>
+<td>B3: stock = b</td>
+</tr>
+</tbody>
+</table>
+<p><strong>a.</strong> Find every possible final value of <code>stock</code>. Give one interleaving for each and say which are wrong. (4)</p>
+<p><strong>b.</strong> A developer puts a lock around A3 and B3 only. Does this solve the problem? Prove your answer. (3)</p>
+<p><strong>c.</strong> Another developer switches to message passing. A counter sends “how many are left?”, waits for the reply, then sends “remove 4”. Can this still go wrong? Explain and redesign the message. (3)</p><details><summary>Show solution</summary>
+<p><strong>a.</strong> Correct value is <strong>12</strong> (A1 A2 A3 B1 B2 B3, or B first). <strong>16</strong> is wrong: A1 B1 A2 B2 A3 B3. <strong>2</strong> is wrong: A1 B1 A2 B2 B3 A3.</p>
+<p><strong>b.</strong> No. Both can still read 6 before either locks. The lock must cover read, change and write, using the same lock object.</p>
+<p><strong>c.</strong> Yes. Another message can arrive between the question and the removal. Send one request, “remove 4 if at least 4 are left”, and reply success or failure.</p>
+<p><strong>Fix for b (lock the whole operation):</strong></p>
+<pre><code>lock (stockLock)
+{
+    stock = stock - 4;   // counter B uses the same stockLock
+}
+</code></pre>
+<pre class="dg">sequenceDiagram
+participant A as Counter A
+participant S as Stock = 6
+participant B as Counter B
+A-&gt;&gt;S: A1 read 6
+B-&gt;&gt;S: B1 read 6
+A-&gt;&gt;S: A3 write 2
+B-&gt;&gt;S: B3 write 16
+Note over S: Final 16, the issue is lost</pre>
+</details>
+<h3>Question 2: the vanishing money (10 marks)</h3>
+<p>Students complain that money leaves their campus wallet but never reaches the canteen.</p>
+<pre><code>public class Wallet
+{
+    public double Balance;
+    public bool Frozen;
+
+    public void Receive(double amount)
+    {
+        if (Frozen) throw new InvalidOperationException(&quot;Wallet is frozen&quot;);
+        Balance += amount;
+    }
+
+    public void Transfer(Wallet to, double amount)
+    {
+        Balance -= amount;
+        to.Receive(amount);
+        Console.WriteLine(&quot;Transfer successful&quot;);
+    }
+}
+</code></pre>
+<p><strong>a.</strong> Explain exactly how money disappears. Name one other invalid input this code accepts. (2)</p>
+<p><strong>b.</strong> Rewrite the class. The balance must never be negative, the amount must be positive, and no money may be lost. Use a custom exception. (6)</p>
+<p><strong>c.</strong> A teammate writes <code>catch (Exception)</code> above <code>catch (WalletException)</code>. What happens, and why? (2)</p><details><summary>Show solution</summary>
+<p><strong>a.</strong> The sender is debited first. If the receiver is frozen, <code>Receive</code> throws and the debit is never undone. A negative amount, or more than the balance, is also accepted.</p>
+<p><strong>b.</strong></p>
+<pre><code>public class WalletException : Exception
+{
+    public WalletException(string message) : base(message) {}
+}
+
+public class Wallet
+{
+    public double Balance { get; private set; }
+    public bool Frozen { get; set; }
+
+    public Wallet(double opening)
+    {
+        if (opening &lt; 0) throw new WalletException(&quot;Negative balance&quot;);
+        Balance = opening;
+    }
+
+    public void Receive(double amount)
+    {
+        if (amount &lt;= 0) throw new WalletException(&quot;Invalid amount&quot;);
+        if (Frozen) throw new WalletException(&quot;Wallet is frozen&quot;);
+        Balance += amount;
+    }
+
+    public void Transfer(Wallet to, double amount)
+    {
+        if (to == null) throw new WalletException(&quot;No receiver&quot;);
+        if (amount &lt;= 0) throw new WalletException(&quot;Invalid amount&quot;);
+        if (amount &gt; Balance) throw new WalletException(&quot;Not enough balance&quot;);
+
+        to.Receive(amount);   // if this throws, nothing is debited
+        Balance -= amount;
+        Console.WriteLine(&quot;Transfer successful&quot;);
+    }
+}
+</code></pre>
+<p>The caller wraps <code>Transfer</code> in <code>try</code> and <code>catch (WalletException ex)</code>. This assumes one thread; with many, both wallets need locking.</p>
+<p><strong>c.</strong> It does not compile, because the later block can never be reached. Put the specific catch first.</p>
+
+<pre class="dg">flowchart TD
+A["Transfer called"] --&gt; B{"Receiver exists, amount valid, balance enough?"}
+B -- No --&gt; X["Throw WalletException"]
+B -- Yes --&gt; C{"Receiver accepts money?"}
+C -- "No, frozen" --&gt; X
+C -- Yes --&gt; D["Debit sender"] --&gt; E["Success"]</pre>
+</details>
+<h3>Question 3: the cinema counter (10 marks)</h3>
+<pre><code>public class Booking
+{
+    public void Student(string name, string phone, double price, int seats)
+    {
+        double total = price * seats;
+        total = total - total * 0.20;
+        total = total + total * 0.05;
+        Console.WriteLine(name + &quot; &quot; + phone);
+        Console.WriteLine(&quot;Total: &quot; + total);
+    }
+
+    public void Senior(string name, string phone, double price, int seats)
+    {
+        double total = price * seats;
+        total = total - total * 0.30;
+        total = total + total * 0.05;
+        Console.WriteLine(name + &quot; &quot; + phone);
+        Console.WriteLine(&quot;Total: &quot; + total);
+    }
+
+    public void Regular(string name, string phone, double price, int seats)
+    {
+        double total = price * seats;
+        total = total + total * 0.05;
+        Console.WriteLine(name + &quot; &quot; + phone);
+        Console.WriteLine(&quot;Total: &quot; + total);
+    }
+}
+</code></pre>
+<p><strong>a.</strong> Identify three code smells and point to the evidence for each. (3)</p>
+<p><strong>b.</strong> Rewrite the complete code so that a new “Child” ticket needs no change to existing booking logic. (6)</p>
+<p><strong>c.</strong> Give one input and expected total that you would use to show behaviour has not changed. (1)</p><details><summary>Show solution</summary>
+<p><strong>a.</strong> Duplicated code (same calculation and printing three times), data clumps (<code>name</code> and <code>phone</code> always together), long parameter list (four values repeated in every method).</p>
+<p><strong>b.</strong></p>
+<pre><code>public class Customer
+{
+    public string Name { get; set; }
+    public string Phone { get; set; }
+}
+
+public interface ITicket { double Discount { get; } }
+public class StudentTicket : ITicket { public double Discount =&gt; 0.20; }
+public class SeniorTicket  : ITicket { public double Discount =&gt; 0.30; }
+public class RegularTicket : ITicket { public double Discount =&gt; 0; }
+
+public class Booking
+{
+    private const double Tax = 0.05;
+
+    public void Book(Customer c, ITicket t, double price, int seats)
+    {
+        double total = price * seats;
+        total = total - total * t.Discount;
+        total = total + total * Tax;
+        Console.WriteLine(c.Name + &quot; &quot; + c.Phone);
+        Console.WriteLine(&quot;Total: &quot; + total);
+    }
+}
+</code></pre>
+<p><strong>c.</strong> Student, price 1000, 2 seats: total 1680 before and after.</p>
+<p><strong>Adding the Child ticket</strong> (the 50% rate is made up for the example):</p>
+<pre><code>public class ChildTicket : ITicket { public double Discount =&gt; 0.50; }
+
+var booking = new Booking();
+var customer = new Customer { Name = &quot;Ali&quot;, Phone = &quot;0300&quot; };
+booking.Book(customer, new ChildTicket(), 1000, 2);   // Total: 1050
+</code></pre>
+<pre class="dg">classDiagram
+class ITicket {
+  &lt;&lt;interface&gt;&gt;
+  +Discount
+}
+ITicket &lt;|.. StudentTicket
+ITicket &lt;|.. SeniorTicket
+ITicket &lt;|.. RegularTicket
+ITicket &lt;|.. ChildTicket
+Booking ..&gt; ITicket
+Booking ..&gt; Customer</pre>
+</details>
+<h3>Question 4: the level crossing (10 marks)</h3>
+<p>Software lowers a railway crossing barrier when a train is near. A programmer assumed trains always come from the north. One night a train reverses in from the south. The software records “no train approaching” and the barrier stays up.</p>
+<p><strong>a.</strong> Identify the human error, fault, error and failure. (4)</p>
+<p><strong>b.</strong> Recommend a fault-tolerant architecture. Draw it and justify it, including what happens when the parts disagree. (3)</p>
+<p><strong>c.</strong> The company hires three teams for N-version software. All three receive the same specification, which never mentions southbound trains. Will the vote save the crossing? Explain. (3)</p><details><summary>Show solution</summary>
+<p><strong>a.</strong> Human error: assuming one direction. Fault: code that only checks the north. Error: state says no train is approaching. Failure: barrier stays up.</p>
+<p><strong>b.</strong> A protection system: independent sensors on both sides, with separate simple logic that lowers the barrier if either detects a train. Disagreement or sensor loss moves to the safe state: barrier down and an alarm.</p>
+<p><strong>c.</strong> No. All three versions can share the same missing requirement and agree on the wrong answer. Review the specification and add an independent protection system.</p>
+
+<pre class="dg">flowchart TD
+H["Human error: trains only come from north"] --&gt; F["Fault: only north is checked"] --&gt; E["Error: state says no train"] --&gt; X["Failure: barrier stays up"]</pre>
+<pre class="dg">flowchart TD
+T["Train"] --&gt; M["Main control software"]
+T --&gt; P["Independent sensors, both directions"]
+P --&gt; L["Simple protection logic"]
+M --&gt; G["Barrier"]
+L -- "Train or sensor fault: force down" --&gt; G
+L --&gt; A["Alarm"]</pre>
+</details>
+<h3>Question 5: the library portal, theory (10 marks)</h3>
+<p>A library fine depends on the number of days late: 0 days costs nothing; days 1 to 7 cost Rs 50 each; days 8 to 30 cost Rs 100 each, added to the first week; more than 30 days suspends the account.</p>
+<p><strong>a.</strong> The team says, “All 500 tests passed, so the module has no bugs.” Evaluate this claim. (2)</p>
+<p><strong>b.</strong> Design black-box test cases that cover every boundary, with expected results. (4)</p>
+<p><strong>c.</strong> For each problem, choose static checking, dynamic checking, code review or black-box testing as the best way to catch it, with a reason: (i) a string is passed where <code>int</code> is expected; (ii) the average is divided by zero members; (iii) a variable is named <code>x2</code> and nobody knows what it holds; (iv) a fine of Rs 50 is charged for 0 days late. (4)</p><details><summary>Show solution</summary>
+<p><strong>a.</strong> False. Testing shows the presence of errors, never their absence.</p>
+<p><strong>b.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Days late</th>
+<th>Expected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-1</td>
+<td>Invalid (assumed, not stated)</td>
+</tr>
+<tr>
+<td>0</td>
+<td>Rs 0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Rs 50</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Rs 350</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Rs 450</td>
+</tr>
+<tr>
+<td>30</td>
+<td>Rs 2650</td>
+</tr>
+<tr>
+<td>31</td>
+<td>Account suspended</td>
+</tr>
+</tbody>
+</table>
+<p><strong>c.</strong> (i) Static checking: types are known before running. (ii) Dynamic checking: the count is known only while running. (iii) Code review: the compiler accepts it, a reader will not. (iv) Black-box testing: the output breaks the stated rule.</p>
+<p><strong>Worked values:</strong> day 8 is 350 + 100 = 450. Day 30 is 350 + 23 × 100 = 2650.</p>
+<pre class="dg">flowchart TD
+D["Days late"] --&gt; N["Below 0: invalid"]
+D --&gt; Z["0: free"]
+D --&gt; W["1 to 7: 50 per day"]
+D --&gt; M["8 to 30: 350 plus 100 per extra day"]
+D --&gt; S["Above 30: suspend"]</pre>
+</details>
+</details>
+<button id="t" type="button"></button>
+<script>
+const r=document.documentElement,t=document.getElementById('t');
+const dark=()=>r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+const label=()=>t.textContent=dark()?'Light mode':'Dark mode';
+t.onclick=()=>{r.dataset.theme=dark()?'light':'dark';label()};
+label();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js"></script>
+<script>
+const els=[...document.querySelectorAll('.dg')],src=els.map(e=>e.textContent);let run=0;
+async function draw(){if(!window.mermaid)return;const n=++run;
+mermaid.initialize({startOnLoad:false,theme:dark()?'dark':'neutral'});
+for(let i=0;i<els.length;i++){try{const x=await mermaid.render('m'+n+'_'+i,src[i]);if(n!==run)return;els[i].innerHTML=x.svg}catch(e){els[i].textContent=src[i]}}}
+draw();t.addEventListener('click',draw);matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{label();draw()});
+</script>
+<script>
+const nav=document.createElement('nav'),pages=[...document.querySelectorAll('body>details')].map(d=>{
+const s=document.createElement('section'),h=document.createElement('h2');h.textContent=d.querySelector('summary').textContent;
+d.querySelector('summary').remove();s.append(h,...d.childNodes);d.replaceWith(s);
+[...s.querySelectorAll(':scope>h3')].filter(x=>x.textContent==='Write this in the exam').forEach(x=>{
+const b=document.createElement('div');b.className='exam';x.before(b);let n=x;
+do{const next=n.nextElementSibling;b.append(n);n=next}while(n&&n.tagName!=='H3')});return s});
+function show(i){pages.forEach((p,j)=>{p.hidden=i!==j;nav.children[j].setAttribute('aria-current',i===j)});
+nav.scrollLeft=nav.children[i].offsetLeft-nav.offsetLeft-20;scrollTo(0,0)}
+pages.forEach((p,i)=>{const name=p.firstChild.textContent,b=document.createElement('button');b.type='button';
+b.textContent=name.split(':')[0];b.onclick=()=>show(i);nav.append(b);
+const f=document.createElement('div');f.className='pn';
+[['Previous',i-1],['Next',i+1]].forEach(([l,k])=>{const x=document.createElement('button');x.type='button';x.textContent=l;x.disabled=!pages[k];x.onclick=()=>show(k);f.append(x)});p.append(f)});
+pages[0].before(nav);show(0);
+</script>
+</body></html>

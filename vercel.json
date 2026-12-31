@@ -1,1 +1,1 @@
-{"functions":{"api/chat.js":{"maxDuration":60,"includeFiles":"data/**"}}}
+{"functions":{"api/chat.js":{"maxDuration":60,"includeFiles":"formal-methods/data/**"},"api/ai-chat.js":{"maxDuration":60,"includeFiles":"artificial-intelligence/data/**"},"api/embedded-chat.js":{"maxDuration":60,"includeFiles":"embedded-system-design/data/**"}},"outputDirectory":"public"}

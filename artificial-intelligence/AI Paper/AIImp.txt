@@ -1,0 +1,21 @@
+- Difference between discriminator n generator
+- Architecture GAN
+- Working of Discriminator & Generator
+- Numericals (loss wale)
+
+- Image processing (code)
+- Kernal sharpening ka algorithm
+- Gausian & median blur ka algorithm
+
+- Softmax (numericals)
+- Batch Normalization (numericals)
+
+- yolo mein architecture given hoga aur usko dekh k code likhna hoga
+
+- edge detection k code
+
+- Does generator have real samples? No
+- image processing mein values imp hein code mein shi se dekhna
+- Why bluring? To train model on blur images too, to detect the blur image
+- Noise definition, noise removal
+- yolo ki 4 values kya define karti hein & what do they represent ((xmin,ymin), (ymax, ymin), (xmin, ymax), (xmax, ymax) - (define - coordinates, used for boundary box))

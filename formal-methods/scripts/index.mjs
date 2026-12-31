@@ -1,10 +1,12 @@
-// Turns everything in docs/formalmethods into searchable notes at deploy time.
+// Turns everything in notes/ into searchable notes at deploy time.
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import mammoth from 'mammoth';
 import { getDocumentProxy, extractText } from 'unpdf';
 
-const DIR = 'docs/formalmethods', key = process.env.GEMINI_API_KEY, notes = [];
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const DIR = path.join(ROOT, 'notes'), key = process.env.GEMINI_API_KEY, notes = [];
 const add = (source, text) => { const t = text.replace(/[ \t]+/g, ' ').trim(); for (let i = 0; i < t.length; i += 1300) notes.push({ source, text: t.slice(i, i + 1500) }); };
 
 async function transcribe(buf) {
@@ -33,8 +35,10 @@ for (const name of await fs.readdir(DIR, { recursive: true })) {
   } catch (e) { console.warn('Could not read', name, e.message); }
 }
 // The guide itself is also a source.
-const html = await fs.readFile('public/index.html', 'utf8');
+const html = await fs.readFile(path.join(ROOT, 'index.html'), 'utf8');
 for (const [, id, body] of html.matchAll(/<section class="page" id="(\w+)">(.*?)<\/section>/gs))
   if (id !== 'ai' && id !== 'home') add('Guide: ' + id, body.replace(/<svg.*?<\/svg>/gs, '').replace(/<[^>]+>/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&'));
-await fs.writeFile('data/notes.json', JSON.stringify(notes));
+const DATA = path.join(ROOT, 'data');
+await fs.mkdir(DATA, { recursive: true });
+await fs.writeFile(path.join(DATA, 'notes.json'), JSON.stringify(notes));
 console.log('Indexed', notes.length, 'chunks');

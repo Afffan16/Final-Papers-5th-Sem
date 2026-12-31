@@ -1,82 +1,85 @@
-# 📚 Final Papers – 5th Semester
+# 📚 Final Papers — 5th Semester
 
-Two exam-killers, one repo.
+**One study hub for the semester. Topic notes, past papers, search, and course-specific AI tutors in one repo.**
 
-| | **🤖 AI Exam Preparation** | **🔣 Formal Methods** |
+**Made by Muhammad Affan bin Aamir.**
+
+> **Start studying:** open the [semester hub](public/index.html), then choose a course. Each guide also works as a standalone page.
+
+## Choose a course
+
+| Course | Open the guide | What’s inside |
 |---|---|---|
-| **Live** | [`formal-methods-5th-sem.vercel.app`](https://formal-methods-5th-sem.vercel.app/AI_everything.html) · [ai-exam-prep-bahria.vercel.app](https://ai-exam-prep-bahria.vercel.app) | [`formal-methods-5th-sem.vercel.app`](https://formal-methods-5th-sem.vercel.app) |
-| **What it is** | Everything for the AI final in one HTML file — GANs, numericals, vision, YOLO, NLP & VLMs, plus a hidden-answer practice deck | Full course walkthrough (LTL → Z → TLA+) **with an AI tutor** that answers from your own lecture notes, searches the web when notes run out, and solves question papers from photos |
-| **Install?** | None. Download [`AI_everything.html`](AI_everything.html), open it, study. Works offline (fonts need internet). | None. It's a website. |
+| 🧠 **Artificial Intelligence** | [Guide and tutor](artificial-intelligence/index.html) · [Course README](artificial-intelligence/README.md) | GANs, numericals, image processing, YOLO, NLP/VLMs, practice, revision, searchable notes and Ask AI |
+| 📐 **Formal Methods** | [Guide and tutor](formal-methods/index.html) · [Course README](formal-methods/README.md) | LTL, Z/Object-Z, automata, model checking, TLA+, solved papers, search and Ask AI |
+| 🔌 **Embedded Systems** | [Guide and tutor](embedded-system-design/index.html) · [Course README](embedded-system-design/README.md) | AVR/Arduino/STM32, timers, PWM, motors, serial protocols, ADC, past papers, search and Ask AI |
 
-> ⚠️ Keep `AI_everything.html` at the repo root **and** in `public/` — the live sites are published from those paths. Don't move it.
+<details>
+<summary><strong>Show the route map</strong></summary>
 
----
+| Course | Main Vercel hub route | Standalone project route |
+|---|---|---|
+| Semester hub | `/` | — |
+| AI | `/ai/` | `/` |
+| Formal Methods | `/formal-methods/` | `/` |
+| Embedded Systems | `/embedded/` | `/` |
 
-## 🤖 AI Exam Preparation
+The standalone route is the root of that course’s own Vercel project.
+</details>
 
-One page, zero dependencies, all the answers:
+## A quick study loop
 
-- **GANs** — architecture, the four training steps, PyTorch-on-MNIST code, and BCE loss worked by hand
-- **Numericals** — softmax and batch norm, the exact kinds of problems the teacher sets on slides
-- **Image processing** — every filter (Gaussian/median/bilateral), sharpening, Canny/Sobel/Laplacian, LoG
-- **YOLO** — v1 architecture from first principles, v5 detection code
-- **Language & vision-language** — sentiment, QA, translation, summarization, chatbots, BLIP / LLaVA / CLIP / PaLI
-- **The fun part:** a **Practice** section with "change the code" tasks and questions whose answers hide until you press reveal, plus a **Revision** sheet of key values and formulas
+1. Open the course README for its topic map and exam scope.
+2. Use **Search** to jump to a term, formula, or worked answer.
+3. Try the **Practice** or **Past Paper** section before revealing solutions.
+4. Use **Ask AI** for an explanation or upload a question paper/photo. Check its source notes and verify calculations against your lectures.
 
-Try the code in [Google Colab](https://colab.research.google.com/) — the pages don't run it for you, so point image paths at your own files (e.g. `/content/cat1.PNG`).
+<details>
+<summary><strong>How to run the hub locally</strong></summary>
 
-## 🔣 Formal Methods — with a tutor that actually reads your notes
+From the repository root:
 
-The guide at the [domain root](https://formal-methods-5th-sem.vercel.app) walks through **LTL (future, past, mixed), Z & Object-Z refinements, regex → automata determinization, model checking, BDDs and TLA+**, with past papers and their solutions.
+```powershell
+npm install
+npm run build
+```
 
-The **AI tutor** isn't a generic chatbot. It:
-1. **RAG-greps your own lecture PDFs** and cites the source in answers
-2. **Falls back to the web** (Tavily search) when the notes don't cover it, showing where it found things
-3. **Reads photos** — snap a question paper, get each question answered in order
-4. **Runs on two free tiers**: everyday concept questions go to `gemini-3.5-flash-lite` (fast); proofs, past papers, images and formula-heavy questions go to `gemini-3.8-flash` with thinking on. Both run on the same key's free quota, so the stronger tier is rarely rate-limited into the ground. Override the model choices with `GEMINI_LITE_MODEL` / `GEMINI_MODEL` in Vercel's env vars.
+The build creates deployable copies under `public/` and builds a private retrieval index for each tutor. Edit the top-level course folders; generated `public/` copies are ignored by Git. Each index lives in its matching course’s `data/` folder and is regenerated during builds, so no root `data/` folder is needed. For individual projects, see [deployment.md](deployment.md).
+</details>
 
-### Put it to the test
+## Repo map
 
-Copy a question into the tutor and see it work:
-
-> **Easy (notes + sources):** *"Explain the O formula (until) in Past LTL. Write the trace ⟨σ₋₁, σ₀, σ₁⟩ on which Ḡ F̄ p holds but F̄ Ḡ p fails."*
->
-> **Medium (should cite lecture notes):** *"Show each of the six steps in a model checking run on the LTL formula (a → G b) with the states S₀ and S₁ we drew in class, and write which fairness condition applies."*
->
-> **Web-fallback test (notes don't cover it):** *"What's the difference between a Büchi acceptance condition and a Streett (generalized Büchi) condition, with a tiny ω-word example on each acceptance set?"*
->
-> **Image test:** upload a photo of a past-paper question → it should solve it question by question.
-
----
-
-## 🛠️ Setup (for anyone rebuilding this)
-
-1. Drop your lectures (PDF, DOCX, TXT or MD) into `docs/formalmethods/` — PPT files must be saved as PDF
-2. Keep this repo **private**; the notes are yours
-3. [Vercel](https://vercel.com) → **Add New Project** → import this repo → **keep the defaults**
-   - Framework: *Other* · Build Command: `npm run build` (auto) · **Output Directory: `public`** (important — `/` must serve the Formal Methods page)
-4. Environment Variables — create the **required** ones with scope that includes *Build* and *Production*, **no quotes** around values (optional model overrides below):
-
-   | Variable | Needed for |
-   |---|---|
-   | `GEMINI_API_KEY` | ⭐ required — build transcribes scanned PDFs, and the tutor answers with it |
-   | `TAVILY_API_KEY` | web search for the tutor (the app degrades gracefully without it) |
-   | `GEMINI_LITE_MODEL` | optional — small/fast tutor tier (default `gemini-3.5-flash-lite`) |
-   | `GEMINI_MODEL` | optional — strong tutor tier (default `gemini-3.8-flash`) |
-
-5. Push → Vercel reruns `scripts/index.mjs`, re-indexes everything into `data/notes.json`, and ships it. New lecture files? Push them.
-
-> 💡 The build talks to Gemini (it transcribes any PDF that comes back as a scanned image). Each deploy costs some of that quota — `GEMINI_API_KEY` is why it's a *build* variable, not just runtime.
-
-## 📁 Repo layout
-
-| Where | What |
+| Folder/file | Role |
 |---|---|
-| `AI_everything.html` + `public/AI_everything.html` | the AI guide, root copy for the repo, `public/` copy for this domain |
-| `public/index.html` | Formal Methods guide + search + AI-tutor chat (served at `/`) |
-| `api/chat.js` | the tutor: Gemini over notes, optional Tavily web search, image questions |
-| `scripts/index.mjs` | deploy-time indexer: `docs/formalmethods/` → `data/notes.json` |
-| `docs/formalmethods/` | **your** lecture files (the tutor's brain) |
-| `vercel.json`, `package.json` | function config + build deps (`mammoth`, `unpdf`) |
+| `artificial-intelligence/` | Selected AI guide, lecture material, tutor API and indexer |
+| `formal-methods/` | Formal Methods guide, papers, tutor API and lecture indexer |
+| `embedded-system-design/` | Topic guide, lecture PDFs, paper photos, exam focus and tutor API/indexer |
+| `public/index.html` | Main course selector |
+| `scripts/build.mjs` | Copies course pages into the hub’s deploy output and builds each course index |
+| `api/` | Main hub API routes for course-specific tutors |
+| `deployment.md` | Root and standalone Vercel project setup |
 
-**Making changes:** edit a file, open it locally if it's HTML, push — Vercel does the rest. No build step for the AI guide; the Formal Methods app rebuilds on every push.
+<details>
+<summary><strong>Why are <code>scripts/</code> and <code>api/</code> at the repo root?</strong></summary>
+
+- `scripts/build.mjs` is the main hub’s build orchestrator. It creates each course route under `public/`, then runs the course-local indexers. The generated route files are ignored by Git to avoid storing duplicate HTML.
+- `api/` contains the main hub’s Vercel entry points: `/api/chat`, `/api/ai-chat`, and `/api/embedded-chat`. Each entry point forwards to the matching tutor inside its course folder. Those course-local handlers let the guides work when deployed as standalone Vercel projects too.
+
+</details>
+
+## Deployment and keys
+
+The hub project uses `npm run build` and outputs `public`. AI, Formal Methods and Embedded Systems can also deploy as separate Vercel projects from their own root folders. The tutors need `GEMINI_API_KEY`; `TAVILY_API_KEY` enables optional web fallback. Set secrets in Vercel’s Environment Variables, never in this repo.
+
+<details>
+<summary><strong>What happens when a tutor gets a question?</strong></summary>
+
+Each course has its own note index and API route. The tutor searches that course’s guide/notes, answers from matching excerpts first, and reports the source filenames. Paper uploads are sent as temporary request images for solving; the app does not save chat history on the server.
+</details>
+
+## Keep the notes useful
+
+- Add new lecture material to the matching course’s `notes/` or source-material folder.
+- Keep one selected guide as the course page; archive alternate drafts separately.
+- Update that course’s README when the topic coverage or exam scope changes.
+- Don’t commit `.env` files, generated note indexes, or generated `public/` course copies.
